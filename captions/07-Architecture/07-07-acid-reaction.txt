@@ -1,0 +1,90 @@
+ So the NoSQL movement comes out of these second generation highly complex, pure cloud systems like Facebook and then a whole bunch of startups that wanted to capitalize on this notion to operate at cloud scale.
+ Everyone wanted to have a single application, which is not a bad thing, but the asset vendors who had been doing this for 15, 20 years, some from the 60s and on, they were like, wait a second.
+ You know, you upstart, think you know something about database. We actually did learn something in 20 years of database systems.
+ And so they saw in 2013, 2014 that if they sat down and just said, we're better, that they would lose market share. And there's no question about it.
+ I mean, everybody thought NoSQL was the answer to everything in 2013, 2014.
+ But the problem is also in 2013, 2014, those who were using BASE-style databases started to complain because every once in a while they wanted to do a join.
+ And every once in a while they would want to do something like a transaction to do a new account or some billing or whatever.
+ And so what happened was is the NoSQL vendors were hearing complaints and a lot of vendors tried NoSQL and then it was sort of negative results or costly results.
+ And so what happened was, is you saw like a rush to ACID plus base, right? And if you go back to the database scaling, ACID vendors have had kind of a base like variation with the master and read replica.
+ And the technology didn't stand still either in that decade between 2009 and 2019.
+ Amazon now can, I don't know how they do it, but they can sell you a 32 CPU system with a whole bunch of RAM and dock the slow disk really, really, really fast and you can't own it.
+ So if you want to vertically scale an application, you can. You can. It's not just a carpet cluster anymore.
+ Amazon has done amazing things to give you a wide range of buffet of wonderful hardware that you can buy.
+ And the change from spinning disk drives to solid state disk drives is changing everything.
+ I've already mentioned the scatter gather as a notion, right?
+ Like the Google scatter gather, disk drives can now do scatter gather and so you can, who knows by the time you're watching it, maybe more than 32, but some disk drives, you can say I want this block and this block and this block and this block and this block.
+ Bundle that up into effectively in one message fired at the disk drive and then disk drive just like it's fast as it can give you those things back.
+ You get all those things back. Now think about a database that has blocks and all the stuff we've talked about of how databases work.
+ You can ask for 32 blocks if you have a little bit of in memory information and you say give me these 32 blocks.
+ It's as if you asked for one block. It's just like holy mackerel.
+ So the ability to scale relational acid-based databases has greatly improved in that decade.
+ And so it seemed like every time like a Cassandra or a Mongo would like be better, you're just like well I just bought new hardware and my old fashioned Postgres is pretty fast.
+ And so they also had these acid style database vendors reacted. They're like this is kind of easy. We could add this to our stuff pretty easily.
+ And so Oracle adds JSON columns. MySQL adds JSON columns. Oracle adds some kind of a NoSQL database. I don't know as much about Oracle that I don't want to know.
+ But MySQL 8 really is the addition of really cool and flexible JSON columns.
+ I told you why I'm not using MySQL because I fear that Oracle will bend away from open source. Postgres is pure open source.
+ Postgres has slowly over the years 2008 through 2014 have been adding and now we're lucky here that their JSONB which is by far their most sophisticated sort of aggregate column came out in 2014.
+ So it's at least five years old and you know if we were teaching this course in 2014 might like say well you might not want to use JSONB but I mean today let's use JSONB.
+ And just as an example of this is Amazon has built a data backend and just a data lake basically called Redshift.
+ And it's like based on Postgres. It's not based on Cassandra. Cassandra remember came from Facebook but Amazon's like I'm going to build a data lake. Oh and I'm going to grab Postgres.
+ And another thing that's a little less well known is that a little while back Amazon got rid of all of its Oracle presumably replacing it with Postgres which means that Amazon's own infrastructure its own billing and its own tracking uses in effect 100 percent open source technology.
+ And I think that greatly benefits we in Postgres. Now Amazon Redshift is based on 8.0 which is before H store JSON and JSONB but I'm going to guess that what they really did was they advanced some of those features and separately from the open source community which more slowly put them in in a way that we can use.
+ To some degree that you know and they're common there. I'm sure Amazon Redshift is a very efficient master slave replica kind of a thing because it's really the Redshift is aimed at kind of a pulling in lots of data simultaneously and a lot of simultaneous readers.
+ And so they probably just tweaked everything but you still kind of pretend it's SQL.
+ So it turns out that it is been easier for the old line asset vendors to add base features than it was for the new base vendor base folks that started distributed to come up with kind of this non distributed way and part of it had to do with the master slave replica model.
+ So, the other thing that's happening is it used to be that the reason NoSQL doesn't have so much meaning anymore is SQL does not imply asset, the concept of begin transaction select for update etc. Yes, that is acid to implement that correctly you have to have acid, but just the select and the insert and update.
+ That's neither acid nor base that's just a syntax and so the folks got. There was a feeling like SQL was going to die and that's why they called it NoSQL and then after they realized SQL is not going to die and that SQL is probably better for 90 to 95% of the applications.
+ They kind of realized well let's just kind of join the SQL movement and have a different set of semantics that underlie it in the base so you can either have SQL with acid semantics or SQL with base semantics.
+ And so the runtime is what changes right. And so you're seeing a trend towards yeah, here's this completely distributed database but we got SQL, but don't do a begin transaction because that'll blow thing that won't work very well because it's all it's really distributed underneath
+ right it's shared and distributed underneath. But it makes it so developers can move back and forth and so I think most applications really these days should start out as ACID-based applications using something like Postgres, and then they could move to something but why not.
+ So everyone's going to learn SQL which was not a foregone conclusion in 2012 that we might SQL might become like a Denosaur and go away, but it isn't going to be a Denosaur. So now you might as well take the BASE-style database vendors, and for them to support basic SQL, not all that hard right there
+ supporting the subset, and they're clear on what that subset is but it makes it easier for developers to go back and forth between these things.
+ And so you can kind of imagine that, you know, you've got some hypothetical thing that might be like Amazon Redshift I literally don't know anything about this but you have some really big vertically scaled acid master with a transaction log.
+ And you route the SQL transactions that are going to make changes SQL statements that are going to make changes to that master and you just use old school techniques.
+ And then you could even have a base database living right next door that if you're doing just if you're saying this is a table that doesn't need any acidness and then we'll talk about how you might indicate that a table doesn't need acid capabilities, you might have a completely
+ separate implementation under the covers for inserts and updates into certain tables, where you're saying, I'm willing to tolerate eventual consistency, right. And so you can do this all the SQL where you really have in effect three databases in the back, and they're talking to one another and you just create a table and sometimes it's stored in an acid database and the other time with acid semantics and sometimes tables are in a store that has base semantics.
+ Here's some examples from a really cool blog post that I recommend that you take a look at.
+ And that's how to think in a base like way when using a NASA database. And this is where I'm going to tell you all the rules that I told you before like not true anymore.
+ So don't normalize.
+ Replicate, right.
+ Don't use serial. Oh, it breaks my heart to even tell you these things don't use serial don't use auto increment key right because that's that's a place of commonality that across 10,000 systems there's no way you can do that but that's okay use GUIDs.
+ You pick them in each server and they're guaranteed to be different, right, because they include timestamp and a bunch of other random things so it's like the likelihood of good collision is so low that you just basically create the primary key for your new documents that you're putting in
+ columns not more columns, you have one column called JSON B, which is, you know, a bunch of key value pairs which is great. The only use like have like a key, an ID, which is a good. And then a, you know, body which is JSON and you see some of the stuff I have you do or just like
+ ID JSON, two things. Now that doesn't mean you can't have more columns right some columns that are extracts of the JSON. The only time you make column is for indexing.
+ Right. And so now it's okay to go into Postgres and have exactly two columns, the GUID and the document, or the JSON B document, right.
+ Don't use foreign keys, or if you do don't mark them as such right don't.
+ You can say this is an integer or this is a GUID that points to, so I'm in like a post and I want to point to its owner. I could have a column called owner which is a GUID not an ID, but don't mark it as a foreign key in the create table, which means then it doesn't feel it has any need to kind of synchronize across that.
+ It's just a string within the context of this table. So you have to make sure there's no on delete cascade and there's no on update cascade, none of that. You don't do that. That's beautifully magic, but it requires acid for it to work and so you just don't tell it to do that.
+ You just have some other like process that once you've deleted this thing over here that like at midnight it goes and checks to see it points to a thing that doesn't exist so can we, can we delete that and then you delete it right so you have
+ maintenance tasks rather than acid semantics right and design your indexes and queries so that you're getting one and exactly one row right so it's like a document store there's a lot of in that row.
+ You get it all and then you work with it and you might say you might get the row and then if there's kind of this kind of a pseudo foreign key, you might have to go get that too and you might do two transactions but you don't necessarily use a join to do that you just do two select
+ statements and that starts to be kind of the semantics of base at that point.
+ And you're relaxing what you're demanding of the database so when you make a serial column, you're demanding something the database you're making a contract with the database that the database has got to comply with.
+ But if you say no it's just a GUID and I'll tell you what it is in my application I'll make it up in my application tell you, you take that responsibility away, so the database doesn't have to sort of put that lock up to put that like barrier that says oh sorry I got to wait for everybody else.
+ Hang on everybody you got to wait until this one gets through right it's kind of like a going down from many lanes to one lane well the serial is going from many lanes to one lane, but the GUID is just many lanes going straight through and so you just don't have to
+ do that anymore. So you see.
+ And so the day that the blog post, that's so cool is, we use NoSQL and then we stopped. We use NoSQL, and then we use BASE-style thinking inside of Postgres and it turned out to be faster and better.
+ Postgres handles really large data sets and has for so long is way better than some of these upstart things that just haven't seen scale. And the problem is now more and more folks are just using something like Postgres, as they're NoSQL database they're
+ careful as they design things, but then they release the constraints, and now what's happening is fewer and fewer folks and like Amazon Redshift goes to is Postgres which just blows my mind in a really good way.
+ For software migration don't use alter table, because alter table is itself trying to be transactional so it's like lock lock lock lock lock lock lock. No, no, no, just write a thing that loops through and reads all these things and checks to see if the other
+ thing is there it might take way longer, and it might be loops instead of SQL statements, but then you're not triggering kind of the acid nature when you don't need it.
+ If you're using a record by primary key or index column. Don't, don't read the whole thing because it's a document store it's gigantic. Don't use, and again, because you're using the index, and the indexes are small like do it or something
+ you're going, and like three disk hits or something and you've got it. Don't use don't use joins, even if you have to manually retrieve the other documents. And this is what NoSQL does right I mean you're matching the good and the bad of NoSQL.
+ Parallel updates, parallel reads, you gotta read more stuff sometimes you can't just send a beautiful SQL query. And don't use aggregations, although I, I'm not sure I, I think that, I think I would say this, but I don't have any experience to back me up.
+ I would say don't use aggregations other than count, cuz don't use aggregations that count can be done. If I was building it, I could build count using an index only scan versus like an average which actually has to retrieve the data.
+ So somehow my instinct with no backing, my instinct says count aggregations are different than a max min or average aggregation, but someone smarter than me will have to tell you that. So NoSQL is fine, right? NoSQL is doing great.
+ They're realizing that they're more specialized and there are times when that fire hose of updates is essential. There's less conversation about the end of the SQL language and more conversation about BASE-style databases adopting it.
+ There is far less, I would almost say no breathless like, oh NoSQL is great, great, great. At least people over 30 don't care about it.
+ There is a learning curve. Anytime you pick a NoSQL technology, understand that you're gonna have to learn. And if you don't know what you're doing and you're starting a company, you're so much better off starting out with a relational database and then adding NoSQL bits to it rather than just saying I'm NoSQL cuz I don't feel like learning how to model data.
+ That's the thing that ticks me off the most is like, if you don't know how to model data and you're gonna choose NoSQL cuz you don't wanna learn how to model data.
+ What I want you to do is I want you to learn how to model data and then say this is great except and then know that not modeling data when it's the right thing to do not just because it's lazy and you don't wanna learn it.
+ Cuz modeling data is so beautiful, elegant and simple. Sorry.
+ SaaS vendors like Amazon and Google and Azure are really changing the game because these are multi-tenant natural. The cost can be really much lower than doing your own stuff and so the idea of hosting your own NoSQL database is hosting your own database.
+ I'm sorry, your own ACID database is a normal thing. You know how to manage it. We've done that for decades now but like figuring out how to make it work, heck just let Amazon or Google or Microsoft figure that out.
+ Go ahead and Google like move from Mongo to Postgres or move from Mongo to MySQL and you will find that lots of mid-tier pure cloud applications are leaving.
+ Are leaving. They tried it, they built it, they scaled it and they said I'm sorry this just doesn't scale as well as something like Postgres when you don't demand asset semantics.
+ When you create tables and you use those tables in a BASE-style way and then you do things like read replicas.
+ So I'd call your attention why it is that I picked Postgres for this class and that is Postgres is one of the better NoSQL databases right and so I couldn't have said that in 2012 but now in 2020 and beyond, Postgres is a good choice for NoSQL applications.
+ That doesn't mean it's the choice for all NoSQL applications or document or key value store. So Postgres is great. You've learned a lot already about JSON and Postgres and I hope that helps as you go forward making good choices.
+ Cheers.

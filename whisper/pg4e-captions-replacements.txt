@@ -1,0 +1,98 @@
+# PG4E caption replacements
+# Format: incorrect => correct. Literal, case-sensitive, whole-word matches.
+# Ordered longest first. Use Ollama for context-dependent corrections.
+
+# Deno / Deno KV / Deno Deploy
+Dino => Deno
+dino => Deno
+DNOKV => Deno KV
+DinoKV => Deno KV
+Dino KV => Deno KV
+DNO => Deno
+dno => deno
+DinoDev => deno.dev
+DenoDev => deno.dev
+Dino Dev => deno.dev
+Deno Dev => deno.dev
+Deno deploy => Deno Deploy
+Dino deploy => Deno Deploy
+Dino Dashboard => Deno Deploy dashboard
+Deno Dashboard => Deno Deploy dashboard
+Dino application => Deno application
+Dino applications => Deno applications
+Dino Deploy => Deno Deploy
+
+# Deno APIs / tools
+openkv => openKv
+OpenKV => openKv
+KV admin => KV Admin
+KVadmin => KV Admin
+KV admin pie => kvadmin.py
+KV admin.py => kvadmin.py
+PG admin => pgAdmin
+PGAdmin => pgAdmin
+phpmyadmin => phpMyAdmin
+
+# Database / product names
+Postgres SQL => PostgreSQL
+PostgresSQL => PostgreSQL
+Postgres Sequel => PostgreSQL
+my SQL => MySQL
+mySQL => MySQL
+SQL Lite => SQLite
+SQLLite => SQLite
+NongoDB => MongoDB
+Dynamo DB => DynamoDB
+Foundation DB => FoundationDB
+Elastic Cache => ElastiCache
+
+# Web / cloud names
+CloudFlare => Cloudflare
+Cloud Flare => Cloudflare
+Cloud flare => Cloudflare
+Cloud Front => CloudFront
+Java Script => JavaScript
+java script => JavaScript
+Type Script => TypeScript
+type script => TypeScript
+Node JS => Node.js
+NodeJS => Node.js
+Nodejs => Node.js
+
+# Course / people / repo vocabulary
+PG 4E => PG4E
+PG for E => PG4E
+Dr Chuck => Dr. Chuck
+Charles Severn => Charles Severance
+Charles Severn's => Charles Severance's
+Severn's => Severance's
+Ryan Doll => Ryan Dahl
+Marisa Mayer => Marissa Mayer
+Marissa Meyer => Marissa Mayer
+
+# Technical acronyms / concepts
+acid based => ACID-based
+acid-style => ACID-style
+base style => BASE-style
+base-style => BASE-style
+no SQL => NoSQL
+No SQL => NoSQL
+B tree => B-tree
+B trees => B-trees
+BTree => B-tree
+GUIDS => GUIDs
+GUID's => GUIDs
+asset and base architectures => ACID and BASE architectures
+asset database => ACID database
+asset vendors => ACID vendors
+
+# Frameworks / platforms
+Hanno => Hono
+Hono dot PG free dot com => hono.pgfree.com
+Deno land => deno.land
+Dino land => deno.land
+
+distributed dial and dial-a-service => distributed denial-of-service
+dial and dial-a-service => denial-of-service
+Java web token => JSON web token
+Old Anglican => Old English

@@ -1,0 +1,797 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.740
+ So now I want to answer the question, like,
+
+00:00:04.740 --> 00:00:07.460
+ why not use ACID for everything?
+
+00:00:07.460 --> 00:00:10.040
+ I mean, it's so perfect, it's so consistent,
+
+00:00:10.040 --> 00:00:11.800
+ and it's so amazing, as I've told you
+
+00:00:11.800 --> 00:00:13.460
+ in so many previous lectures.
+
+00:00:13.460 --> 00:00:16.660
+ Why did we even look at ACID?
+
+00:00:16.660 --> 00:00:17.900
+ I mean, look at BASE.
+
+00:00:17.900 --> 00:00:22.500
+ And the key is that it was difficult to scale databases.
+
+00:00:22.500 --> 00:00:23.900
+ And so there's a couple of different ways
+
+00:00:23.900 --> 00:00:25.980
+ to scale databases, and we'll go through them.
+
+00:00:25.980 --> 00:00:28.100
+ One is what we call vertical scaling,
+
+00:00:28.100 --> 00:00:31.140
+ and that's just throwing more hardware at the problem.
+
+00:00:31.140 --> 00:00:35.100
+ More drives, more spinning disks, more channels,
+
+00:00:35.100 --> 00:00:37.500
+ more, you know, more external ports.
+
+00:00:37.500 --> 00:00:39.340
+ If you have one port and 50 disks,
+
+00:00:39.340 --> 00:00:40.280
+ it doesn't do you any good,
+
+00:00:40.280 --> 00:00:42.960
+ but if you have 50 ports and 50 disks,
+
+00:00:42.960 --> 00:00:46.400
+ things like RAID arrays, like RAID 0 and RAID 1,
+
+00:00:46.400 --> 00:00:48.980
+ the idea was to just find ways to increase
+
+00:00:48.980 --> 00:00:53.020
+ the simultaneous bandwidth that we could get from disk drives.
+
+00:00:53.020 --> 00:00:54.980
+ And mostly because what databases are doing
+
+00:00:54.980 --> 00:00:56.380
+ is scanning and discarding data
+
+00:00:56.380 --> 00:00:59.540
+ to produce a small data set to give you back,
+
+00:00:59.540 --> 00:01:01.300
+ small results set to give you back,
+
+00:01:01.300 --> 00:01:03.940
+ more CPUs and more memory.
+
+00:01:03.940 --> 00:01:07.140
+ So the more you can keep of your database in cache,
+
+00:01:07.140 --> 00:01:11.900
+ and ACID-style databases are great at using memory very well.
+
+00:01:11.900 --> 00:01:13.540
+ So you start with, you know, eight gig,
+
+00:01:13.540 --> 00:01:16.300
+ then 16 gig, then 32 gig, and 64 gig,
+
+00:01:16.300 --> 00:01:19.260
+ and everything's better until you then hit that new limit.
+
+00:01:19.260 --> 00:01:21.840
+ So you're just like, that was great, and we're super fast.
+
+00:01:21.840 --> 00:01:24.420
+ Oh, wait a sec, it's a year later, or six months later,
+
+00:01:24.420 --> 00:01:29.420
+ now you need 128, so you can't just throw more disk drives,
+
+00:01:29.420 --> 00:01:31.620
+ more processors, and more memory.
+
+00:01:31.620 --> 00:01:36.020
+ And especially in, you know, 2010, 2011,
+
+00:01:36.020 --> 00:01:39.260
+ as we were moving from buying our own expensive hardware
+
+00:01:39.260 --> 00:01:42.580
+ to virtualization, it was really difficult to virtualize,
+
+00:01:42.580 --> 00:01:45.260
+ like large memory and many processors,
+
+00:01:45.260 --> 00:01:47.780
+ and so we tended to virtualize small boxes.
+
+00:01:47.780 --> 00:01:50.100
+ So if you wanted a big box with, you know,
+
+00:01:50.100 --> 00:01:53.860
+ eight CPUs and 32 gig of RAM, 'cause you needed it,
+
+00:01:53.860 --> 00:01:56.500
+ you tended to have to do something like either buy it
+
+00:01:56.500 --> 00:02:00.780
+ and put it somewhere, lease space, or you had to lease it,
+
+00:02:00.780 --> 00:02:02.700
+ and you had to make, like, a three-year commitment,
+
+00:02:02.700 --> 00:02:05.060
+ 'cause that was a pretty expensive,
+
+00:02:05.060 --> 00:02:08.200
+ you know, $40,000 piece of hardware,
+
+00:02:08.200 --> 00:02:10.700
+ and you needed that hardware 'cause your database.
+
+00:02:10.700 --> 00:02:14.140
+ Another thing for vertical scaling that, you know,
+
+00:02:14.140 --> 00:02:16.040
+ there was a couple years where,
+
+00:02:16.040 --> 00:02:17.360
+ how do you do your database tuning?
+
+00:02:17.360 --> 00:02:20.020
+ Well, I switched to solid-state disk drives,
+
+00:02:20.020 --> 00:02:22.780
+ and like, I'm a genius, and the answer's yeah,
+
+00:02:22.780 --> 00:02:25.060
+ that was a genius move for a while.
+
+00:02:25.060 --> 00:02:28.620
+ And actually, SSDs, when they first came out, were great
+
+00:02:28.620 --> 00:02:33.100
+ because their random access from place to place is fixed,
+
+00:02:33.100 --> 00:02:34.620
+ 'cause they don't have to have a rotational delay
+
+00:02:34.620 --> 00:02:39.340
+ like disk drives do, but then it got even better
+
+00:02:39.340 --> 00:02:41.540
+ because now, if you're reading a bunch
+
+00:02:41.540 --> 00:02:43.940
+ of tiny little blocks, you can actually send a thing
+
+00:02:43.940 --> 00:02:46.660
+ to an SSD that says, like a scatter gatherer,
+
+00:02:46.660 --> 00:02:48.500
+ where you're like, read this, this, this,
+
+00:02:48.500 --> 00:02:50.900
+ here's 32 blocks I want you to read, read 'em all,
+
+00:02:50.900 --> 00:02:52.260
+ and then just tell me when you got 'em,
+
+00:02:52.260 --> 00:02:55.100
+ and then they just start coming back at you.
+
+00:02:55.100 --> 00:02:57.220
+ And vertical scaling has been great.
+
+00:02:57.220 --> 00:03:03.300
+ But vertical scaling is never enough, right?
+
+00:03:03.300 --> 00:03:07.260
+ We never have enough, and so we've gotta find ways to tune.
+
+00:03:07.260 --> 00:03:10.340
+ And so, one of the classic ways
+
+00:03:10.340 --> 00:03:12.300
+ of tuning a relational database
+
+00:03:12.300 --> 00:03:15.120
+ is to add what are called read-only replicas.
+
+00:03:15.120 --> 00:03:18.640
+ And you basically have some kind of software,
+
+00:03:18.640 --> 00:03:20.100
+ maybe even the database itself,
+
+00:03:20.100 --> 00:03:23.460
+ that looks at each of the SQL statements.
+
+00:03:23.460 --> 00:03:27.180
+ Some of them are not making any changes to data,
+
+00:03:27.180 --> 00:03:30.460
+ and some of them are, so an insert, or an update,
+
+00:03:30.460 --> 00:03:33.200
+ or a begin transaction, or something like that.
+
+00:03:33.200 --> 00:03:35.060
+ And you look at that, and you go, ooh, ooh, ooh,
+
+00:03:35.060 --> 00:03:36.380
+ we're gonna have one master database,
+
+00:03:36.380 --> 00:03:38.540
+ and that's a traditional vertically scaled database,
+
+00:03:38.540 --> 00:03:40.460
+ we make it as fast as we can,
+
+00:03:40.460 --> 00:03:42.440
+ and we're gonna take transactions
+
+00:03:42.440 --> 00:03:45.020
+ that either are going to require,
+
+00:03:45.020 --> 00:03:46.640
+ statements that require transaction,
+
+00:03:46.640 --> 00:03:48.340
+ or are gonna change the database.
+
+00:03:49.640 --> 00:03:52.760
+ And we wrote that to the master database server.
+
+00:03:52.760 --> 00:03:54.180
+ And then as changes are made,
+
+00:03:54.180 --> 00:03:55.620
+ it spews out a transaction log.
+
+00:03:55.620 --> 00:03:58.140
+ Transaction logs are how databases are,
+
+00:03:58.140 --> 00:04:00.980
+ ensure that changes are made,
+
+00:04:00.980 --> 00:04:02.600
+ they write it to the transaction log,
+
+00:04:02.600 --> 00:04:04.700
+ then they write it to the actual database,
+
+00:04:04.700 --> 00:04:05.980
+ and if something blows up in the middle,
+
+00:04:05.980 --> 00:04:07.540
+ they go back and look at the transaction log,
+
+00:04:07.540 --> 00:04:10.100
+ and they reapply, that's what transaction logs are for.
+
+00:04:10.100 --> 00:04:13.060
+ But, you can have a number of other servers
+
+00:04:13.060 --> 00:04:14.940
+ that are watching those transaction logs,
+
+00:04:14.940 --> 00:04:16.820
+ and then having a replica of the database,
+
+00:04:16.820 --> 00:04:18.540
+ and then every time they see a transaction,
+
+00:04:18.540 --> 00:04:20.900
+ then they add it to the replica.
+
+00:04:20.900 --> 00:04:24.140
+ And so this actually is kinda base-like,
+
+00:04:24.140 --> 00:04:25.740
+ eventual consistency.
+
+00:04:25.740 --> 00:04:28.300
+ Now, you know, these are delayed
+
+00:04:28.300 --> 00:04:31.020
+ by maybe a quarter of a second, or even less,
+
+00:04:31.020 --> 00:04:33.100
+ depending on how awesome they are,
+
+00:04:33.100 --> 00:04:34.380
+ and how fast the network is,
+
+00:04:34.380 --> 00:04:35.440
+ and how fast the servers are.
+
+00:04:35.440 --> 00:04:37.940
+ So you could think of this as adding
+
+00:04:37.940 --> 00:04:40.420
+ sort of base-like read stuff
+
+00:04:40.420 --> 00:04:43.460
+ to an otherwise acid database.
+
+00:04:43.460 --> 00:04:46.100
+ And then you know things like basic counts,
+
+00:04:46.100 --> 00:04:47.300
+ and selects, and joins,
+
+00:04:47.300 --> 00:04:48.620
+ and transactions that you know
+
+00:04:48.620 --> 00:04:51.100
+ or have no chance of modifying the database,
+
+00:04:51.100 --> 00:04:52.340
+ you send those to the replicas.
+
+00:04:52.340 --> 00:04:54.820
+ And so you can have as many replicas as you want.
+
+00:04:54.820 --> 00:04:56.500
+ You gotta be careful, 'cause at some point,
+
+00:04:56.500 --> 00:04:58.540
+ you can't have a thousand replicas
+
+00:04:58.540 --> 00:05:00.020
+ hitting some poor transaction log,
+
+00:05:00.020 --> 00:05:01.940
+ 'cause there's still only one transaction log.
+
+00:05:01.940 --> 00:05:03.580
+ But the idea of read-only replicas
+
+00:05:03.580 --> 00:05:06.660
+ release the need to completely scale
+
+00:05:06.660 --> 00:05:08.660
+ the master database for the reads.
+
+00:05:08.660 --> 00:05:12.520
+ And there could be brief moments of inconsistency,
+
+00:05:12.520 --> 00:05:13.360
+ but away you go.
+
+00:05:13.360 --> 00:05:15.360
+ Now, in a way, this shows,
+
+00:05:15.360 --> 00:05:17.660
+ we'll see how this becomes kind of the modern
+
+00:05:17.660 --> 00:05:19.020
+ hybrid architecture,
+
+00:05:19.020 --> 00:05:22.780
+ because this is already a blend of acid and base,
+
+00:05:22.780 --> 00:05:25.900
+ because these replicas are ever so slightly
+
+00:05:25.900 --> 00:05:27.580
+ potentially inconsistent.
+
+00:05:27.580 --> 00:05:31.120
+ Multimaster is another kind of thing
+
+00:05:31.120 --> 00:05:32.620
+ where you have two master databases,
+
+00:05:32.620 --> 00:05:36.040
+ but because the master databases has the responsibility
+
+00:05:36.040 --> 00:05:38.580
+ of sort of putting this block on all transactions
+
+00:05:38.580 --> 00:05:42.580
+ on the way until the transaction in flight really completes,
+
+00:05:42.580 --> 00:05:44.740
+ there's a lot of coordination between the masters.
+
+00:05:44.740 --> 00:05:46.820
+ And so, people have this in there,
+
+00:05:46.820 --> 00:05:48.180
+ but it's really a compromise,
+
+00:05:48.180 --> 00:05:52.340
+ because the need to send every lock and every row
+
+00:05:52.340 --> 00:05:54.180
+ and everything that might modify,
+
+00:05:54.180 --> 00:05:57.100
+ all of them to say, here comes X,
+
+00:05:57.100 --> 00:05:59.620
+ I just got a thing to X, and you gotta stop all Xs.
+
+00:05:59.620 --> 00:06:03.700
+ And so, that combination of two master databases
+
+00:06:03.700 --> 00:06:07.540
+ has got to be able to coordinate well enough
+
+00:06:07.540 --> 00:06:09.140
+ to make it from the outside world
+
+00:06:09.140 --> 00:06:11.000
+ you can't ever have consistency.
+
+00:06:11.000 --> 00:06:13.940
+ Now, of course, you can have this multi-masker,
+
+00:06:13.940 --> 00:06:16.700
+ now each master has a transaction log,
+
+00:06:16.700 --> 00:06:18.920
+ they gotta talk to each other's transaction logs,
+
+00:06:18.920 --> 00:06:20.500
+ and they gotta read replicas.
+
+00:06:20.500 --> 00:06:24.180
+ So, multi-master is something that people have used at times,
+
+00:06:24.180 --> 00:06:28.140
+ but usually, it's not a really good solution,
+
+00:06:28.140 --> 00:06:31.260
+ 'cause of so much coordination between the masters,
+
+00:06:31.260 --> 00:06:35.460
+ at some point, it's better just to have a bigger master.
+
+00:06:35.460 --> 00:06:41.180
+ The other common thing is multiple store types,
+
+00:06:41.180 --> 00:06:45.620
+ so things like profile pictures in a blogging system
+
+00:06:45.620 --> 00:06:47.380
+ or a uploaded picture.
+
+00:06:47.380 --> 00:06:49.000
+ You know, you don't really wanna put that in database.
+
+00:06:49.000 --> 00:06:51.140
+ Databases are fine at storing pictures,
+
+00:06:51.140 --> 00:06:52.300
+ they're fine at storing blobs,
+
+00:06:52.300 --> 00:06:55.100
+ you can put PDFs or QuickTime movies in a database,
+
+00:06:55.100 --> 00:06:57.860
+ but it turns out that it just kinda,
+
+00:06:57.860 --> 00:07:00.180
+ for the database backups, and so you tend to say,
+
+00:07:00.180 --> 00:07:01.500
+ you know what, for the blobs,
+
+00:07:01.500 --> 00:07:04.500
+ for the large files that I'm gonna deal with,
+
+00:07:04.500 --> 00:07:06.460
+ I'm gonna have them on some kind of a shared file system,
+
+00:07:06.460 --> 00:07:08.120
+ 'cause that's our mostly,
+
+00:07:08.120 --> 00:07:10.580
+ that's such a read mostly kind of a thing.
+
+00:07:10.580 --> 00:07:11.940
+ And so you just kinda have a hybrid,
+
+00:07:11.940 --> 00:07:12.920
+ where you just say, you know,
+
+00:07:12.920 --> 00:07:15.140
+ I'm gonna have a database table called the,
+
+00:07:15.140 --> 00:07:16.460
+ where are the files,
+
+00:07:16.460 --> 00:07:18.780
+ and then I'm gonna have a file system that has files.
+
+00:07:18.780 --> 00:07:19.860
+ And in the example I'm using,
+
+00:07:19.860 --> 00:07:22.700
+ you're seeing sort of hashed names.
+
+00:07:22.700 --> 00:07:25.140
+ It's common to come up with what's called
+
+00:07:25.140 --> 00:07:27.000
+ a single instance data store,
+
+00:07:27.000 --> 00:07:29.780
+ where you actually read the entire file
+
+00:07:29.780 --> 00:07:33.060
+ and come up with a SHA-1 or some other hash of the file
+
+00:07:33.060 --> 00:07:34.700
+ and use that as the index,
+
+00:07:34.700 --> 00:07:37.740
+ and then you can actually have multiple virtual files
+
+00:07:37.740 --> 00:07:39.100
+ in your relational database
+
+00:07:39.100 --> 00:07:41.300
+ that point to the same physical file,
+
+00:07:41.300 --> 00:07:43.180
+ but then when you're actually gonna serve the physical file,
+
+00:07:43.180 --> 00:07:45.940
+ like a QuickTime movie or a PDF or a JPEG,
+
+00:07:45.940 --> 00:07:48.380
+ you just use the standard open.
+
+00:07:48.380 --> 00:07:49.660
+ You open it, you read it,
+
+00:07:49.660 --> 00:07:52.300
+ and you send the bytes out to the browser or whatever it is.
+
+00:07:52.300 --> 00:07:55.140
+ Now you're deciding how to store all this stuff
+
+00:07:55.140 --> 00:07:56.340
+ inside your application.
+
+00:07:56.340 --> 00:07:59.440
+ There's NoSQL that kinda figures this out,
+
+00:07:59.440 --> 00:08:02.060
+ that automatically says, oh, it's a big blob,
+
+00:08:02.060 --> 00:08:03.960
+ so I'm gonna do it completely differently.
+
+00:08:03.960 --> 00:08:07.940
+ The ACID databases do often store it differently.
+
+00:08:07.940 --> 00:08:11.160
+ The problem is, is things like backup can be problematic,
+
+00:08:11.160 --> 00:08:12.480
+ and so it's nice to have,
+
+00:08:12.480 --> 00:08:14.140
+ with this kind of a multiple store type,
+
+00:08:14.140 --> 00:08:16.020
+ it's nice to have an independent backup
+
+00:08:16.020 --> 00:08:19.540
+ between your relational system and your file system,
+
+00:08:19.540 --> 00:08:22.740
+ just 'cause the, especially if you're storing your files
+
+00:08:22.740 --> 00:08:25.020
+ based on some kind of a hash,
+
+00:08:25.020 --> 00:08:28.380
+ the backup is really beautifully simple for a file system,
+
+00:08:28.380 --> 00:08:30.260
+ and the backup is a little harder
+
+00:08:30.260 --> 00:08:32.740
+ for an ACID-style relational databases,
+
+00:08:32.740 --> 00:08:34.120
+ so multiple store types.
+
+00:08:35.040 --> 00:08:38.180
+ There's also what I'll call a multi-tenant pretend cloud.
+
+00:08:38.180 --> 00:08:39.140
+ I'm a cloud vendor,
+
+00:08:39.140 --> 00:08:41.180
+ but I really don't have a cloud application,
+
+00:08:41.180 --> 00:08:44.400
+ and so what they have is one bunch of application code,
+
+00:08:44.400 --> 00:08:46.420
+ and then they have little tiny,
+
+00:08:46.420 --> 00:08:50.400
+ single-instance relational databases, one for each client,
+
+00:08:50.400 --> 00:08:53.960
+ and then they say, overall, we got like 1,000 clients,
+
+00:08:53.960 --> 00:08:55.700
+ but you also have like 1,000 databases,
+
+00:08:55.700 --> 00:08:57.880
+ and that's not, it's not a bad architecture.
+
+00:08:57.880 --> 00:09:00.120
+ It's actually, it's a beautiful architecture
+
+00:09:00.120 --> 00:09:02.900
+ in that it lets you have a single application
+
+00:09:02.900 --> 00:09:07.180
+ for lots of clients, but then it's not a real,
+
+00:09:07.180 --> 00:09:10.240
+ it's not, the fact that it might have scaled to 10 million,
+
+00:09:10.240 --> 00:09:14.280
+ well, no, it just scaled a bunch of different 80,000,
+
+00:09:14.280 --> 00:09:16.980
+ you know, how many, 100,000, it just,
+
+00:09:16.980 --> 00:09:19.760
+ there's 100, 100,000 person things,
+
+00:09:19.760 --> 00:09:21.980
+ and now it's 10 million, but it's not really 10 million.
+
+00:09:21.980 --> 00:09:24.540
+ So this, I'll call this pretend cloud.
+
+00:09:24.540 --> 00:09:26.540
+ It's not a cloud-scale application.
+
+00:09:26.540 --> 00:09:30.500
+ It is just a multi-tenant application
+
+00:09:30.500 --> 00:09:33.140
+ that is conveniently architected
+
+00:09:33.140 --> 00:09:34.920
+ to look like a cloud application.
+
+00:09:34.920 --> 00:09:37.580
+ And so if we look at this,
+
+00:09:37.580 --> 00:09:40.540
+ and you look at sort of how applications,
+
+00:09:40.540 --> 00:09:41.980
+ let's just imagine email.
+
+00:09:41.980 --> 00:09:45.060
+ This is a map of higher education institutions,
+
+00:09:45.060 --> 00:09:47.180
+ and so you could think of email.
+
+00:09:47.180 --> 00:09:50.060
+ Relational databases were really good at, you know,
+
+00:09:50.060 --> 00:09:53.660
+ handling things between 1,000 and a quarter of a million,
+
+00:09:53.660 --> 00:09:55.820
+ and so you could imagine an email system
+
+00:09:55.820 --> 00:09:57.940
+ with all the students and the alumni,
+
+00:09:57.940 --> 00:10:00.180
+ quarter of a million, half a million, maybe,
+
+00:10:00.180 --> 00:10:01.860
+ and so you got a good relational database,
+
+00:10:01.860 --> 00:10:03.040
+ should buy some hardware,
+
+00:10:03.040 --> 00:10:05.180
+ and you size the hardware for that database,
+
+00:10:05.180 --> 00:10:06.700
+ and the database grows slowly
+
+00:10:06.700 --> 00:10:09.180
+ 'cause you're only gonna pull in, you know,
+
+00:10:09.180 --> 00:10:10.940
+ 15,000 new students a year,
+
+00:10:10.940 --> 00:10:13.420
+ so life was good, right,
+
+00:10:13.420 --> 00:10:16.580
+ because these are all separate databases.
+
+00:10:16.580 --> 00:10:18.200
+ And in that kind of fake cloud
+
+00:10:18.200 --> 00:10:19.920
+ where they're all separate databases,
+
+00:10:19.920 --> 00:10:20.760
+ they're all the same.
+
+00:10:20.760 --> 00:10:23.460
+ These might all be customers of one company,
+
+00:10:23.460 --> 00:10:25.900
+ and, you know, one cloud vendor of email,
+
+00:10:25.900 --> 00:10:28.100
+ but really there's just one database for each of these,
+
+00:10:28.100 --> 00:10:31.180
+ and there's still got a quarter of a million or less, folks.
+
+00:10:31.180 --> 00:10:33.420
+ And this is the world
+
+00:10:33.420 --> 00:10:37.120
+ in which acid-based relational databases evolved,
+
+00:10:37.120 --> 00:10:40.820
+ is handling, let's just say, a quarter of a million or less.
+
+00:10:40.820 --> 00:10:43.440
+ A quarter of a million was a big instance, right?
+
+00:10:43.440 --> 00:10:44.940
+ But if you can handle a quarter of a million,
+
+00:10:44.940 --> 00:10:46.860
+ like Oracle and Postgres and MySQL,
+
+00:10:46.860 --> 00:10:49.440
+ then we can use you for the kind of thing
+
+00:10:49.440 --> 00:10:53.900
+ because we had all these separate little databases.
+
+00:10:53.900 --> 00:10:58.860
+ And so that's the state of databases in 2002.
+
+00:10:58.860 --> 00:11:00.220
+ And up next, we're gonna talk about, like,
+
+00:11:00.220 --> 00:11:01.220
+ what disrupted this,
+
+00:11:01.220 --> 00:11:05.100
+ and that is the first-generation real cloud applications.
+
+00:11:05.100 --> 00:11:07.680
+ (upbeat music)
+

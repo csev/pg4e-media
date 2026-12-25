@@ -1,0 +1,161 @@
+ Hello and welcome to a code walkthrough for PostgreSQL for everybody.
+ The code walkthrough that I'm going to be doing right now is really
+ the install process for setting up the Deno KV Admin.
+ So this is really two parts as described in the lectures.
+ This KV Admin is going to be a Python application that uses web server,
+ web services to talk to a JavaScript application running on Deno Deploy.
+ I'm going to give you the JavaScript application and so
+ you don't have to learn too much JavaScript.
+ You sort of have to look at it and read it and understand it and
+ have a really short lecture on how to do JavaScript.
+ So the first thing you need to do is you need to make a Deno Deploy account.
+ It's 100% free.
+ Don't worry about it.
+ Just go to -deno.com.
+ Now I'm already logged in, so I'm set up, but this is just a free account.
+ And so I'm just using a free account both for my reference implementation of
+ a couple of things that I've got going.
+ I don't think I'll have to pay for it.
+ The things you're going to do to this shouldn't overwhelm my traffic.
+ And so I've got this set up, and so we'll start following the instructions.
+ We're going to go to the Deno Deploy dashboard.
+ In the overview section, we're going to do new playground.
+ And it's going to create a playground for us.
+ And what's a playground?
+ A playground is just like a really tiny deployment.
+ You're going to get a URL.
+ And this one is called Lazy Wolf 17.
+ And this is a URL.
+ At this point, I now have a global web page called Lazy Wolf 17 deno.dev.
+ I mean, I could do all kinds of cool stuff with this.
+ But what I want you to do is I want you to install code that I am giving you.
+ So I just select it all.
+ I'm going to copy this code in the main.ts in the same GitHub repo, the main.ts.
+ It's just one file.
+ So this is all JavaScript.
+ We'll cover this later.
+ The things that you need to work on are the things at the end.
+ There's a cron job that I use in mine because this is also my reference implementation.
+ If you change this cron string as described, it means that it will clear the data only once a month rather than once every hour.
+ Cron is kind of a Unix concept that's also there in Deno.
+ The other thing is this check token.
+ For the rest of this, you're not going to have to change.
+ So now we're going to save it and deploy.
+ And so this is going to take 15 seconds or so.
+ And it just put it out on 32 Deno servers around the world.
+ So now this is the new version.
+ I just upgraded this.
+ And so you'll notice that that Lazy Wolf deno.dev doesn't say hello world in it anymore.
+ It says 404 not found.
+ But if you say slash dump, which is one of the URLs this application handles, it dumps all the request data.
+ So we now have a running server at Lazy Wolf 17.
+ OK.
+ And we just did that.
+ Except ours is called Lazy Wolf 17.
+ And we got a 404 not found.
+ We did a dump.
+ And it's like, there we go.
+ OK, and so we could look for data with KV list books to see if there's anything in the data.
+ KV list books token.
+ We know what the token is.
+ It's 42.
+ And there are no records in there.
+ You could verify this same thing by quickly going into the KV viewer and looking at data.
+ And by the time you're doing this, this UA may be changed.
+ I mean, I don't quite understand why they don't have a way to insert the data.
+ But all they can do is browse the data.
+ We'll come back to this in a second.
+ So let's go back to our Lazy Wolf playground.
+ There's our Lazy Wolf playground.
+ This is where we edit it.
+ We're not going to do much to edit it right now.
+ OK.
+ So we verified that.
+ Yeah, yada.
+ So now we're going to do another thing.
+ We're going to install some code on our laptop.
+ And so I'm going to open this in a new tab.
+ I'm going to open this in a new tab.
+ These are just flat files.
+ I'm going to save this file.
+ Save page as.
+ I'm going to have this in a CSIV desktop code folder.
+ Save that.
+ And then this hidden disc.py.
+ I'm going to save that.
+ Except I'm also going to rename it because KV Admin wants this to be called hidden.py.
+ OK.
+ So I'm going to close these tabs because I've got these down there.
+ Let's go into here.
+ So if I look and I do a PWD, Print Working Directory, LS, I got two files.
+ OK.
+ So it told us to download these.
+ And then it says copy hidden disc.py.
+ And then edit this hidden file.
+ So I'm going to edit the hidden file.
+ And there is a Deno section to it.
+ And instead of using my reference implementation, let's put your URL, which is without the slash.
+ It's lazy wolf 17 Deno dev.
+ OK.
+ So that's the instruction to copy it.
+ And now we're going to talk to Deno KV.
+ I don't need that tab anymore.
+ I don't really need that tab anymore.
+ OK.
+ So we'll get out of here.
+ And I'm going to say Python 3.
+ I'm going to Macintosh.
+ So you could say Python kvadmin.py.
+ So the first thing it does is it checks to see if it can kind of ping using that dump.
+ The dump doesn't take a token, so it can always check to see if the server's name is right.
+ And it does.
+ If it complains, you'll see it with a message like this.
+ It'll say, unable to communicate with Deno.
+ Sometimes it takes a while to start the Deno instance after it's been idle.
+ You might want to access the URL in a browser, wait 30 seconds, and then restart KV Admin.
+ So you just go to your terminal.
+ And you can go to this URL, which we already did.
+ And it wakes it up.
+ And right now, because we're in the playground, it's alive and it's running.
+ But sometimes if you left it for a while, it takes a while for it to come back.
+ That's called cold starting.
+ And so now we are talking to your lazy wolf 17.
+ Remember this KV Admin is kind of like phpMyAdmin or psql.
+ It's a command line way to talk to these systems.
+ So I'll just type help to see what we've got.
+ There's a number of things.
+ There's some samples.
+ This works with JSON documents.
+ And so here's just some JSON documents based on some books that we've been playing with in this course.
+ And set and get are the store.
+ Set/books/hamlet.
+ And then we can just grab some JSON.
+ Don't grab it all.
+ That's just one of them.
+ OK, so this worked.
+ The things that we posted, we sent it with a token.
+ We did all that stuff.
+ So let's really go quickly here.
+ Now let's go back to lazy wolf 17 and look at the KV and look at the data in the KV and boom.
+ Now the lecture talks about this.
+ The real key in KV, there's no tables, but we tend to use that first key as a table, the books table as it were.
+ But it's really just the first key in a hierarchical key.
+ The real key is JavaScript array.
+ And I just happened for my own craziness.
+ I treat this book/hamlet because I got to put it on a URL and then parse it and turn it back into a JavaScript array.
+ We'll cover all that stuff later.
+ And so you see that we've stored something.
+ And you have all these commands like I can do a list of slash books, which is like almost like select star from books.
+ And so there were the records that had books.
+ And so that's pretty much all I wanted to cover in this little video.
+ And that is how to install on.
+ Back to overview.
+ How to install.
+ Let's go. Where's the playground?
+ Put it in the playground.
+ Right. How to install a bit of code.
+ And I'll walk through all this code and I will walk through all the KV Admin code in separate videos.
+ So I hope that this helps you get things started because you probably want to install this stuff before you're walking through it.
+ So that you watch my walkthrough videos so that you can actually look at the code that you're really running.
+ OK. Hope this helps.
+ Cheers.

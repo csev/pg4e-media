@@ -1,0 +1,1445 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.120
+ Hello, and welcome to my lecture on the Deno key value store.
+
+00:00:03.120 --> 00:00:04.480
+ My name is Charles Severance.
+
+00:00:04.480 --> 00:00:06.640
+ I'm a professor at the University of Michigan
+
+00:00:06.640 --> 00:00:08.680
+ School of Information.
+
+00:00:08.680 --> 00:00:13.280
+ So Deno emerged from the Node.js server project.
+
+00:00:13.280 --> 00:00:18.040
+ Node.js was a tremendous new opportunity
+
+00:00:18.040 --> 00:00:19.800
+ when it made it possible for JavaScript
+
+00:00:19.800 --> 00:00:22.040
+ to really be a server for web applications.
+
+00:00:22.040 --> 00:00:24.960
+ And the nice thing about JavaScript and the server
+
+00:00:24.960 --> 00:00:27.360
+ and the client is the browser does JavaScript.
+
+00:00:27.360 --> 00:00:28.800
+ And if the server does JavaScript,
+
+00:00:28.800 --> 00:00:30.880
+ they can kind of share code and execution
+
+00:00:30.880 --> 00:00:33.080
+ can move back and forth.
+
+00:00:33.080 --> 00:00:36.360
+ Node was founded in 2009 by a fella named Ryan Dahl.
+
+00:00:36.360 --> 00:00:39.680
+ And it was very, very successful.
+
+00:00:39.680 --> 00:00:42.320
+ But in 2018, Ryan Dahl founded Deno,
+
+00:00:42.320 --> 00:00:44.400
+ which is Node spelled backwards.
+
+00:00:44.400 --> 00:00:47.080
+ And that's not just random.
+
+00:00:47.080 --> 00:00:49.080
+ He wanted a fresh start.
+
+00:00:49.080 --> 00:00:53.440
+ The problem is that Node came on very early.
+
+00:00:53.440 --> 00:00:56.800
+ And some things got locked in early days
+
+00:00:56.800 --> 00:00:59.280
+ that you might want to change as an architect
+
+00:00:59.280 --> 00:01:00.840
+ for a piece of software.
+
+00:01:00.840 --> 00:01:03.200
+ And you couldn't just change it.
+
+00:01:03.200 --> 00:01:05.040
+ And it became really big business.
+
+00:01:05.040 --> 00:01:07.320
+ And the stakes became really high.
+
+00:01:07.320 --> 00:01:11.120
+ And so Ryan, who was trying to do cool, innovative, next
+
+00:01:11.120 --> 00:01:14.200
+ generation stuff, found himself kind of limited
+
+00:01:14.200 --> 00:01:15.160
+ in the innovation.
+
+00:01:15.160 --> 00:01:16.400
+ And every time he wanted to do something,
+
+00:01:16.400 --> 00:01:18.560
+ a bunch of people yelled at him because they
+
+00:01:18.560 --> 00:01:20.880
+ had millions, if not billions of dollars,
+
+00:01:20.880 --> 00:01:23.920
+ invested in that product.
+
+00:01:23.920 --> 00:01:26.520
+ A number of things kind of manifested themselves
+
+00:01:26.520 --> 00:01:31.440
+ as part of the pain of Node after 10 years.
+
+00:01:31.440 --> 00:01:34.360
+ First off, there was a typing.
+
+00:01:34.360 --> 00:01:37.240
+ There was a JavaScript dialect battle,
+
+00:01:37.240 --> 00:01:41.760
+ whether JavaScript Pure or TypeScript was going to win.
+
+00:01:41.760 --> 00:01:44.720
+ And TypeScript, a lot of people like it.
+
+00:01:44.720 --> 00:01:47.480
+ It adds types to JavaScript.
+
+00:01:47.480 --> 00:01:48.920
+ And the hope was--
+
+00:01:48.920 --> 00:01:50.880
+ and this is a battle that raged for a while--
+
+00:01:50.880 --> 00:01:54.080
+ the TypeScript would become not just a preprocessor,
+
+00:01:54.080 --> 00:01:56.600
+ but it would just become the new JavaScript.
+
+00:01:56.600 --> 00:01:59.720
+ And that didn't happen.
+
+00:01:59.720 --> 00:02:04.000
+ And so there was some large falling out
+
+00:02:04.000 --> 00:02:06.480
+ between the TypeScript and JavaScript.
+
+00:02:06.480 --> 00:02:07.960
+ It's gotten a little better now.
+
+00:02:07.960 --> 00:02:11.880
+ But Node sort of just bounced through that whole thing.
+
+00:02:11.880 --> 00:02:14.240
+ Support of TypeScript, not support of TypeScript.
+
+00:02:14.240 --> 00:02:16.800
+ The libraries would support TypeScript or not support.
+
+00:02:16.800 --> 00:02:20.320
+ And it was just kind of a frustrating thing.
+
+00:02:20.320 --> 00:02:24.400
+ Node started as a really kind of empty technology base.
+
+00:02:24.400 --> 00:02:27.080
+ It was an interpreter for JavaScript
+
+00:02:27.080 --> 00:02:28.920
+ that could run in the server.
+
+00:02:28.920 --> 00:02:30.240
+ And it wasn't opinionated.
+
+00:02:30.240 --> 00:02:31.880
+ It was just kind of--
+
+00:02:31.880 --> 00:02:32.760
+ it's like a language.
+
+00:02:32.760 --> 00:02:33.840
+ Like Python's a language.
+
+00:02:33.840 --> 00:02:36.640
+ Like Ruby is on a language.
+
+00:02:36.640 --> 00:02:39.560
+ And so Node started out as not particularly opinionated.
+
+00:02:39.560 --> 00:02:41.560
+ It could just run code.
+
+00:02:41.560 --> 00:02:44.840
+ And so to do anything useful with Node,
+
+00:02:44.840 --> 00:02:47.560
+ you had to add a series of modules
+
+00:02:47.560 --> 00:02:51.680
+ that almost became independent projects of their own right.
+
+00:02:51.680 --> 00:02:54.400
+ And this led to the fact that there was kind of nothing
+
+00:02:54.400 --> 00:02:57.120
+ really built into Node.
+
+00:02:57.120 --> 00:02:59.560
+ And then you had all these dependencies.
+
+00:02:59.560 --> 00:03:03.760
+ And there's all this sort of funny, funny jokes
+
+00:03:03.760 --> 00:03:07.520
+ about how dependencies are hard to maintain.
+
+00:03:07.520 --> 00:03:09.640
+ And you're always getting new versions of stuff.
+
+00:03:09.640 --> 00:03:12.920
+ And you could end up with many hundreds of dependencies
+
+00:03:12.920 --> 00:03:13.800
+ in a large project.
+
+00:03:13.800 --> 00:03:15.720
+ And that is kind of a risk.
+
+00:03:15.720 --> 00:03:19.800
+ And it just became difficult to maintain and improve Node,
+
+00:03:19.800 --> 00:03:21.920
+ as I said before.
+
+00:03:21.920 --> 00:03:26.680
+ The other thing that happened was over that same past time
+
+00:03:26.680 --> 00:03:31.000
+ period, the notion of distributed web architectures
+
+00:03:31.000 --> 00:03:33.080
+ really came to the fore.
+
+00:03:33.080 --> 00:03:34.560
+ And it's kind of silly.
+
+00:03:34.560 --> 00:03:37.080
+ You're going to go to Amazon and rent a server
+
+00:03:37.080 --> 00:03:39.200
+ and pay for bandwidth for that server
+
+00:03:39.200 --> 00:03:42.320
+ and then put all your CSS files and your image files
+
+00:03:42.320 --> 00:03:46.560
+ and all that stuff from some one server sitting in a giant
+
+00:03:46.560 --> 00:03:49.480
+ warehouse in Ohio in the United States of America.
+
+00:03:49.480 --> 00:03:51.960
+ Well, it's slow because all the connections in the whole world
+
+00:03:51.960 --> 00:03:52.640
+ are coming there.
+
+00:03:52.640 --> 00:03:55.280
+ And the farther away you are, the slower the connection is.
+
+00:03:55.280 --> 00:03:57.640
+ And the bandwidth outgoing is expensive.
+
+00:03:57.640 --> 00:03:59.400
+ And it's not good for web architectures
+
+00:03:59.400 --> 00:04:02.360
+ because if you have to go across the Pacific Ocean,
+
+00:04:02.360 --> 00:04:04.440
+ say from the United States to Korea,
+
+00:04:04.440 --> 00:04:12.480
+ that takes a while and uses extremely scarce under ocean cables.
+
+00:04:12.480 --> 00:04:13.760
+ And so it's expensive.
+
+00:04:13.760 --> 00:04:14.760
+ It's slow.
+
+00:04:14.760 --> 00:04:18.080
+ And so from the beginning, there was this notion
+
+00:04:18.080 --> 00:04:22.000
+ that we would want to cache static assets like images,
+
+00:04:22.000 --> 00:04:24.880
+ et cetera, JavaScript files near the edge,
+
+00:04:24.880 --> 00:04:28.560
+ meaning not going underneath Atlantic or Pacific Ocean,
+
+00:04:28.560 --> 00:04:30.800
+ but somewhere on the other end.
+
+00:04:30.800 --> 00:04:35.000
+ And so there's a company called Akamai very early on,
+
+00:04:35.000 --> 00:04:37.000
+ Amazon CloudFront, Cloudflare--
+
+00:04:37.000 --> 00:04:39.960
+ I'll talk about that more-- and Fastly and Netlify.
+
+00:04:39.960 --> 00:04:44.480
+ And these are all organizations that put--
+
+00:04:44.480 --> 00:04:46.840
+ all around the world put servers.
+
+00:04:46.840 --> 00:04:48.920
+ And then for various amounts of money,
+
+00:04:48.920 --> 00:04:51.960
+ let us put our static assets in.
+
+00:04:51.960 --> 00:04:53.920
+ But then what happened was is it would
+
+00:04:53.920 --> 00:04:58.040
+ be really smart about finding those assets at a server that
+
+00:04:58.040 --> 00:05:00.360
+ is closer to the customer and not
+
+00:05:00.360 --> 00:05:04.260
+ having to transfer them all the way from a single little Linux,
+
+00:05:04.260 --> 00:05:08.040
+ virtual Linux environment running in Ohio.
+
+00:05:08.040 --> 00:05:11.160
+ So I use the one right now called Cloudflare.
+
+00:05:11.160 --> 00:05:14.680
+ And I'm not sure Cloudflare is the best.
+
+00:05:14.680 --> 00:05:15.840
+ I love it.
+
+00:05:15.840 --> 00:05:17.720
+ And the thing I like about it is it's free.
+
+00:05:17.720 --> 00:05:20.520
+ And a lot of those other ones, they try to get your money
+
+00:05:20.520 --> 00:05:21.780
+ right away.
+
+00:05:21.780 --> 00:05:26.120
+ So Akamai was very expensive and very awesome.
+
+00:05:26.120 --> 00:05:28.840
+ And really big folks who had lots of money
+
+00:05:28.840 --> 00:05:30.080
+ used it right away.
+
+00:05:30.080 --> 00:05:31.460
+ But I couldn't.
+
+00:05:31.460 --> 00:05:34.360
+ I wasn't going to pay thousands of dollars
+
+00:05:34.360 --> 00:05:38.280
+ for serving a small amount of static content near the edge.
+
+00:05:38.280 --> 00:05:42.680
+ So whether I'm in Asia or Europe or South Africa,
+
+00:05:42.680 --> 00:05:45.880
+ I would love to be able to put my static assets there.
+
+00:05:45.880 --> 00:05:49.440
+ The difference was Cloudflare was free.
+
+00:05:49.440 --> 00:05:51.200
+ And the smart thing that Cloudflare did
+
+00:05:51.200 --> 00:05:55.500
+ was they realized that they could convince these people
+
+00:05:55.500 --> 00:06:00.420
+ in each of the countries not to fill up their under ocean
+
+00:06:00.420 --> 00:06:02.440
+ cables with a bunch of static stuff
+
+00:06:02.440 --> 00:06:04.240
+ if they would just put a Cloudflare server.
+
+00:06:04.240 --> 00:06:06.720
+ And then the Cloudflare would get a copy of my stuff
+
+00:06:06.720 --> 00:06:08.880
+ and serve it within the country and not
+
+00:06:08.880 --> 00:06:13.240
+ waste the precious transatlantic, trans-pacific,
+
+00:06:13.240 --> 00:06:15.780
+ et cetera bandwidth.
+
+00:06:15.780 --> 00:06:19.720
+ And so the other thing that the Cloudflare did, for example,
+
+00:06:19.720 --> 00:06:22.120
+ is because they have all these servers in all
+
+00:06:22.120 --> 00:06:25.520
+ of these countries and on all these continents,
+
+00:06:25.520 --> 00:06:27.460
+ if someone was doing what's called a distributed
+
+00:06:27.460 --> 00:06:30.040
+ denial-of-service, which is they wake up
+
+00:06:30.040 --> 00:06:34.760
+ a bunch of zombie computers and they attack your system,
+
+00:06:34.760 --> 00:06:37.000
+ it's really hard to track them, except for the fact
+
+00:06:37.000 --> 00:06:40.560
+ that Cloudflare had all of the traffic going through,
+
+00:06:40.560 --> 00:06:42.840
+ let's just say, 150 different servers.
+
+00:06:42.840 --> 00:06:45.940
+ And if one zombie popped up in one country
+
+00:06:45.940 --> 00:06:49.240
+ and then the same zombie popped up in another country,
+
+00:06:49.240 --> 00:06:51.200
+ Cloudflare could see that it was happening,
+
+00:06:51.200 --> 00:06:53.760
+ which where we could never see what was happening.
+
+00:06:53.760 --> 00:06:56.960
+ So they had distributed denial-of-service protection
+
+00:06:56.960 --> 00:06:59.600
+ and it was free.
+
+00:06:59.600 --> 00:07:03.680
+ I mean, seriously free, amazing.
+
+00:07:03.680 --> 00:07:08.760
+ And so the actual server is a single EC2 server
+
+00:07:08.760 --> 00:07:11.600
+ that cost me like $14 a month in Amazon,
+
+00:07:11.600 --> 00:07:16.240
+ backed by a single database, MySQL database.
+
+00:07:16.240 --> 00:07:19.760
+ And my server is kind of behind a VPN
+
+00:07:19.760 --> 00:07:21.920
+ and it only accepts network connections
+
+00:07:21.920 --> 00:07:24.640
+ from Cloudflare servers, which means it's really difficult
+
+00:07:24.640 --> 00:07:26.000
+ to give me a denial-of-service
+
+00:07:26.000 --> 00:07:28.680
+ because you're attacking Cloudflare,
+
+00:07:28.680 --> 00:07:29.920
+ you're not attacking me.
+
+00:07:29.920 --> 00:07:32.880
+ And if you look at the domain name,
+
+00:07:32.880 --> 00:07:34.820
+ depending where you are in the world,
+
+00:07:34.820 --> 00:07:38.000
+ you will see on a domain name lookup,
+
+00:07:38.000 --> 00:07:40.200
+ Cloudflare will give you a different IP address.
+
+00:07:40.200 --> 00:07:42.240
+ So depending on where you are in the world
+
+00:07:42.240 --> 00:07:44.260
+ with hundreds of servers all over the world
+
+00:07:44.260 --> 00:07:48.260
+ on every major continent, Cloudflare has a presence
+
+00:07:48.260 --> 00:07:53.260
+ and it gives you the domain that points to its local system.
+
+00:07:53.260 --> 00:07:58.660
+ And then those servers forward your data to me in Ohio,
+
+00:07:58.660 --> 00:08:02.800
+ in the United States of America, a $14 a month server.
+
+00:08:02.800 --> 00:08:05.800
+ And so you cannot connect to my server.
+
+00:08:05.800 --> 00:08:07.520
+ I can connect to it for maintenance,
+
+00:08:07.520 --> 00:08:10.080
+ but you cannot connect to it no matter how you try.
+
+00:08:10.080 --> 00:08:13.240
+ I can even tell you what the IP address of that server is
+
+00:08:13.240 --> 00:08:15.680
+ and you won't be able to connect to it
+
+00:08:15.680 --> 00:08:19.920
+ because of kind of an incoming VPN that Cloudflare gives me.
+
+00:08:19.920 --> 00:08:22.080
+ So I can think of Cloudflare as this big thing.
+
+00:08:22.080 --> 00:08:25.760
+ It's not, it's many little things geographically distributed.
+
+00:08:25.760 --> 00:08:29.040
+ It caches my static asset, it handles my DNS,
+
+00:08:29.040 --> 00:08:32.120
+ it handles my termination and my HTTPS certificates,
+
+00:08:32.120 --> 00:08:35.120
+ meaning that I don't need to have a certificate
+
+00:08:35.120 --> 00:08:37.440
+ because Cloudflare in their servers
+
+00:08:37.440 --> 00:08:38.880
+ generates certificates for me
+
+00:08:38.880 --> 00:08:41.700
+ and handles all the HTTPS processing.
+
+00:08:41.700 --> 00:08:44.440
+ And DDoS or distributed denial-of-service,
+
+00:08:45.560 --> 00:08:48.600
+ my mitigation with thousands of servers
+
+00:08:48.600 --> 00:08:51.980
+ and large amounts of disks all geographically distributed.
+
+00:08:51.980 --> 00:08:55.960
+ So in 2018, Cloudflare added this concept.
+
+00:08:55.960 --> 00:08:58.000
+ We've got all these servers sitting out there.
+
+00:08:58.000 --> 00:09:00.640
+ They got, they're not too busy.
+
+00:09:00.640 --> 00:09:03.280
+ So how about if we make it so that people like me
+
+00:09:03.280 --> 00:09:05.360
+ can install a little bit of JavaScript,
+
+00:09:05.360 --> 00:09:07.360
+ not maybe our whole application,
+
+00:09:07.360 --> 00:09:09.560
+ but what they call JavaScript workers.
+
+00:09:09.560 --> 00:09:14.000
+ And it had to do with as web applications were evolving
+
+00:09:14.000 --> 00:09:16.000
+ from static HTML in the browser
+
+00:09:16.000 --> 00:09:17.520
+ to JavaScript in the browser
+
+00:09:17.520 --> 00:09:20.320
+ and then web services on the backend.
+
+00:09:20.320 --> 00:09:21.760
+ I mean, that's pretty cool,
+
+00:09:21.760 --> 00:09:24.040
+ except there are some things that you want
+
+00:09:24.040 --> 00:09:26.500
+ to share with your application,
+
+00:09:26.500 --> 00:09:29.280
+ like secrets or connection strings or something.
+
+00:09:29.280 --> 00:09:31.800
+ You don't want to put that in the user's browser
+
+00:09:31.800 --> 00:09:33.800
+ where they can view source and see it.
+
+00:09:33.800 --> 00:09:36.380
+ And so you could take parts of your application
+
+00:09:36.380 --> 00:09:39.480
+ that you wanted to keep protected and sensitive
+
+00:09:39.480 --> 00:09:41.440
+ and put that in the JavaScript workers
+
+00:09:41.440 --> 00:09:43.040
+ running on Cloudflare hardware.
+
+00:09:43.040 --> 00:09:46.000
+ And then make the connections.
+
+00:09:46.000 --> 00:09:48.440
+ And so you didn't have to share sensitive information.
+
+00:09:48.440 --> 00:09:49.920
+ And so that's pretty cool.
+
+00:09:49.920 --> 00:09:51.580
+ And it seemed like it made a lot of sense.
+
+00:09:51.580 --> 00:09:54.980
+ JavaScript, because of the work that Node has done
+
+00:09:54.980 --> 00:09:55.920
+ in the last decade,
+
+00:09:55.920 --> 00:09:57.880
+ JavaScript has become pretty adept
+
+00:09:57.880 --> 00:10:00.600
+ at running inside of server code.
+
+00:10:00.600 --> 00:10:02.960
+ And it's got all this beautiful isolation,
+
+00:10:02.960 --> 00:10:04.760
+ the sandboxing, et cetera,
+
+00:10:04.760 --> 00:10:08.400
+ that makes it easy for it to have a quick cold start,
+
+00:10:08.400 --> 00:10:10.480
+ run a little bit, be isolated
+
+00:10:10.480 --> 00:10:12.520
+ from many other JavaScript workers,
+
+00:10:12.520 --> 00:10:14.440
+ and then go away.
+
+00:10:14.440 --> 00:10:16.300
+ And if you had a heavy duty site,
+
+00:10:16.300 --> 00:10:20.560
+ you might have 3000 JavaScript workers available
+
+00:10:20.560 --> 00:10:22.680
+ and talking to one another as well.
+
+00:10:22.680 --> 00:10:25.360
+ The JavaScript workers could talk to one another.
+
+00:10:25.360 --> 00:10:26.840
+ So this seemed like pretty cool.
+
+00:10:26.840 --> 00:10:31.480
+ My applications are PHP and then some JavaScript
+
+00:10:31.480 --> 00:10:36.000
+ in the front end and CSS and HTML.
+
+00:10:36.000 --> 00:10:37.460
+ And so the thing that's going back and forth
+
+00:10:37.460 --> 00:10:40.000
+ between my servers and Cloudflare is HTML.
+
+00:10:40.000 --> 00:10:42.540
+ And the thing that's going back and forth
+
+00:10:42.540 --> 00:10:44.040
+ through short, quick connections
+
+00:10:44.040 --> 00:10:47.620
+ between Cloudflare and you is also HTML.
+
+00:10:47.620 --> 00:10:53.760
+ So I never really wrote much code for Cloudflare workers.
+
+00:10:53.760 --> 00:10:56.140
+ It felt to me like Cloudflare workers
+
+00:10:56.140 --> 00:10:58.640
+ was kind of the first one that I saw.
+
+00:10:58.640 --> 00:11:01.080
+ And I'm like, I kind of scratched my head
+
+00:11:01.080 --> 00:11:02.900
+ and I'm like, okay, how could I use this?
+
+00:11:02.900 --> 00:11:06.600
+ I really can't convert my whole application to it.
+
+00:11:06.600 --> 00:11:10.780
+ And it just felt like it was too emergent.
+
+00:11:10.780 --> 00:11:14.160
+ And it just didn't seem like it was going
+
+00:11:14.160 --> 00:11:15.560
+ to be a standard in any way.
+
+00:11:15.560 --> 00:11:18.600
+ And so they were playing with it and releasing new versions.
+
+00:11:18.600 --> 00:11:21.480
+ And so I just like step back when I see something like that.
+
+00:11:21.480 --> 00:11:25.520
+ And I had no idea how the cost might scale, right?
+
+00:11:25.520 --> 00:11:28.080
+ And so I just kind of stayed away.
+
+00:11:28.080 --> 00:11:32.720
+ And what I really want to do is find an opportunity
+
+00:11:32.720 --> 00:11:35.480
+ to experiment with a small part of a production application
+
+00:11:35.480 --> 00:11:37.560
+ that I could back off.
+
+00:11:37.560 --> 00:11:39.920
+ And I still never ran into that.
+
+00:11:39.920 --> 00:11:42.440
+ I kept, you know, I teach more classes
+
+00:11:42.440 --> 00:11:44.420
+ rather than build new technology
+
+00:11:44.420 --> 00:11:46.800
+ that would make use of Cloudflare.
+
+00:11:46.800 --> 00:11:48.920
+ And so last year or so,
+
+00:11:48.920 --> 00:11:52.240
+ I've been hearing more and more about Deno.
+
+00:11:52.240 --> 00:11:53.680
+ It's like a modern Node.js.
+
+00:11:53.680 --> 00:11:55.480
+ I never liked Node.js.
+
+00:11:55.480 --> 00:11:58.580
+ It turns out it wasn't that I didn't like Node.js.
+
+00:11:58.580 --> 00:12:00.440
+ I didn't like Express.
+
+00:12:00.440 --> 00:12:03.320
+ Express is the thing that turns Node.js into a web server.
+
+00:12:03.320 --> 00:12:06.040
+ And I just didn't like Express.
+
+00:12:06.040 --> 00:12:08.760
+ And I didn't like all the promises.
+
+00:12:08.760 --> 00:12:11.560
+ I didn't like all of the ways that you wrote code.
+
+00:12:11.560 --> 00:12:13.600
+ It looked ugly to me.
+
+00:12:13.600 --> 00:12:15.720
+ But then again, over like the past few years,
+
+00:12:15.720 --> 00:12:17.600
+ we got async/await.
+
+00:12:17.600 --> 00:12:20.080
+ And the promises are not as scary looking.
+
+00:12:20.080 --> 00:12:23.400
+ And I can, for an old mainframe person like me,
+
+00:12:23.400 --> 00:12:25.720
+ I can read and write JavaScript.
+
+00:12:25.720 --> 00:12:28.640
+ I just need to know when to put async
+
+00:12:28.640 --> 00:12:30.480
+ and when to put await, and that's cool.
+
+00:12:30.480 --> 00:12:32.260
+ And I'm beginning to learn that.
+
+00:12:32.260 --> 00:12:37.260
+ And so the JavaScript has gotten better.
+
+00:12:37.260 --> 00:12:41.240
+ And Deno is based on modern JavaScript.
+
+00:12:41.240 --> 00:12:43.400
+ Now, the thing that I like about Deno
+
+00:12:43.400 --> 00:12:46.900
+ is Deno has insourced a lot of the little dependencies
+
+00:12:46.900 --> 00:12:48.980
+ for basic JavaScript capabilities,
+
+00:12:48.980 --> 00:12:51.120
+ like signing a JSON web token.
+
+00:12:51.120 --> 00:12:53.900
+ If you're doing that node, you got some dependency.
+
+00:12:53.900 --> 00:12:56.000
+ And there's some little open source project
+
+00:12:56.000 --> 00:12:57.000
+ of eight or nine people.
+
+00:12:57.000 --> 00:13:00.060
+ And it probably is important, but you're depending on that.
+
+00:13:00.060 --> 00:13:05.060
+ But what Deno does is it pulls the basic stuff in.
+
+00:13:05.060 --> 00:13:08.320
+ It also has chosen to support both JavaScript
+
+00:13:08.320 --> 00:13:10.080
+ and TypeScript out of the box,
+
+00:13:10.080 --> 00:13:13.240
+ which means it has enough built-in stuff
+
+00:13:13.240 --> 00:13:15.000
+ so that if you write TypeScript, it works.
+
+00:13:15.000 --> 00:13:16.280
+ And if you write JavaScript, it works.
+
+00:13:16.280 --> 00:13:18.400
+ So it's not making a choice,
+
+00:13:18.400 --> 00:13:20.760
+ but it also means that all those standard libraries
+
+00:13:20.760 --> 00:13:24.480
+ that Deno has also are work in JavaScript and TypeScript,
+
+00:13:24.480 --> 00:13:27.040
+ which gives the market, i.e. me,
+
+00:13:27.040 --> 00:13:29.840
+ the choice to use JavaScript when we feel like it
+
+00:13:29.840 --> 00:13:32.160
+ and TypeScript when we feel like it.
+
+00:13:32.160 --> 00:13:35.980
+ And so node becomes like Django.
+
+00:13:35.980 --> 00:13:39.920
+ Django turns Python into a web server
+
+00:13:39.920 --> 00:13:43.280
+ 'cause it has a bunch of stuff built in.
+
+00:13:43.280 --> 00:13:46.240
+ It's got some batteries included and it's opinionated.
+
+00:13:46.240 --> 00:13:49.080
+ Now, I haven't rewrote all my code
+
+00:13:49.080 --> 00:13:52.040
+ 'cause Deno 2 just came out like a few months
+
+00:13:52.040 --> 00:13:54.120
+ before I'm recording this lecture.
+
+00:13:54.120 --> 00:13:59.120
+ But the thing that got my interest related to this course
+
+00:13:59.960 --> 00:14:02.560
+ is it's more than a server.
+
+00:14:02.560 --> 00:14:07.140
+ And this is something that Ryan Dahl has realized,
+
+00:14:07.140 --> 00:14:10.440
+ and that is he just built Node.js
+
+00:14:10.440 --> 00:14:12.600
+ and let everybody else make all the money on it.
+
+00:14:12.600 --> 00:14:16.440
+ And that left his open source project not well supported.
+
+00:14:16.440 --> 00:14:22.240
+ And so he wants to make money off the hosting of Deno
+
+00:14:22.240 --> 00:14:24.880
+ by giving us a commercial service
+
+00:14:24.880 --> 00:14:27.160
+ that is a distributed hosting.
+
+00:14:27.160 --> 00:14:29.120
+ Cloudflare is a commercial service.
+
+00:14:29.120 --> 00:14:31.640
+ And so you can write a Deno application
+
+00:14:31.640 --> 00:14:34.560
+ and you can go to Deno.com and you can distribute it.
+
+00:14:34.560 --> 00:14:36.680
+ Matter of fact, you will in this course.
+
+00:14:36.680 --> 00:14:40.720
+ And it's cool and it's a way of supporting open source.
+
+00:14:40.720 --> 00:14:42.840
+ Now, what's cool is they release it all.
+
+00:14:42.840 --> 00:14:45.680
+ So if you just wanna go get a bunch of Amazon things
+
+00:14:45.680 --> 00:14:50.000
+ in Hong Kong and Ohio and Amsterdam,
+
+00:14:50.000 --> 00:14:52.360
+ you can make Deno Deploy work for you.
+
+00:14:52.360 --> 00:14:55.200
+ And so it's not like it's lock-in.
+
+00:14:55.200 --> 00:14:57.200
+ Cloudflare is more lock-in to me.
+
+00:14:57.200 --> 00:15:00.040
+ So Deno Deploy means if I really feel like it
+
+00:15:00.040 --> 00:15:03.120
+ and I don't want to pay for their hosting,
+
+00:15:03.120 --> 00:15:05.360
+ I can pay for the underlying hardware
+
+00:15:05.360 --> 00:15:06.480
+ and do my own hosting.
+
+00:15:06.480 --> 00:15:07.640
+ And that's really cool.
+
+00:15:07.640 --> 00:15:10.560
+ But the thing that really got me going as a teacher
+
+00:15:10.560 --> 00:15:12.240
+ is it's free, permanently free
+
+00:15:12.240 --> 00:15:13.680
+ for low volume developer sites.
+
+00:15:13.680 --> 00:15:15.200
+ And that's really important
+
+00:15:15.200 --> 00:15:19.080
+ 'cause now I can have you do things and not make you pay.
+
+00:15:19.080 --> 00:15:20.960
+ Then the other thing that I really love about Deno
+
+00:15:20.960 --> 00:15:23.920
+ is it has this built-in JSON database,
+
+00:15:23.920 --> 00:15:28.840
+ kind of like a MongoDB that's every deploy instance.
+
+00:15:28.840 --> 00:15:32.520
+ And so when you create the server code,
+
+00:15:32.520 --> 00:15:35.680
+ it co-creates a database for you.
+
+00:15:35.680 --> 00:15:37.320
+ Now, it's not an SQL database.
+
+00:15:37.320 --> 00:15:38.160
+ That's the point.
+
+00:15:38.160 --> 00:15:41.600
+ We're in a non-acid situation here.
+
+00:15:41.600 --> 00:15:44.080
+ And so we're gonna have a distributed database.
+
+00:15:44.080 --> 00:15:45.280
+ It's not gonna be acid.
+
+00:15:45.280 --> 00:15:49.200
+ It's gonna be eventual consistency, but it comes.
+
+00:15:49.200 --> 00:15:51.960
+ And then you also don't have to build
+
+00:15:51.960 --> 00:15:54.800
+ a messaging infrastructure because Deno KV
+
+00:15:54.800 --> 00:15:58.120
+ includes its own messaging infrastructure.
+
+00:15:58.120 --> 00:16:01.040
+ Publish, subscribe, and worldwide notifications.
+
+00:16:01.040 --> 00:16:02.520
+ It's kind of like a Redis.
+
+00:16:02.520 --> 00:16:04.320
+ So you kind of got a simple database.
+
+00:16:04.320 --> 00:16:06.400
+ You got a simple notification server,
+
+00:16:06.400 --> 00:16:09.680
+ and you got free commercial hosting all around the world.
+
+00:16:09.680 --> 00:16:10.520
+ Okay?
+
+00:16:10.520 --> 00:16:15.280
+ And so it's a cool idea.
+
+00:16:15.280 --> 00:16:17.280
+ And just for completeness,
+
+00:16:17.280 --> 00:16:22.040
+ I should note that there are other products in this space.
+
+00:16:22.040 --> 00:16:23.360
+ Cloudflare Workers.
+
+00:16:23.360 --> 00:16:25.600
+ Cloudflare Workers now has a key value database.
+
+00:16:25.600 --> 00:16:27.480
+ Cloudflare Workers has notifications.
+
+00:16:27.480 --> 00:16:31.320
+ So I think Cloudflare is kind of playing catch-up with Deno
+
+00:16:31.320 --> 00:16:33.720
+ 'cause people are, Deno is still,
+
+00:16:33.720 --> 00:16:35.440
+ Cloudflare is a very mature company,
+
+00:16:35.440 --> 00:16:38.000
+ and Deno is an upstart to some degree.
+
+00:16:38.000 --> 00:16:40.360
+ And Cloudflare doesn't want to lose all the people
+
+00:16:40.360 --> 00:16:43.040
+ that have invested in workers to Deno.
+
+00:16:43.040 --> 00:16:46.480
+ There's other things like UpStash and Amazon's DynamoDB
+
+00:16:46.480 --> 00:16:48.000
+ and Google's Firestore and Firebase
+
+00:16:48.000 --> 00:16:51.000
+ that have similar kinds of distributed computing,
+
+00:16:51.000 --> 00:16:53.600
+ distributed data environments.
+
+00:16:53.600 --> 00:16:57.080
+ And the folks that I know from big companies that I say,
+
+00:16:57.080 --> 00:16:59.200
+ "What do you guys use?"
+
+00:16:59.200 --> 00:17:01.880
+ Those folks that use this stuff at scale say,
+
+00:17:01.880 --> 00:17:05.720
+ "It is wonderful, but you have to have deep pockets."
+
+00:17:05.720 --> 00:17:09.200
+ Meaning that it's great to delegate to all these companies,
+
+00:17:09.200 --> 00:17:12.520
+ to all the scaling and the distribution of it all.
+
+00:17:12.520 --> 00:17:14.440
+ It's wonderful because then you can focus
+
+00:17:14.440 --> 00:17:15.720
+ on your application.
+
+00:17:15.720 --> 00:17:19.080
+ But you better be ready to write checks
+
+00:17:19.080 --> 00:17:21.760
+ that are four figures, five figures,
+
+00:17:21.760 --> 00:17:25.640
+ and low six figures potentially per month
+
+00:17:25.640 --> 00:17:29.640
+ to do build and support large-scale applications.
+
+00:17:29.640 --> 00:17:31.800
+ Now, you might think six figures is expensive,
+
+00:17:31.800 --> 00:17:35.600
+ but six figures is also the cost of a developer.
+
+00:17:35.600 --> 00:17:36.800
+ And so you might say to yourself,
+
+00:17:36.800 --> 00:17:40.000
+ "Okay, I've got a developer team of 10,
+
+00:17:40.000 --> 00:17:44.080
+ and Deno is my 11th developer."
+
+00:17:44.080 --> 00:17:46.200
+ That's a way to think about it, right?
+
+00:17:46.200 --> 00:17:47.880
+ Or, "I've got a developer team of 10,
+
+00:17:47.880 --> 00:17:51.520
+ and Deno is my four more developers for $400,000.
+
+00:17:51.520 --> 00:17:53.320
+ I'm just approximating here."
+
+00:17:53.320 --> 00:17:55.920
+ So the point is, we still don't know,
+
+00:17:55.920 --> 00:17:59.440
+ or people like me who are not big companies
+
+00:17:59.440 --> 00:18:00.640
+ making lots of money,
+
+00:18:00.640 --> 00:18:04.480
+ we don't know how well this is gonna scale
+
+00:18:04.480 --> 00:18:05.920
+ from a spending place.
+
+00:18:05.920 --> 00:18:08.280
+ But that's where starting with a simple,
+
+00:18:08.280 --> 00:18:12.280
+ free developer version and seeing how it goes
+
+00:18:12.280 --> 00:18:14.600
+ is a great way to get started.
+
+00:18:14.600 --> 00:18:18.200
+ So if we review my architecture, right?
+
+00:18:18.200 --> 00:18:21.800
+ I've got Cloudflare with static assets,
+
+00:18:21.800 --> 00:18:25.040
+ distributed domain names, HTTPS, and DDoS medication.
+
+00:18:25.040 --> 00:18:26.520
+ I've not yet used workers yet,
+
+00:18:26.520 --> 00:18:30.840
+ and it talks HTML through a VPN to my server in Ohio,
+
+00:18:30.840 --> 00:18:33.520
+ my $20 a month server in Ohio,
+
+00:18:33.520 --> 00:18:35.640
+ and that sends HTML back to Cloudflare,
+
+00:18:35.640 --> 00:18:37.240
+ and Cloudflare sends it back to you.
+
+00:18:37.240 --> 00:18:39.520
+ So when it's going across an ocean,
+
+00:18:39.520 --> 00:18:42.080
+ that middle Cloudflare to Amazon,
+
+00:18:42.080 --> 00:18:44.560
+ that's the cross ocean link,
+
+00:18:44.560 --> 00:18:48.000
+ and the Cloudflare to your browser, three to five hops.
+
+00:18:48.000 --> 00:18:49.640
+ And if you would do a trace route,
+
+00:18:49.640 --> 00:18:53.000
+ you can see that you going from your computer
+
+00:18:53.000 --> 00:18:55.880
+ to www.pyfree.com,
+
+00:18:55.880 --> 00:18:57.440
+ it has a very few hops.
+
+00:18:57.440 --> 00:18:58.640
+ This might be eight or nine,
+
+00:18:58.640 --> 00:19:00.520
+ but they're all short hops,
+
+00:19:00.520 --> 00:19:04.200
+ fast hops, and low latency hops, okay?
+
+00:19:04.200 --> 00:19:06.120
+ So this is my current architecture.
+
+00:19:06.120 --> 00:19:08.680
+ And so I've been spending time thinking,
+
+00:19:08.680 --> 00:19:11.600
+ is it time for me to do something different?
+
+00:19:13.000 --> 00:19:14.920
+ So because I like Deno,
+
+00:19:14.920 --> 00:19:17.480
+ because Deno seems like it might be more standard
+
+00:19:17.480 --> 00:19:19.800
+ than other things like Netlify,
+
+00:19:19.800 --> 00:19:21.840
+ and it just seems like it's,
+
+00:19:21.840 --> 00:19:23.960
+ 'cause a lot of those things are based on node,
+
+00:19:23.960 --> 00:19:25.920
+ but this is the new node.
+
+00:19:25.920 --> 00:19:29.520
+ And so Deno's gonna deal with my DNS, my DDoS,
+
+00:19:29.520 --> 00:19:31.920
+ my static asset, and JavaScript workers,
+
+00:19:31.920 --> 00:19:33.520
+ and my distributed database.
+
+00:19:33.520 --> 00:19:36.960
+ Now I still expect that I am going to need
+
+00:19:36.960 --> 00:19:41.200
+ a Amazon instance that has a Linux
+
+00:19:41.200 --> 00:19:44.280
+ and SQL, because the KV database,
+
+00:19:44.280 --> 00:19:48.480
+ key value database, is not really great for permanent data.
+
+00:19:48.480 --> 00:19:51.840
+ It's really great for a live data, caching data,
+
+00:19:51.840 --> 00:19:55.600
+ and data that's in the process of being changed.
+
+00:19:55.600 --> 00:19:59.080
+ And so you still kind of need a sort of
+
+00:19:59.080 --> 00:20:02.640
+ old school Postgres or MySQL backend.
+
+00:20:02.640 --> 00:20:04.960
+ But I also want to re-architect my application
+
+00:20:04.960 --> 00:20:06.120
+ to use web services,
+
+00:20:06.120 --> 00:20:09.080
+ both between the browser and Deno KV,
+
+00:20:09.080 --> 00:20:11.320
+ and then between Deno KV
+
+00:20:11.320 --> 00:20:16.320
+ and my sort of traditional relational backend.
+
+00:20:16.320 --> 00:20:18.800
+ And so I like it.
+
+00:20:18.800 --> 00:20:19.800
+ Why I like it?
+
+00:20:19.800 --> 00:20:22.120
+ Well, it's got so much built in.
+
+00:20:22.120 --> 00:20:23.920
+ I love the standard JS library,
+
+00:20:23.920 --> 00:20:26.520
+ so I don't have to have 40 dependencies
+
+00:20:26.520 --> 00:20:28.720
+ just to say hello world.
+
+00:20:28.720 --> 00:20:32.560
+ Deno KV as a built-in database is great,
+
+00:20:32.560 --> 00:20:35.920
+ and Deno KV watch as a built-in messaging system.
+
+00:20:35.920 --> 00:20:36.760
+ Some of these other things,
+
+00:20:36.760 --> 00:20:40.200
+ they kind of have one kind of database
+
+00:20:40.200 --> 00:20:41.360
+ and one kind of messaging.
+
+00:20:41.360 --> 00:20:43.600
+ And it feels like Deno is just starting fresh
+
+00:20:43.600 --> 00:20:45.200
+ and looking at all these patterns
+
+00:20:45.200 --> 00:20:47.000
+ and trying to make it as easy as possible
+
+00:20:47.000 --> 00:20:48.480
+ for me as a developer.
+
+00:20:48.480 --> 00:20:52.520
+ And again, because I can deploy the open source DenoDeploy,
+
+00:20:52.520 --> 00:20:55.040
+ don't have to use their hardware infrastructure.
+
+00:20:55.040 --> 00:20:57.040
+ I love that.
+
+00:20:57.040 --> 00:21:01.120
+ That gives me a little less fear of paying.
+
+00:21:01.120 --> 00:21:03.760
+ The only choice for hosting is them.
+
+00:21:04.880 --> 00:21:08.120
+ And also the free account for you and for me.
+
+00:21:08.120 --> 00:21:10.400
+ And KV and KVWatch are built in.
+
+00:21:10.400 --> 00:21:11.600
+ I already said that.
+
+00:21:11.600 --> 00:21:14.440
+ And I just think that in the future,
+
+00:21:14.440 --> 00:21:18.280
+ as we build applications that move from kind of traditional
+
+00:21:18.280 --> 00:21:21.440
+ seemingly classic web request response cycle applications
+
+00:21:21.440 --> 00:21:23.200
+ to little notification-based things,
+
+00:21:23.200 --> 00:21:25.040
+ especially in education,
+
+00:21:25.040 --> 00:21:28.360
+ I think that the notifications KVWatch
+
+00:21:28.360 --> 00:21:30.920
+ will be a very important.
+
+00:21:30.920 --> 00:21:35.000
+ So that's kind of where I feel how I see KV
+
+00:21:35.000 --> 00:21:36.560
+ fitting into the marketplace
+
+00:21:36.560 --> 00:21:40.880
+ and why I am intrigued enough to teach you about.
+
+00:21:40.880 --> 00:21:42.000
+ And so up next,
+
+00:21:42.000 --> 00:21:45.680
+ we're gonna talk about kind of high-level architecture issues
+
+00:21:45.680 --> 00:21:50.040
+ and why perhaps Deno KV has the database patterns
+
+00:21:50.040 --> 00:21:51.440
+ that it has.
+
+00:21:51.440 --> 00:21:54.020
+ (upbeat music)
+
+00:22:00.920 --> 00:22:03.500
+ (upbeat music)
+

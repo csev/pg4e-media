@@ -1,0 +1,1037 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+ - Hello, and welcome to another code walkthrough for PostgreSQL for everybody.
+
+00:00:05.000 --> 00:00:10.000
+ In this code, we are going to walk through both the client and the server code
+
+00:00:10.000 --> 00:00:16.000
+ for my KV Admin tool that I have you install as part of your activity in this course.
+
+00:00:16.000 --> 00:00:21.000
+ And this is in GitHub.com/csev/deno-kv-admin.
+
+00:00:21.000 --> 00:00:26.000
+ And so the instructions, I've got a whole, let me go to the readme here.
+
+00:00:26.000 --> 00:00:29.000
+ The readme in this repo is the all instructions.
+
+00:00:29.000 --> 00:00:33.000
+ And I've done this already in another video, so you should watch that video first.
+
+00:00:33.000 --> 00:00:40.000
+ It tells you how to install both the server side of the admin and the client side of the admin.
+
+00:00:40.000 --> 00:00:46.000
+ And so what I want to do here, let me go into the command line,
+
+00:00:46.000 --> 00:00:53.000
+ is I want to build a tool that's like the PSQL or the MySQL client,
+
+00:00:53.000 --> 00:00:58.000
+ where you can kind of connect to a database and then type commands into that database.
+
+00:00:58.000 --> 00:01:05.000
+ And so there's a database here, and we don't have a protocol.
+
+00:01:05.000 --> 00:01:06.000
+ We don't have a KV protocol.
+
+00:01:06.000 --> 00:01:11.000
+ There is a KV protocol, but it's just easier for me to build a little web service endpoint
+
+00:01:11.000 --> 00:01:13.000
+ so I can show it all to you.
+
+00:01:13.000 --> 00:01:20.000
+ And I will point out right away that KV is in absolute beta right now.
+
+00:01:20.000 --> 00:01:26.000
+ I mean, by the time you're watching this, it could be beyond beta and in way better shape.
+
+00:01:26.000 --> 00:01:29.000
+ But for now, it's kind of fun to play with it at the beginning,
+
+00:01:29.000 --> 00:01:38.000
+ and it gives me the opportunity to build this little pgAdmin tool and explore the underlying thing.
+
+00:01:38.000 --> 00:01:45.000
+ There's been a couple of open source admin, like phpMyAdmin, things for KV,
+
+00:01:45.000 --> 00:01:53.000
+ but the vector of the code is moving so rapidly that those things go out of date too fast.
+
+00:01:53.000 --> 00:01:55.000
+ And so that's why we just have to build one.
+
+00:01:55.000 --> 00:02:04.000
+ And so when you're done with that install process, you should have in Deno Deploy dashboard,
+
+00:02:04.000 --> 00:02:06.000
+ you should have an instance.
+
+00:02:06.000 --> 00:02:11.000
+ And that instance will have all that code, and you can see the logs.
+
+00:02:11.000 --> 00:02:15.000
+ You can see the KV data.
+
+00:02:15.000 --> 00:02:21.000
+ Now, I would hope that one of these days they're going to build a complete admin tool
+
+00:02:21.000 --> 00:02:25.000
+ to set, delete, query everything.
+
+00:02:25.000 --> 00:02:29.000
+ I don't understand why there's not an admin tool here already, but there isn't.
+
+00:02:29.000 --> 00:02:32.000
+ So that gives us an excuse to write one.
+
+00:02:32.000 --> 00:02:34.000
+ And so here's the admin tool that I wrote.
+
+00:02:34.000 --> 00:02:37.000
+ It's called KV Admin.py.
+
+00:02:37.000 --> 00:02:50.000
+ You download that. You download this hidden.py file and put your information in here.
+
+00:02:50.000 --> 00:02:53.000
+ And then this KV Admin talks to yours.
+
+00:02:53.000 --> 00:02:56.000
+ And when it first starts up, it verifies the connection.
+
+00:02:56.000 --> 00:02:58.000
+ And if it doesn't, it tells you how to start it up.
+
+00:02:58.000 --> 00:03:01.000
+ Or maybe you misconfigured it, but it's working.
+
+00:03:01.000 --> 00:03:03.000
+ So I just made a series of commands.
+
+00:03:03.000 --> 00:03:09.000
+ These are like insert, select, delete, update, right?
+
+00:03:09.000 --> 00:03:17.000
+ And so this is kind of a command line interface via web services to a KV data store.
+
+00:03:17.000 --> 00:03:21.000
+ OK, so let's just take a look at the KV data store on lazy wolf.
+
+00:03:21.000 --> 00:03:26.000
+ And I'm going to say set hello.
+
+00:03:26.000 --> 00:03:28.000
+ There is the key.
+
+00:03:28.000 --> 00:03:31.000
+ And then I'm going to put in a little bit of JavaScript.
+
+00:03:31.000 --> 00:03:35.000
+ I mean, a JavaScript object.
+
+00:03:35.000 --> 00:03:37.000
+ Well, let's do it on two lines.
+
+00:03:37.000 --> 00:03:45.000
+ And then I can say name PG4E.
+
+00:03:45.000 --> 00:03:52.000
+ So you can send any JSON to this thing, as long as it's valid.
+
+00:03:52.000 --> 00:03:53.000
+ Let's see if I got it valid.
+
+00:03:53.000 --> 00:03:54.000
+ And there it goes.
+
+00:03:54.000 --> 00:04:01.000
+ So now at some point, we can look in this.
+
+00:04:01.000 --> 00:04:03.000
+ And there is a new key. Hello there.
+
+00:04:03.000 --> 00:04:04.000
+ I put that in.
+
+00:04:04.000 --> 00:04:07.000
+ Now, let's trace that all the way through.
+
+00:04:07.000 --> 00:04:10.000
+ And so I'll go through all these things.
+
+00:04:10.000 --> 00:04:18.000
+ The sample command, if you type samples, it will give you some sample JSON, because it's hard to type it.
+
+00:04:18.000 --> 00:04:22.000
+ Set and get are the primitives, like insert and select.
+
+00:04:22.000 --> 00:04:25.000
+ I wish they called set put, because I'm a Python person.
+
+00:04:25.000 --> 00:04:27.000
+ I'm like, oh, it's got to be a put.
+
+00:04:27.000 --> 00:04:32.000
+ And most key values in most languages, it's put and get, not set and get.
+
+00:04:32.000 --> 00:04:34.000
+ But I get why they say set and get.
+
+00:04:34.000 --> 00:04:37.000
+ So I just ran a set.
+
+00:04:37.000 --> 00:04:40.000
+ Now, what happens in this Python code?
+
+00:04:40.000 --> 00:04:43.000
+ Let's take a look at what happens in the kvadmin.py.
+
+00:04:43.000 --> 00:04:45.000
+ So here's the code.
+
+00:04:45.000 --> 00:04:50.000
+ So let's look at set.
+
+00:04:50.000 --> 00:04:51.000
+ There we go.
+
+00:04:51.000 --> 00:04:54.000
+ This is the code for set.
+
+00:04:54.000 --> 00:04:56.000
+ And it's pretty simple.
+
+00:04:56.000 --> 00:04:59.000
+ It has broken the line into two lines.
+
+00:04:59.000 --> 00:05:02.000
+ So it's using blanks.
+
+00:05:02.000 --> 00:05:05.000
+ And so sometimes you can put the, I can put stuff there.
+
+00:05:05.000 --> 00:05:20.000
+ So if I say set slash second thing, if I can type my JSON with no spaces,
+
+00:05:20.000 --> 00:05:25.000
+ x colon y, it will see that second parameter.
+
+00:05:25.000 --> 00:05:26.000
+ It can't be any spaces here.
+
+00:05:26.000 --> 00:05:27.000
+ That's my thing.
+
+00:05:27.000 --> 00:05:28.000
+ You can fix it if you want.
+
+00:05:28.000 --> 00:05:31.000
+ But I made it so that just split that on spaces.
+
+00:05:31.000 --> 00:05:36.000
+ And so that's going to send the JSON.
+
+00:05:36.000 --> 00:05:40.000
+ OK, that's going to send the JSON document.
+
+00:05:40.000 --> 00:05:42.000
+ Second thing, x, y.
+
+00:05:42.000 --> 00:05:53.000
+ So if you look at the code for KV Admin, it splits that command into two pieces.
+
+00:05:53.000 --> 00:05:57.000
+ And if there is greater than or equal to two pieces and the first one is set,
+
+00:05:57.000 --> 00:06:04.000
+ then what it does is it takes the second piece, which is slash KV.
+
+00:06:04.000 --> 00:06:05.000
+ Oh, here we go.
+
+00:06:05.000 --> 00:06:09.000
+ Books slash books slash Hamlet.
+
+00:06:09.000 --> 00:06:12.000
+ That is pieces sub one.
+
+00:06:12.000 --> 00:06:17.000
+ And so it's going to have the URL, which is not supposed to have a trailing space,
+
+00:06:17.000 --> 00:06:18.000
+ slash KV slash set.
+
+00:06:18.000 --> 00:06:20.000
+ That's going to make a URL.
+
+00:06:20.000 --> 00:06:22.000
+ Then slash books slash Hamlet.
+
+00:06:22.000 --> 00:06:26.000
+ And then it just adds the token.
+
+00:06:26.000 --> 00:06:27.000
+ And it's fiddling around.
+
+00:06:27.000 --> 00:06:33.000
+ Now it's prompting for the JSON unless the JSON was on the command line.
+
+00:06:33.000 --> 00:06:37.000
+ Text equals pieces sub zero or text equals read JSON.
+
+00:06:37.000 --> 00:06:40.000
+ Then we're going to parse it to make sure it's valid.
+
+00:06:40.000 --> 00:06:44.000
+ If it doesn't parse right, read JSON has a bunch of error checking.
+
+00:06:44.000 --> 00:06:46.000
+ So that's kind of cool.
+
+00:06:46.000 --> 00:06:48.000
+ But if data is none, we're going to continue.
+
+00:06:48.000 --> 00:06:51.000
+ And then we're going to dump it just for debugging.
+
+00:06:51.000 --> 00:06:56.000
+ And if we're going to set the content type because we're about to post this,
+
+00:06:56.000 --> 00:06:57.000
+ we print the URL out.
+
+00:06:57.000 --> 00:07:03.000
+ And then we do a post request with the headers and that JSON body.
+
+00:07:03.000 --> 00:07:05.000
+ And we give ourselves 30 seconds.
+
+00:07:05.000 --> 00:07:11.000
+ Part of that is the 30 seconds is because it can take time to cold start the server.
+
+00:07:11.000 --> 00:07:14.000
+ And then we get the status and we print it out.
+
+00:07:14.000 --> 00:07:17.000
+ If things go wrong, we get all kinds of tracebacks and stuff.
+
+00:07:17.000 --> 00:07:19.000
+ And you could clean this code up a lot.
+
+00:07:19.000 --> 00:07:24.000
+ But I wanted to keep it simple so it could all be on one page to read.
+
+00:07:24.000 --> 00:07:30.000
+ And so you can see that for the set, it went and constructed that URL.
+
+00:07:30.000 --> 00:07:36.000
+ You know, lazy wolf 17 deno dev slash kv slash set slash hello slash there.
+
+00:07:36.000 --> 00:07:37.000
+ Token equals 42.
+
+00:07:37.000 --> 00:07:42.000
+ And then the actual JSON is in the post body.
+
+00:07:42.000 --> 00:07:46.000
+ And so let's take a look at what happens in the server, okay?
+
+00:07:46.000 --> 00:07:51.000
+ And so if we take a look at our code, this is the code running.
+
+00:07:51.000 --> 00:07:55.000
+ It was installed from GitHub in the previous video.
+
+00:07:55.000 --> 00:07:58.000
+ This is using a framework called Hono.
+
+00:07:58.000 --> 00:08:00.000
+ And Hono is one of the many frameworks.
+
+00:08:00.000 --> 00:08:02.000
+ Deno is really JavaScript.
+
+00:08:02.000 --> 00:08:08.000
+ And then you still have to have kind of a web serving just like Python is a language.
+
+00:08:08.000 --> 00:08:11.000
+ Python anywhere runs Python online.
+
+00:08:11.000 --> 00:08:13.000
+ And Django is a framework.
+
+00:08:13.000 --> 00:08:17.000
+ So you've got to decide, I'm going to run Django inside Python anywhere.
+
+00:08:17.000 --> 00:08:21.000
+ And so we're going to run Hono inside deno deploy.
+
+00:08:21.000 --> 00:08:28.000
+ This line here, const kv equals await deno.openKv open parent close parent semicolon.
+
+00:08:28.000 --> 00:08:31.000
+ That line is the coolest line of all.
+
+00:08:31.000 --> 00:08:37.000
+ And because if you've done this in Postgres, you know that you need a URL, an ID, and a password.
+
+00:08:37.000 --> 00:08:43.000
+ The key thing is, is this is running in the context of the app Lazy Wolf 17,
+
+00:08:43.000 --> 00:08:48.000
+ which means there's a database in the context of Lazy Wolf 17, right?
+
+00:08:48.000 --> 00:08:55.000
+ And so here we are looking at the kv database in Lazy Wolf 17.
+
+00:08:55.000 --> 00:08:57.000
+ Why would you even need a password?
+
+00:08:57.000 --> 00:09:01.000
+ You're already in the application, which is, now you can put parameters on here.
+
+00:09:01.000 --> 00:09:10.000
+ But in this case, it's just like open the database that is associated with this running application.
+
+00:09:10.000 --> 00:09:16.000
+ And the basic database connection here in JavaScript is in the variable kv, and we're going to use it.
+
+00:09:16.000 --> 00:09:19.000
+ So now let's take a look at the server-side code.
+
+00:09:19.000 --> 00:09:23.000
+ And so it's coming in /set.
+
+00:09:23.000 --> 00:09:25.000
+ Actually, that's really /kv/set.
+
+00:09:25.000 --> 00:09:26.000
+ I've got to fix that.
+
+00:09:26.000 --> 00:09:29.000
+ I'll fix that in the source code after this video.
+
+00:09:29.000 --> 00:09:38.000
+ But that documentation is wrong, because the real URL is /kv/set, and then the key is the next parameters.
+
+00:09:38.000 --> 00:09:39.000
+ But that's OK.
+
+00:09:39.000 --> 00:09:40.000
+ It's right here in the code.
+
+00:09:40.000 --> 00:09:42.000
+ It's just not right in that comment, which I'll fix that.
+
+00:09:42.000 --> 00:09:44.000
+ You can go back and see that later.
+
+00:09:44.000 --> 00:09:47.000
+ So we grab the key, and this says @post.
+
+00:09:47.000 --> 00:09:51.000
+ And you'll see that there's a whole series of-- these are like a case statement.
+
+00:09:51.000 --> 00:09:54.000
+ And there's a router eventually.
+
+00:09:54.000 --> 00:10:02.000
+ Denosaur is a router that picks, based on the URL, to run this code sequence.
+
+00:10:02.000 --> 00:10:06.000
+ And the request data comes in in the variable c.
+
+00:10:06.000 --> 00:10:14.000
+ And we're saying we route to us paths that start with /kv/set/.
+
+00:10:14.000 --> 00:10:21.000
+ And then this colon key says, give me the rest of the path, whatever it is, like set books Hamlet.
+
+00:10:21.000 --> 00:10:25.000
+ Give that to me in the parameter key.
+
+00:10:25.000 --> 00:10:26.000
+ So first, we check the token.
+
+00:10:26.000 --> 00:10:30.000
+ And that's a little bit of code that checks to see if whatever this number is right.
+
+00:10:30.000 --> 00:10:39.000
+ And it throws an exception and sends a 401 back if the token's not right.
+
+00:10:39.000 --> 00:10:44.000
+ And so it just continues on if the token is right.
+
+00:10:44.000 --> 00:10:47.000
+ So we grab the key off of the URL.
+
+00:10:47.000 --> 00:10:48.000
+ And I've got a console log.
+
+00:10:48.000 --> 00:10:50.000
+ Let's go find the console log.
+
+00:10:50.000 --> 00:10:52.000
+ Let's take a look at the logs.
+
+00:10:52.000 --> 00:10:55.000
+ Come on, log.
+
+00:10:55.000 --> 00:11:00.000
+ What?
+
+00:11:00.000 --> 00:11:06.000
+ How come the log's not right?
+
+00:11:06.000 --> 00:11:11.000
+ Let's hit the-- let's go to this URL and see if we can't wake the logs up.
+
+00:11:11.000 --> 00:11:16.000
+ I don't quite understand why the logs are not there.
+
+00:11:16.000 --> 00:11:18.000
+ OK.
+
+00:11:18.000 --> 00:11:20.000
+ So log's here.
+
+00:11:20.000 --> 00:11:21.000
+ Oh, wait.
+
+00:11:21.000 --> 00:11:23.000
+ I know what I did.
+
+00:11:23.000 --> 00:11:28.000
+ I have not yet deployed this because-- come back.
+
+00:11:28.000 --> 00:11:30.000
+ Or have I deployed this?
+
+00:11:30.000 --> 00:11:33.000
+ Console.logPathKey.
+
+00:11:33.000 --> 00:11:35.000
+ It's been deployed.
+
+00:11:35.000 --> 00:11:36.000
+ Oh, and there's-- oh, I see.
+
+00:11:36.000 --> 00:11:40.000
+ Here's the log right here.
+
+00:11:40.000 --> 00:11:48.000
+ OK, let's run it again and make sure the log is working.
+
+00:11:48.000 --> 00:11:51.000
+ Let's just rerun this second thing one here.
+
+00:11:51.000 --> 00:11:52.000
+ OK.
+
+00:11:52.000 --> 00:12:02.000
+ Did the log come out?
+
+00:12:02.000 --> 00:12:03.000
+ Dang it.
+
+00:12:03.000 --> 00:12:04.000
+ It just closed it.
+
+00:12:04.000 --> 00:12:06.000
+ Oh, there we go.
+
+00:12:06.000 --> 00:12:07.000
+ I'll open the KV store up again.
+
+00:12:07.000 --> 00:12:12.000
+ OK, so you can see finally I get this console log.
+
+00:12:12.000 --> 00:12:17.000
+ The console log-- first console log is path is the key is second slash thing.
+
+00:12:17.000 --> 00:12:21.000
+ So that is parsing the URL, right?
+
+00:12:21.000 --> 00:12:25.000
+ And it's parsing the key, which I've serialized this with a slash
+
+00:12:25.000 --> 00:12:27.000
+ because it's just a little easier.
+
+00:12:27.000 --> 00:12:30.000
+ But the real key is an array.
+
+00:12:30.000 --> 00:12:33.000
+ It's a hierarchical array, second thing.
+
+00:12:33.000 --> 00:12:36.000
+ If we go look at the documentation, it's probably time to start talking
+
+00:12:36.000 --> 00:12:39.000
+ to the documentation here.
+
+00:12:39.000 --> 00:12:42.000
+ So we're doing this KV set code.
+
+00:12:42.000 --> 00:12:47.000
+ This is at docs.Deno.com/deployed/KV/manual.
+
+00:12:47.000 --> 00:12:51.000
+ So you see in this little set section that we're opening the KV.
+
+00:12:51.000 --> 00:12:56.000
+ We're creating prefs as an object with keys and values.
+
+00:12:56.000 --> 00:13:01.000
+ And then we're going to do a KV.set with an array that has two strings in it,
+
+00:13:01.000 --> 00:13:03.000
+ prefers and eta.
+
+00:13:03.000 --> 00:13:06.000
+ Now again, these are hierarchical.
+
+00:13:06.000 --> 00:13:11.000
+ And then with the second parameter is the JSON object in this case,
+
+00:13:11.000 --> 00:13:14.000
+ which-- I mean the JavaScript object.
+
+00:13:14.000 --> 00:13:16.000
+ And that's what's being stored.
+
+00:13:16.000 --> 00:13:21.000
+ And that's the code that we are basically running here, right?
+
+00:13:21.000 --> 00:13:23.000
+ I'm showing the key.
+
+00:13:23.000 --> 00:13:26.000
+ I am-- oh, undo, undo.
+
+00:13:26.000 --> 00:13:28.000
+ I'm showing the key.
+
+00:13:28.000 --> 00:13:30.000
+ Then I am splitting the key.
+
+00:13:30.000 --> 00:13:37.000
+ And I'm showing the array and then passing in the array and the body.
+
+00:13:37.000 --> 00:13:38.000
+ And that is it.
+
+00:13:38.000 --> 00:13:40.000
+ And then we get a result back.
+
+00:13:40.000 --> 00:13:43.000
+ And that result, if you look at the result, it's like the timestamp
+
+00:13:43.000 --> 00:13:45.000
+ and the fact that it was successful.
+
+00:13:45.000 --> 00:13:46.000
+ I'm not really checking the result.
+
+00:13:46.000 --> 00:13:48.000
+ I'm just showing you the result here.
+
+00:13:48.000 --> 00:13:49.000
+ OK?
+
+00:13:49.000 --> 00:13:53.000
+ And so that is what's going on is we are going a full web service call.
+
+00:13:53.000 --> 00:14:00.000
+ So let's say get slash second slash thing.
+
+00:14:00.000 --> 00:14:01.000
+ And there we go.
+
+00:14:01.000 --> 00:14:05.000
+ So you'll notice that every get request includes the key and the value.
+
+00:14:05.000 --> 00:14:10.000
+ And you'll see later that sometimes we just store a key and keep data in the key.
+
+00:14:10.000 --> 00:14:12.000
+ And sometimes the value is even empty.
+
+00:14:12.000 --> 00:14:16.000
+ But in this case, the value is x maps to y.
+
+00:14:16.000 --> 00:14:21.000
+ And we're calling slash kv slash get slash second thing.
+
+00:14:21.000 --> 00:14:25.000
+ And that is going to route to this much simpler request,
+
+00:14:25.000 --> 00:14:31.000
+ which is anything that has a prefix of slash kv slash get slash route to this code
+
+00:14:31.000 --> 00:14:35.000
+ and give me the rest of the key.
+
+00:14:35.000 --> 00:14:37.000
+ So all we do is we check the token.
+
+00:14:37.000 --> 00:14:39.000
+ We grab the key value.
+
+00:14:39.000 --> 00:14:45.000
+ We split the key into an array because that's what we have to talk to kv as an array.
+
+00:14:45.000 --> 00:14:48.000
+ And then we get it and we send back the result.
+
+00:14:48.000 --> 00:14:51.000
+ And so that's the result that comes back right here,
+
+00:14:51.000 --> 00:14:56.000
+ which has got a it's adjacent object with a key and a value.
+
+00:14:56.000 --> 00:14:58.000
+ So that's pretty simple.
+
+00:14:58.000 --> 00:15:01.000
+ And so let's go to the kv quick start.
+
+00:15:01.000 --> 00:15:04.000
+ And you see how a get works, right?
+
+00:15:04.000 --> 00:15:10.000
+ A wait constant tree equals a wait kv get open parenthesis data close parenthesis.
+
+00:15:10.000 --> 00:15:15.000
+ So again, you're getting it with a JavaScript array.
+
+00:15:15.000 --> 00:15:21.000
+ So let's take a look at what's this is kind of a this is a select.
+
+00:15:21.000 --> 00:15:25.000
+ You could think of the get as a select with a primary key, right?
+
+00:15:25.000 --> 00:15:29.000
+ It's all logical key here, but it's got to be an exact match.
+
+00:15:29.000 --> 00:15:31.000
+ But you can do a prefix.
+
+00:15:31.000 --> 00:15:37.000
+ And this is more like a select kind of where something equals not instead of just a key,
+
+00:15:37.000 --> 00:15:39.000
+ but it's like a prefix.
+
+00:15:39.000 --> 00:15:40.000
+ Okay.
+
+00:15:40.000 --> 00:15:43.000
+ And so, okay, we'll skip the get many.
+
+00:15:43.000 --> 00:15:47.000
+ The one I really want to look at is the list kv list.
+
+00:15:47.000 --> 00:15:51.000
+ You pass in a prefix of preferences.
+
+00:15:51.000 --> 00:15:52.000
+ Okay.
+
+00:15:52.000 --> 00:15:58.000
+ And and so I'm going to show you that in the kv admin.
+
+00:15:58.000 --> 00:16:01.000
+ I'll clear it.
+
+00:16:01.000 --> 00:16:04.000
+ List slash second.
+
+00:16:04.000 --> 00:16:07.000
+ Is that what I second word?
+
+00:16:07.000 --> 00:16:08.000
+ Yeah.
+
+00:16:08.000 --> 00:16:12.000
+ So list slash second says I want a array of records.
+
+00:16:12.000 --> 00:16:18.000
+ So you'll see that the records here is an array and anything that starts with slash second.
+
+00:16:18.000 --> 00:16:20.000
+ Okay.
+
+00:16:20.000 --> 00:16:21.000
+ Give it back to me.
+
+00:16:21.000 --> 00:16:29.000
+ And so you see that their second thing in X, Y, let's let's set another thing slash second slash Bob.
+
+00:16:29.000 --> 00:16:36.000
+ Let's put an empty an empty thing in that empty value inside of slash second slash Bob.
+
+00:16:36.000 --> 00:16:39.000
+ And now I can say list slash second.
+
+00:16:39.000 --> 00:16:41.000
+ And you will see there are two.
+
+00:16:41.000 --> 00:16:44.000
+ There and we're told the key and each of the records.
+
+00:16:44.000 --> 00:16:45.000
+ It's an array of records.
+
+00:16:45.000 --> 00:16:51.000
+ And by the way, there is a whole mechanism for paging that we're not going to play with too much.
+
+00:16:51.000 --> 00:16:54.000
+ This cursor thing right here is the paging.
+
+00:16:54.000 --> 00:16:57.000
+ And you pass the cursor back in on the success of things.
+
+00:16:57.000 --> 00:17:03.000
+ If you only get like if you have thousands and you get the first hundred cursor is the way that you move through it.
+
+00:17:03.000 --> 00:17:04.000
+ But you see there's a key.
+
+00:17:04.000 --> 00:17:16.000
+ There's second Bob that's got a value of nothing, an empty object, which is different than null and second slash second slash thing with a key of X and Y.
+
+00:17:16.000 --> 00:17:17.000
+ And so that's the list.
+
+00:17:17.000 --> 00:17:30.000
+ And if we take a look at the code for list, all we do is we take the key and we've got this cursor support.
+
+00:17:30.000 --> 00:17:36.000
+ If we pass in the parameter cursor, if there's more than one ever, I don't have that working in the admin client.
+
+00:17:36.000 --> 00:17:51.000
+ But it splits the key and then passes the cursor in if it really wanted to do it and then loops through it and sends back the records and the cursor as well.
+
+00:17:51.000 --> 00:18:03.000
+ It sends back the current records and the cursor so that you can if there was more than the limit of 100. So I've got a const extra limit colon 100, which says it'll only give the first hundred.
+
+00:18:03.000 --> 00:18:08.000
+ But in my example, I'm only doing two.
+
+00:18:08.000 --> 00:18:11.000
+ And so this is just, you know, you'll see this over and over and over again.
+
+00:18:11.000 --> 00:18:13.000
+ So let's go see the Python.
+
+00:18:13.000 --> 00:18:21.000
+ Let's let's go look at the Python for delete.
+
+00:18:21.000 --> 00:18:25.000
+ OK, so we're going to do delete books Hamlet, the delete prefix works.
+
+00:18:25.000 --> 00:18:30.000
+ I'll do the delete prefix as well.
+
+00:18:30.000 --> 00:18:32.000
+ And so here we go.
+
+00:18:32.000 --> 00:18:41.000
+ It's it's it's going to create a URL that looks like KV delete or delete prefixes and then the key and then the token.
+
+00:18:41.000 --> 00:18:44.000
+ So let's go ahead and say delete.
+
+00:18:44.000 --> 00:18:45.000
+ Oops.
+
+00:18:45.000 --> 00:18:49.000
+ Slash second.
+
+00:18:49.000 --> 00:18:52.000
+ Slash Bob.
+
+00:18:52.000 --> 00:18:57.000
+ And so we can say list slash second.
+
+00:18:57.000 --> 00:18:59.000
+ And we see that it was deleted.
+
+00:18:59.000 --> 00:19:03.000
+ And again, the delete code, I mean, because Hono makes this so easy, right?
+
+00:19:03.000 --> 00:19:13.000
+ The delete code in the server simply, you know, routes the prefix, then grabs the rest of it and splits the rest of it and calls the delete method.
+
+00:19:13.000 --> 00:19:18.000
+ And you'll notice we're sending an HTTP delete, not a post, not a get.
+
+00:19:18.000 --> 00:19:20.000
+ It's an HTTP delete.
+
+00:19:20.000 --> 00:19:23.000
+ And then delete prefix is a little trickier.
+
+00:19:23.000 --> 00:19:26.000
+ So I'll just say delete prefix.
+
+00:19:26.000 --> 00:19:33.000
+ And when I think I should say delete underscore prefix slash second.
+
+00:19:33.000 --> 00:19:44.000
+ So while there are no tables in Deno KV, we kind of often treat this first piece of the key as the table.
+
+00:19:44.000 --> 00:19:48.000
+ So like it'll often be called users or or whatever.
+
+00:19:48.000 --> 00:19:50.000
+ So I'm going to delete prefix second.
+
+00:19:50.000 --> 00:19:59.000
+ And so it's going to go through and grab second and it calls KV list with a prefix, just like the list operation splits the key.
+
+00:19:59.000 --> 00:20:00.000
+ Right.
+
+00:20:00.000 --> 00:20:06.000
+ It could be, you know, it could be more than one thing, but it has to be a prefix.
+
+00:20:06.000 --> 00:20:14.000
+ And then it basically loops through those things that it got and then it deletes them and then it remembers them.
+
+00:20:14.000 --> 00:20:17.000
+ And then it sends a nice console log.
+
+00:20:17.000 --> 00:20:19.000
+ See if I can see that console log.
+
+00:20:19.000 --> 00:20:23.000
+ Sends a nice console log that says what we just deleted.
+
+00:20:23.000 --> 00:20:26.000
+ We deleted one key with the prefix second.
+
+00:20:26.000 --> 00:20:32.000
+ And if we go back here, you will see that it told us it returned the keys that it deleted.
+
+00:20:32.000 --> 00:20:33.000
+ OK.
+
+00:20:33.000 --> 00:20:39.000
+ And so if we do now list slash second, there are no records.
+
+00:20:39.000 --> 00:20:40.000
+ That's OK.
+
+00:20:40.000 --> 00:20:45.000
+ We can say list, come on, list XYZ.
+
+00:20:45.000 --> 00:20:49.000
+ There are no records under the key XYZ, but it's not a failure to ask the question.
+
+00:20:49.000 --> 00:20:54.000
+ It's like a select and the select gives you nothing back.
+
+00:20:54.000 --> 00:20:59.000
+ So let's go back and let's so we already talked about the delete.
+
+00:20:59.000 --> 00:21:00.000
+ Right.
+
+00:21:00.000 --> 00:21:02.000
+ The delete is a direct key.
+
+00:21:02.000 --> 00:21:03.000
+ It's got a match.
+
+00:21:03.000 --> 00:21:04.000
+ It's not a prefix.
+
+00:21:04.000 --> 00:21:06.000
+ And there's you can delete.
+
+00:21:06.000 --> 00:21:16.000
+ I just I use the list and delete to use the list and delete to accomplish my delete prefix.
+
+00:21:16.000 --> 00:21:21.000
+ And so I think we mostly covered everything that I've got going here.
+
+00:21:21.000 --> 00:21:28.000
+ Let's go back into I got a full reset 42, which allows me to wipe them all out.
+
+00:21:28.000 --> 00:21:32.000
+ But I don't have a command inside the pgAdmin to do that.
+
+00:21:32.000 --> 00:21:40.000
+ The dump is the way I this doesn't check for this actually doesn't check for a key.
+
+00:21:40.000 --> 00:21:42.000
+ It just dumps everything.
+
+00:21:42.000 --> 00:21:51.000
+ And then we have some error, correct error work that's going to return the 401 for the bad, bad exception.
+
+00:21:51.000 --> 00:21:56.000
+ And then we have a code that you're you're supposed to change, which is the check token code.
+
+00:21:56.000 --> 00:22:02.000
+ And you're supposed to change the token when you get to when you get to your auto grader.
+
+00:22:02.000 --> 00:22:04.000
+ It'll make you put in a different token.
+
+00:22:04.000 --> 00:22:06.000
+ And then you have a cron here.
+
+00:22:06.000 --> 00:22:07.000
+ I've already changed it.
+
+00:22:07.000 --> 00:22:10.000
+ This cron is going to do once a month rather than once an hour.
+
+00:22:10.000 --> 00:22:13.000
+ Some of my other stuff I make be once an hour.
+
+00:22:13.000 --> 00:22:20.000
+ But this one, I mean, lazy will 17 won't exist by the time that you get there.
+
+00:22:20.000 --> 00:22:27.000
+ And so that is a quick walkthrough of the JavaScript side of this, which I think is beautiful and simple and elegant.
+
+00:22:27.000 --> 00:22:30.000
+ And the Python side of this.
+
+00:22:30.000 --> 00:22:36.000
+ And you can walk, you know, you know, Python, you can kind of walk through this stuff and it's not that much stuff.
+
+00:22:36.000 --> 00:22:44.000
+ It's it's 200 lines of code on the client and it is one hundred fifty seven lines on the server.
+
+00:22:44.000 --> 00:22:48.000
+ The server's JavaScript. So you kind of have to know JavaScript, but it's not that hard.
+
+00:22:48.000 --> 00:22:52.000
+ I mean, you know, curly braces and after a while you're cutting and pasting things.
+
+00:22:52.000 --> 00:22:55.000
+ So I'm not going to ask you to write a bunch of JavaScript.
+
+00:22:55.000 --> 00:23:03.000
+ I am just asking you to understand enough JavaScript so you can play with this, deploy your own from my code and get it working.
+
+00:23:03.000 --> 00:23:08.000
+ OK, so I think that's about the end of our little walkthrough for Postgres for everybody.
+
+00:23:08.000 --> 00:23:15.000
+ I hope this was helpful and I hope that you enjoy playing with Deno KV.
+
+00:23:15.000 --> 00:23:16.000
+ Cheers.
+

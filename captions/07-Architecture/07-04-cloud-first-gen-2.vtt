@@ -1,0 +1,941 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+ So welcome back from watching my three Google videos.
+
+00:00:03.600 --> 00:00:05.060
+ I hope that you found them interesting
+
+00:00:05.060 --> 00:00:06.780
+ and that it didn't take too much time.
+
+00:00:06.780 --> 00:00:09.100
+ So let's talk a little bit about the conclusions
+
+00:00:09.100 --> 00:00:11.940
+ that I took away from each of these videos.
+
+00:00:11.940 --> 00:00:14.300
+ So if we look at the Marissa Mayer video,
+
+00:00:14.300 --> 00:00:18.760
+ the conclusion that I took away was, first off,
+
+00:00:18.760 --> 00:00:23.820
+ Google Search, we kind of ascribe Google Search
+
+00:00:23.820 --> 00:00:27.760
+ to being an intelligent life form, as it were.
+
+00:00:27.760 --> 00:00:30.980
+ And if Google Search takes a tenth of a second
+
+00:00:30.980 --> 00:00:32.780
+ versus a thousandth of a second,
+
+00:00:32.780 --> 00:00:35.060
+ we have no difference in our perception.
+
+00:00:35.060 --> 00:00:38.260
+ And so the fact that in early 2000s,
+
+00:00:38.260 --> 00:00:39.860
+ it probably took a quarter of a second
+
+00:00:39.860 --> 00:00:41.780
+ or a half a second, it's faster now.
+
+00:00:41.780 --> 00:00:43.740
+ But if it took a half a second to bring back
+
+00:00:43.740 --> 00:00:46.120
+ what seemingly were intelligent results,
+
+00:00:46.120 --> 00:00:47.500
+ that was good enough.
+
+00:00:47.500 --> 00:00:49.020
+ And so this is another sort of,
+
+00:00:49.020 --> 00:00:50.700
+ that's not so much eventual consistency,
+
+00:00:50.700 --> 00:00:52.680
+ but more just distributed computing.
+
+00:00:52.680 --> 00:00:55.340
+ And the idea of the scatter and then the gather,
+
+00:00:55.340 --> 00:00:58.260
+ that is a costly way of solving a problem.
+
+00:00:58.260 --> 00:01:00.060
+ But if it's the only way to solve a problem
+
+00:01:00.060 --> 00:01:01.500
+ and the problem is tolerant
+
+00:01:01.500 --> 00:01:05.860
+ of a quarter of a second latency, we're great.
+
+00:01:05.860 --> 00:01:07.360
+ So that was the first thing.
+
+00:01:07.360 --> 00:01:11.020
+ And that is that it's not always about how fast.
+
+00:01:11.020 --> 00:01:12.380
+ The second thing is,
+
+00:01:12.380 --> 00:01:14.220
+ is even though that's a quarter of a second,
+
+00:01:14.220 --> 00:01:15.980
+ it's not like those resources were all busy
+
+00:01:15.980 --> 00:01:17.340
+ for that quarter of a second.
+
+00:01:17.340 --> 00:01:18.460
+ So it might take a quarter of a second
+
+00:01:18.460 --> 00:01:21.340
+ to go through that network of systems
+
+00:01:21.340 --> 00:01:22.700
+ and then come back to you.
+
+00:01:24.260 --> 00:01:26.780
+ At the same time, it's only a thousandth
+
+00:01:26.780 --> 00:01:28.660
+ or a hundred thousandth of a resources
+
+00:01:28.660 --> 00:01:31.540
+ and there could be several thousand transactions
+
+00:01:31.540 --> 00:01:33.500
+ that were in flight being scattered
+
+00:01:33.500 --> 00:01:34.880
+ and gathered at the same time.
+
+00:01:34.880 --> 00:01:37.420
+ And so it wasn't like it takes a quarter of a second
+
+00:01:37.420 --> 00:01:40.240
+ and this computer is busy the whole quarter of a second.
+
+00:01:40.240 --> 00:01:41.720
+ It was just kind of the,
+
+00:01:41.720 --> 00:01:44.000
+ this stuff is just going like a giant hurricane,
+
+00:01:44.000 --> 00:01:46.560
+ flowing through, there's controller things,
+
+00:01:46.560 --> 00:01:49.420
+ they send them out, they bring them all back.
+
+00:01:49.420 --> 00:01:51.420
+ And so it's not like the quarter of a second
+
+00:01:51.420 --> 00:01:53.260
+ is a slow problem.
+
+00:01:53.260 --> 00:01:55.380
+ It's the gathering and the scattering,
+
+00:01:55.380 --> 00:01:58.740
+ but each operation was really, really, really tiny.
+
+00:01:58.740 --> 00:02:01.620
+ And it wouldn't surprise me if there was relational databases
+
+00:02:01.620 --> 00:02:03.940
+ like sitting off and on all those servers.
+
+00:02:03.940 --> 00:02:05.460
+ For some of the aspects,
+
+00:02:05.460 --> 00:02:08.940
+ whether it's the crawling or the indexing or the searching,
+
+00:02:08.940 --> 00:02:11.300
+ there could be places for little tiny,
+
+00:02:11.300 --> 00:02:15.680
+ isolated relational databases in that entire architecture.
+
+00:02:15.680 --> 00:02:19.220
+ And of course, as the web got bigger
+
+00:02:19.220 --> 00:02:21.360
+ or as Google's copy of the web got bigger,
+
+00:02:21.360 --> 00:02:23.380
+ you, instead of sending it to 200 servers,
+
+00:02:23.380 --> 00:02:24.700
+ you send it to 300 servers.
+
+00:02:24.700 --> 00:02:27.260
+ And whatever, you just shard the entire web
+
+00:02:27.260 --> 00:02:28.620
+ over 300 servers.
+
+00:02:28.620 --> 00:02:31.000
+ And if your search volume got too high,
+
+00:02:31.000 --> 00:02:32.840
+ you make more sets of 300 servers,
+
+00:02:32.840 --> 00:02:34.500
+ or you just make it 600 servers.
+
+00:02:34.500 --> 00:02:39.080
+ And so what was really cool was the scalability of this,
+
+00:02:39.080 --> 00:02:42.320
+ that it could stay consistently a quarter of a second,
+
+00:02:42.320 --> 00:02:44.940
+ no matter how much we started using it, right?
+
+00:02:44.940 --> 00:02:47.980
+ And then the container tour.
+
+00:02:47.980 --> 00:02:52.180
+ Again, I just figured there would be racks
+
+00:02:52.180 --> 00:02:54.780
+ and there would be fancy equipment, but there's not.
+
+00:02:54.780 --> 00:02:57.700
+ And part of this is a sense of waste.
+
+00:02:57.700 --> 00:02:59.440
+ Why package all that?
+
+00:02:59.440 --> 00:03:02.160
+ Here's a thing where it's just kind of on a piece of stuff,
+
+00:03:02.160 --> 00:03:03.660
+ you plug some things in,
+
+00:03:03.660 --> 00:03:05.220
+ 'cause it's really just a computer
+
+00:03:05.220 --> 00:03:07.580
+ and a couple of disk drives and a power supply.
+
+00:03:07.580 --> 00:03:12.580
+ And they even have onboard really tiny batteries
+
+00:03:12.580 --> 00:03:14.300
+ so that if there was some kind of a power glitch,
+
+00:03:14.300 --> 00:03:15.780
+ these things keep on going.
+
+00:03:15.780 --> 00:03:18.020
+ They don't even have a big, they might have a big
+
+00:03:18.020 --> 00:03:19.980
+ power glitch thing for cooling and stuff,
+
+00:03:19.980 --> 00:03:23.200
+ if they gotta run their cooling on diesel or whatever it is.
+
+00:03:23.200 --> 00:03:25.500
+ But in general, each one of these little boxes,
+
+00:03:25.500 --> 00:03:28.840
+ they can probably tolerate a two-minute outage, right?
+
+00:03:28.840 --> 00:03:31.940
+ And then routers have their own batteries.
+
+00:03:31.940 --> 00:03:32.820
+ And so they're like,
+
+00:03:32.820 --> 00:03:35.740
+ it's these little tough little independent things.
+
+00:03:35.740 --> 00:03:37.900
+ There's nothing fancy about them.
+
+00:03:37.900 --> 00:03:40.020
+ There's no wasted packaging.
+
+00:03:40.020 --> 00:03:43.040
+ There's no beautiful colored plastic or lights.
+
+00:03:43.040 --> 00:03:44.440
+ If there's lights, there's just lights.
+
+00:03:44.440 --> 00:03:45.980
+ There's not like lights with a cool.
+
+00:03:45.980 --> 00:03:50.140
+ And so there was an eye to not wasting energy.
+
+00:03:50.140 --> 00:03:51.380
+ And if you watch the whole thing,
+
+00:03:51.380 --> 00:03:54.040
+ there's a lot more about energy management in this.
+
+00:03:54.040 --> 00:03:58.220
+ There's an eye to these computers are just disposable.
+
+00:03:58.220 --> 00:04:00.060
+ I mean, some of them get old.
+
+00:04:00.060 --> 00:04:02.940
+ Although they use them, they think a lot.
+
+00:04:02.940 --> 00:04:04.420
+ If you read other things about this,
+
+00:04:04.420 --> 00:04:08.180
+ they think about the life cycles of how you can take
+
+00:04:08.180 --> 00:04:10.140
+ older computers and use them for different tasks,
+
+00:04:10.140 --> 00:04:11.780
+ et cetera, et cetera, et cetera.
+
+00:04:11.780 --> 00:04:15.100
+ And so I found this really exciting.
+
+00:04:15.100 --> 00:04:16.820
+ And the other thing is, as you look at this,
+
+00:04:16.820 --> 00:04:19.020
+ now start thinking about the Gmail application,
+
+00:04:19.020 --> 00:04:22.380
+ not just the, and if you look at this guy's shirt,
+
+00:04:22.380 --> 00:04:25.020
+ I think he was part of the Gmail rollout.
+
+00:04:25.020 --> 00:04:26.180
+ And Marissa Mayer, by the way,
+
+00:04:26.180 --> 00:04:29.300
+ was like the UI expert on Gmail.
+
+00:04:29.300 --> 00:04:31.480
+ So I think that's her biggest claim to fame
+
+00:04:31.480 --> 00:04:33.380
+ inside of Google is her work on Gmail.
+
+00:04:33.380 --> 00:04:39.280
+ And so in Gmail, you got these little boxes, right?
+
+00:04:39.280 --> 00:04:40.900
+ And you could imagine, I mean,
+
+00:04:40.900 --> 00:04:43.020
+ when's the last time you lost data on Gmail?
+
+00:04:43.020 --> 00:04:45.400
+ They have somewhere between seven and 10 copies
+
+00:04:45.400 --> 00:04:48.240
+ of your mail distributed within a rack,
+
+00:04:48.240 --> 00:04:49.780
+ distributed within a container,
+
+00:04:49.780 --> 00:04:54.260
+ different across containers, and that's one data center,
+
+00:04:54.260 --> 00:04:55.580
+ distributed across data centers,
+
+00:04:55.580 --> 00:04:57.740
+ and distributed geographically around the world.
+
+00:04:57.740 --> 00:05:01.740
+ And so part of the way Google backs up your data
+
+00:05:01.740 --> 00:05:03.540
+ is they don't have a data backup.
+
+00:05:03.540 --> 00:05:04.980
+ They just replicate it, right?
+
+00:05:04.980 --> 00:05:09.100
+ They replicate your Gmail seven to 10 places.
+
+00:05:09.100 --> 00:05:11.500
+ And eventually, that's enough.
+
+00:05:11.500 --> 00:05:14.080
+ And so you could lose a whole data center
+
+00:05:14.080 --> 00:05:15.540
+ and you shouldn't lose Gmail, right?
+
+00:05:15.540 --> 00:05:17.100
+ You could lose a whole container
+
+00:05:17.100 --> 00:05:21.020
+ and you should not use Gmail, lose your Gmail, right?
+
+00:05:21.020 --> 00:05:23.620
+ And so that's the other thing is the replication.
+
+00:05:23.620 --> 00:05:26.980
+ And if you look at the architecture of these data centers,
+
+00:05:26.980 --> 00:05:30.420
+ disk drives were cheap.
+
+00:05:30.420 --> 00:05:33.060
+ They tended to do the high performance things
+
+00:05:33.060 --> 00:05:34.520
+ on only one part of the disk drive
+
+00:05:34.520 --> 00:05:36.720
+ to keep the heads from moving back and forth.
+
+00:05:36.720 --> 00:05:38.920
+ But then like the backup copies of your email
+
+00:05:38.920 --> 00:05:40.180
+ could be on the rest of the disk drive.
+
+00:05:40.180 --> 00:05:42.260
+ So then you can read up on this as well.
+
+00:05:42.260 --> 00:05:45.220
+ They would only use the first 10% for critical stuff
+
+00:05:45.220 --> 00:05:46.340
+ that needed to be performant
+
+00:05:46.340 --> 00:05:47.740
+ and then they would use the rest of the disk
+
+00:05:47.740 --> 00:05:49.260
+ to back up other disks.
+
+00:05:49.260 --> 00:05:52.460
+ And so it's just like a beautiful thing.
+
+00:05:52.460 --> 00:05:54.980
+ And eventual consistency is the essence of it all.
+
+00:05:54.980 --> 00:05:57.540
+ So you update your data in your email
+
+00:05:57.540 --> 00:05:59.740
+ and there's like nine other copies of it
+
+00:05:59.740 --> 00:06:01.660
+ and you delete a message
+
+00:06:01.660 --> 00:06:04.540
+ and then those eight copies are out of date,
+
+00:06:04.540 --> 00:06:06.540
+ but you know, four or five seconds later,
+
+00:06:06.540 --> 00:06:08.200
+ all eight copies have the exact thing.
+
+00:06:08.200 --> 00:06:12.340
+ Or in comes a message and it's the one you're talking to.
+
+00:06:12.340 --> 00:06:13.580
+ You see the message immediately
+
+00:06:13.580 --> 00:06:16.840
+ and a couple seconds later, then all the copies have it.
+
+00:06:16.840 --> 00:06:19.020
+ So if that copy went down,
+
+00:06:19.020 --> 00:06:21.460
+ you might like lose one email message, right?
+
+00:06:21.460 --> 00:06:25.300
+ And so it's just amazing the simplicity
+
+00:06:25.300 --> 00:06:28.840
+ of the unit of computation that Google did.
+
+00:06:28.840 --> 00:06:30.100
+ And now we have MatCuts.
+
+00:06:30.100 --> 00:06:33.940
+ And what I liked about MatCuts is how something that,
+
+00:06:33.940 --> 00:06:36.020
+ if you didn't know how it was done,
+
+00:06:36.020 --> 00:06:39.360
+ like how to compute page rank across billions of webpages,
+
+00:06:39.360 --> 00:06:41.780
+ you're like, oh wait a second, you just distribute it.
+
+00:06:41.780 --> 00:06:44.420
+ And at night when all the people in America
+
+00:06:44.420 --> 00:06:46.940
+ are maybe asleep and not doing searches,
+
+00:06:46.940 --> 00:06:49.260
+ you got all those CPUs and you just run through
+
+00:06:49.260 --> 00:06:51.340
+ and recompute the page rank.
+
+00:06:51.340 --> 00:06:52.880
+ The page rank algorithm is designed
+
+00:06:52.880 --> 00:06:54.540
+ to be a distributed algorithm.
+
+00:06:54.540 --> 00:06:57.520
+ It's designed to converge, you know, new pages show up
+
+00:06:57.520 --> 00:07:00.180
+ and they kind of disturb the force for a while
+
+00:07:00.180 --> 00:07:02.140
+ and then they recompute it.
+
+00:07:02.140 --> 00:07:04.540
+ How that page ranking is done.
+
+00:07:04.540 --> 00:07:06.680
+ And then after a while you realize,
+
+00:07:06.680 --> 00:07:08.820
+ well, you know, if you're smart enough,
+
+00:07:08.820 --> 00:07:12.840
+ something as complex as Google search is somewhat simple
+
+00:07:12.840 --> 00:07:14.840
+ and beautiful and elegant.
+
+00:07:14.840 --> 00:07:19.840
+ And so this is sort of the transition from a company
+
+00:07:19.840 --> 00:07:24.900
+ that bases its whole lifeblood on not relational databases.
+
+00:07:24.900 --> 00:07:28.040
+ Or if it's using relational databases,
+
+00:07:28.040 --> 00:07:29.380
+ it's using a lot of little ones
+
+00:07:29.380 --> 00:07:32.420
+ rather than one large relational database.
+
+00:07:33.900 --> 00:07:38.580
+ Now, the other factor in sort of this move to NoSQL
+
+00:07:38.580 --> 00:07:41.180
+ and move to distributed and move to eventual consistency
+
+00:07:41.180 --> 00:07:42.700
+ was Amazon.
+
+00:07:42.700 --> 00:07:45.620
+ And at the same time, as Google was sort of being formed,
+
+00:07:45.620 --> 00:07:46.900
+ Amazon was a book company.
+
+00:07:46.900 --> 00:07:48.980
+ But of course what they figured out was
+
+00:07:48.980 --> 00:07:51.380
+ is they had to build server farms
+
+00:07:51.380 --> 00:07:53.860
+ so that they could support their books.
+
+00:07:53.860 --> 00:07:55.860
+ And they built things like DynamoDB
+
+00:07:55.860 --> 00:07:57.860
+ so that their ordering system would be fast
+
+00:07:57.860 --> 00:07:58.860
+ and run at scale.
+
+00:07:58.860 --> 00:08:02.180
+ So they distributed, built a really cool distributed database
+
+00:08:02.180 --> 00:08:04.020
+ so that their ordering system would scale.
+
+00:08:04.020 --> 00:08:04.980
+ But then they realized, oh wow,
+
+00:08:04.980 --> 00:08:07.580
+ that's a pretty cool distributed database.
+
+00:08:07.580 --> 00:08:08.860
+ But the thing that Amazon did
+
+00:08:08.860 --> 00:08:11.080
+ that probably has changed the world the most
+
+00:08:11.080 --> 00:08:13.960
+ is Amazon Web Services.
+
+00:08:13.960 --> 00:08:18.060
+ So you think about the state of technology
+
+00:08:18.060 --> 00:08:21.940
+ when everybody wanted to use cheap hardware
+
+00:08:21.940 --> 00:08:25.740
+ and Amazon wanted to add virtualization
+
+00:08:25.740 --> 00:08:27.300
+ on top of that hardware.
+
+00:08:27.300 --> 00:08:31.700
+ And so you didn't wanna buy a bunch of $40,000 computers
+
+00:08:31.700 --> 00:08:32.780
+ and do virtualization there,
+
+00:08:32.780 --> 00:08:35.340
+ which is what we were doing kind of in the private sector.
+
+00:08:35.340 --> 00:08:36.960
+ What they wanted to do was do virtualization
+
+00:08:36.960 --> 00:08:39.740
+ on commodity hardware, which is dirt cheap, right?
+
+00:08:39.740 --> 00:08:43.260
+ But the problem then is how can Amazon give you a 10 CPU box?
+
+00:08:43.260 --> 00:08:45.780
+ Because if they bought that 10 CPU box,
+
+00:08:45.780 --> 00:08:47.420
+ 'cause people could lease it, let it go,
+
+00:08:47.420 --> 00:08:49.300
+ lease it, let it go, lease it, let it go.
+
+00:08:49.300 --> 00:08:53.220
+ And they're stuck with a $40,000 capital cost, right?
+
+00:08:53.220 --> 00:08:56.740
+ And so it turned out in the early days,
+
+00:08:56.740 --> 00:09:00.260
+ disks were much larger than their performant,
+
+00:09:00.260 --> 00:09:02.260
+ meaning they stored a lot of data,
+
+00:09:02.260 --> 00:09:04.660
+ but you couldn't get at it very fast.
+
+00:09:04.660 --> 00:09:07.060
+ And in terms of virtualization,
+
+00:09:07.060 --> 00:09:09.940
+ you had CPUs that were very quick,
+
+00:09:09.940 --> 00:09:12.260
+ but the thing that was expensive was the memory.
+
+00:09:12.260 --> 00:09:15.180
+ And so if you had like an eight gig computer back then,
+
+00:09:15.180 --> 00:09:16.700
+ and you're gonna break it into a couple
+
+00:09:16.700 --> 00:09:19.340
+ of two gig computers in virtualization,
+
+00:09:19.340 --> 00:09:20.880
+ that was really quite costly.
+
+00:09:20.880 --> 00:09:22.820
+ And so what they really wanted,
+
+00:09:22.820 --> 00:09:27.820
+ the thing that was cheap was the smaller computers,
+
+00:09:28.060 --> 00:09:31.540
+ small, fast, the CPUs were cheap,
+
+00:09:31.540 --> 00:09:35.200
+ the volume of disk cheap, speed of disk was expensive,
+
+00:09:35.200 --> 00:09:36.540
+ and the memory was expensive.
+
+00:09:36.540 --> 00:09:41.540
+ So you're moved toward, you get slow, lots of slow disk,
+
+00:09:41.540 --> 00:09:45.480
+ not very much memory, and CPU is basically free.
+
+00:09:45.480 --> 00:09:49.020
+ Volume of disk is free, CPU speed is free,
+
+00:09:49.020 --> 00:09:52.800
+ memory is expensive, disk transfer is expensive.
+
+00:09:52.800 --> 00:09:55.060
+ And that's what you could buy.
+
+00:09:55.060 --> 00:09:57.540
+ And so you think, well, that's what I can buy.
+
+00:09:57.540 --> 00:09:59.180
+ And if I ask for anything else from Amazon,
+
+00:09:59.180 --> 00:10:00.420
+ they're gonna charge me hardcore,
+
+00:10:00.420 --> 00:10:03.700
+ they're gonna be able to supercharge me, right?
+
+00:10:03.700 --> 00:10:06.480
+ So we started thinking as application developers,
+
+00:10:06.480 --> 00:10:08.700
+ we either gonna buy these $40,000 boxes
+
+00:10:08.700 --> 00:10:10.780
+ that go obsolete every two years,
+
+00:10:10.780 --> 00:10:12.980
+ and another 40, there are 100,000 or 250,000.
+
+00:10:12.980 --> 00:10:15.260
+ These could be very expensive boxes.
+
+00:10:15.260 --> 00:10:18.740
+ Could we just rent for 10 bucks a month,
+
+00:10:18.740 --> 00:10:20.300
+ 10 of those for 100 bucks a month,
+
+00:10:20.300 --> 00:10:21.680
+ and it's way less expensive,
+
+00:10:21.680 --> 00:10:24.360
+ but we gotta completely re-architect our application,
+
+00:10:24.360 --> 00:10:26.260
+ 'cause we can't use large amounts of memory,
+
+00:10:26.260 --> 00:10:28.300
+ and we can't expect that our disks are fast,
+
+00:10:28.300 --> 00:10:30.380
+ but we can have a lot of disks.
+
+00:10:30.380 --> 00:10:33.500
+ Now if we can figure out a way to build our application
+
+00:10:33.500 --> 00:10:37.580
+ to fit in that particular mold, then it's awesome.
+
+00:10:37.580 --> 00:10:40.780
+ So these are what we call carpet clusters, right?
+
+00:10:40.780 --> 00:10:44.540
+ And so this is sort of a visual metaphor
+
+00:10:44.540 --> 00:10:47.620
+ for what Google looked like, what Amazon looked like,
+
+00:10:47.620 --> 00:10:51.840
+ and the key is it's buying commodity hardware
+
+00:10:51.840 --> 00:10:54.140
+ that is written at scale for all of us
+
+00:10:54.140 --> 00:10:57.100
+ to have a desktop computer, and then that desktop computer
+
+00:10:57.100 --> 00:11:01.060
+ drives the price of that hardware and is driven way down,
+
+00:11:01.060 --> 00:11:02.540
+ so you just buy a bunch of these things,
+
+00:11:02.540 --> 00:11:05.500
+ and so the extent to which that you could use a network
+
+00:11:05.500 --> 00:11:07.820
+ plus a bunch of commodity computers
+
+00:11:07.820 --> 00:11:09.860
+ to make what we call a carpet cluster,
+
+00:11:09.860 --> 00:11:11.340
+ if you could build an application
+
+00:11:11.340 --> 00:11:14.060
+ that could work in that environment, it was golden.
+
+00:11:14.060 --> 00:11:18.000
+ And so how do you use carpet clusters, right?
+
+00:11:18.000 --> 00:11:20.660
+ Well, you spread your data out, replicate it,
+
+00:11:20.660 --> 00:11:24.680
+ send queries broadly, bring it back across the network,
+
+00:11:24.680 --> 00:11:27.100
+ like MapReduce is another word for this,
+
+00:11:27.100 --> 00:11:28.600
+ and it might take a little while,
+
+00:11:28.600 --> 00:11:29.900
+ but you can have a whole bunch of them
+
+00:11:29.900 --> 00:11:33.340
+ simultaneously in flight, 'cause it's not the CPU
+
+00:11:33.340 --> 00:11:35.420
+ while you're in a system, it's the moving the data
+
+00:11:35.420 --> 00:11:37.860
+ into the system and getting the data back out,
+
+00:11:37.860 --> 00:11:40.140
+ and that can be done many ways in parallel.
+
+00:11:40.140 --> 00:11:43.240
+ So you could create sort of like these database creatures
+
+00:11:43.240 --> 00:11:47.140
+ with 128 computers and 128 disk drives,
+
+00:11:47.140 --> 00:11:49.140
+ and you could send them queries,
+
+00:11:49.140 --> 00:11:51.540
+ and there was databases like Teradata, for example,
+
+00:11:51.540 --> 00:11:53.300
+ that created that architecture,
+
+00:11:53.300 --> 00:11:55.100
+ and then put it all behind a black box
+
+00:11:55.100 --> 00:11:56.540
+ and let you just send queries to it,
+
+00:11:56.540 --> 00:11:58.340
+ and they go (mimics beeping)
+
+00:11:58.340 --> 00:11:59.380
+ send 'em out and in.
+
+00:11:59.380 --> 00:12:03.720
+ Yeah, and you could just make it be a sharded database.
+
+00:12:03.720 --> 00:12:05.220
+ I don't even know what Teradata was,
+
+00:12:05.220 --> 00:12:07.080
+ but I wouldn't be surprised if it was just a bunch
+
+00:12:07.080 --> 00:12:10.820
+ of little clusters with a bunch of just little tiny SQL lights
+
+00:12:10.820 --> 00:12:13.860
+ inside of 'em, 'cause SQL light is super scorchingly fast
+
+00:12:13.860 --> 00:12:17.140
+ and reads to disk really fast, makes good use of memory,
+
+00:12:17.140 --> 00:12:19.620
+ but it's not good at multi-reader and multi-writer,
+
+00:12:19.620 --> 00:12:22.060
+ so you want most of this layer outside of it
+
+00:12:22.060 --> 00:12:24.540
+ that makes it look like it's multi-reader, multi-writer,
+
+00:12:24.540 --> 00:12:26.020
+ but really it's sharding.
+
+00:12:26.020 --> 00:12:28.580
+ You're sharding the queries across all these systems.
+
+00:12:28.580 --> 00:12:30.060
+ I never built one of these things.
+
+00:12:30.060 --> 00:12:32.220
+ I was more into compute at that point
+
+00:12:32.220 --> 00:12:33.860
+ than I was into database,
+
+00:12:33.860 --> 00:12:36.580
+ but just imagine how much fun it would be
+
+00:12:36.580 --> 00:12:39.520
+ to build a carpet cluster database system today.
+
+00:12:39.520 --> 00:12:44.980
+ So now we'll talk about second-generation cloud applications,
+
+00:12:44.980 --> 00:12:46.380
+ and the key to the first generation
+
+00:12:46.380 --> 00:12:48.140
+ was data was in silos.
+
+00:12:48.140 --> 00:12:49.380
+ You could have lots of silos,
+
+00:12:49.380 --> 00:12:54.380
+ which meant just plain sharding and sending your data back
+
+00:12:54.380 --> 00:12:58.020
+ and not having your data talk to other people's data
+
+00:12:58.020 --> 00:13:00.660
+ was good enough, and so in the second generation
+
+00:13:00.660 --> 00:13:04.620
+ of cloud systems, we can't depend on that simplicity.
+
+00:13:04.620 --> 00:13:06.380
+ We can't simplify that much,
+
+00:13:06.380 --> 00:13:08.360
+ and so that's what we'll talk about next.
+
+00:13:08.360 --> 00:13:10.940
+ (upbeat music)
+
+00:13:16.380 --> 00:13:18.260
+ (jazz piano music)
+

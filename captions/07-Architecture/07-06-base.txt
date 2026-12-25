@@ -1,0 +1,202 @@
+ So now we're gonna talk about how sort of some of these early cloud experiments
+ turned into sort of the NoSQL movement.
+ So the BASE-style databases is you got a fast network,
+ you distribute it as wide as possible, you don't have any central locks,
+ you have lots of fast, low-memory CPUs, lots of disk drives.
+ Not necessarily per CPU, but lots of disk drives because you have lots of CPUs.
+ You know, you basically use data sharding and the indexes are more about figuring
+ things where things are at.
+ You end up with documents, not rows and columns.
+ Things like the friend list is just a document that the friends, right?
+ And another thing you do is instead of like coming up with a schema of
+ exactly what your application wants to do that has rows and columns in one database,
+ you're just like, it's kind of a document and there's some key value pairs.
+ And if like on a Tuesday I wanna add another key value pair,
+ you got a kind of nice migration, you just add another column.
+ It's as if you had a schema, but
+ you could change it any time by just inserting into a column that didn't exist.
+ And then they're all text, right?
+ And a way to think about this is it's schema on read.
+ You just write the document and then you can sort of read the document and
+ look for values that you expect to be, key value pairs that you expect to be there.
+ So that's kind of like this next generation, NoSQL, no schema.
+ But there is a schema, as we'll see when we play with these kinds of things.
+ We'll see that there are schemas, but they're kind of late schemas,
+ they're not early schemas.
+ When we're doing an acid, we must have the schema from the beginning, and
+ you gotta be real careful as you evolve it.
+ Another trend that was happening during this time is JSON.
+ And we talked about JSON, JSON's really awesome.
+ It's a great way to just represent key value pairs, it just is wonderful.
+ There's fast parsers in every language.
+ And again, I've never built one, but
+ just imagine how awesome you could compress JSON if you really wanted to.
+ And one thing about databases that it loves to do is squeeze stuff into less
+ memory so you can cache more and everything.
+ And so just imagine the keys of JSON becoming just numbers.
+ It's really cool.
+ Compress it, save storage, save data transfer, everything, just awesome.
+ A JSON is a cool format, it seems simple in the beginning, but
+ then you realize that JSON has touched everything and it's really a beautiful thing.
+ So in this time frame, a series of open source
+ NoSQL databases started to come out, a thing called CouchDB, which was funny.
+ A cluster of unreliable commodity hardware,
+ which is exactly what I was talking about, right?
+ MongoDB often came out along with a node system,
+ which had JSON storage and it was, as we moved more of the application into
+ JavaScript and started using Ajax and JSON, and even then microservices,
+ the MongoDB was really sort of very much part of that movement.
+ Cassandra is the Facebook engineers who figured out how they built Facebook and
+ they kind of built some open source like Facebook like capabilities.
+ And there's like Apache Hadoop,
+ these are open source solutions in this NoSQL space.
+ And then Elasticsearch.
+ Elasticsearch came from really trying to replicate Google search.
+ It's less trying to be a database, although in later years, folks are like,
+ I can use this as a NoSQL database and its indexing ability is superior.
+ So it was using indexing technology because in a way,
+ a lot of NoSQL databases are a relatively simplistic document store
+ layered with a really powerful searching capability and inverse index.
+ And all the stuff we've talked about except just specialize on that,
+ like there is no regular index, there's only inverted indexes and
+ we're gonna do that really well.
+ And now you're kind of like Google, right?
+ Google search is just a really awesome inverted index.
+ But all the engineering in Google is not how to store the documents,
+ it's how to build, maintain, understand, and
+ make good use in a scalable way of the inverted index.
+ So there's a whole bunch of these NoSQLs that come out.
+ There's also a bunch of software as a service.
+ And this is a really interesting trend that, in a sense,
+ you use DynamoDB that comes from Amazon, we don't even know how it works.
+ It is the stuff that Amazon uses for itself, so
+ they're eating their own dog food, as it were.
+ But what's cool is instead of you having to install MongoDB and
+ hire a person making $150,000 to run your MongoDB cluster,
+ you just use DynamoDB and pay $10,000 a month for
+ the amount of bandwidth you're pulling in and out of your DynamoDB.
+ It seems expensive to pay $10,000 a month for a database, but
+ if the option is to pay $150,000 for a software developer, and frankly,
+ you need two or three of them, if you're really gonna be serious about it, and
+ that's gonna be half a million dollars to have enough software developers
+ to really run Mongo well, Amazon starts to look like a super bargain.
+ Google had Bigtable, I used Bigtable when I used App Engine.
+ I've actually used DynamoDB, found it a little bit slow.
+ So I just used ElastiCache instead, I used it, and I stopped using it.
+ Google Bigtable, I used that, and I went through a heavy App Engine phase in 2008,
+ 2009, I wrote a book on Google App Engine, I used Bigtable.
+ You could see how Bigtable could be used to build a Gmail-like application or
+ to build a web crawler, but not necessarily any other applications.
+ And I kinda had my time with Bigtable and kinda walked away from it.
+ I was frustrated with Google's and Amazon, frankly, DynamoDB.
+ I could not do performance analysis, cuz it was too magical.
+ Now that doesn't mean you shouldn't do it, and I know plenty of people that have good
+ experience with DynamoDB, don't know so many people that use Bigtable heavily.
+ And Azure, Microsoft is always catching up, always catching up.
+ But that doesn't mean that Microsoft is bad,
+ it just means they're catching up.
+ One advantage of coming late to the party is that you know what everybody else did,
+ you can look at the open source stuff, and you can save yourself a lot of time.
+ So of course, Facebook is jillions of dollars, right?
+ And so every startup decided that the way to make money was to build a single
+ cloud scale, truly second generation cloud scale application, and just make money.
+ Cuz that was what Facebook did, and YouTube did, and Google did, and
+ I wanna be like them.
+ And so there's a number of trends that were happening during this time,
+ the emergence of client-side applications, which are JavaScript,
+ Backbone, Angular, React, and Vue, just each one is sexy for two to three years,
+ and then there's a new one that comes out, breaks all that stuff.
+ And they go like, that thing that was cool last year is not cool,
+ this is my cool thing now.
+ Which is cool, it's evolving, and frankly,
+ I think there's a technology that's gonna wipe them all out called Web Components.
+ I hope to see that one of these days that we don't talk about those anymore, and
+ we just use the browser-based Web Components.
+ But that's a slow process, to take all the cool stuff of Backbone, Angular, React,
+ and Vue, and sneak it into the browser itself.
+ Also the emergence of Node.js, which is JavaScript in the server,
+ which allowed people to learn the JavaScript of the client and
+ JavaScript in the server, and certainly the JSON exchange and Ajax was all happening.
+ And then you just pick an OSQL database, like MongoDB and Node, and away you go.
+ And these startups, they don't know any better.
+ They are starting, they have no customers, and they write code really fast.
+ And 1,000 people use it, and it runs fast.
+ And then they find that when they get to 100,000, it all falls over.
+ And so that's the problem.
+ And so in 2012, if we look at the Gartner hype cycle,
+ we saw that NoSQL databases were in the technology trigger,
+ which means they're all talked about, talked about, talked about,
+ moving up to the peak of inflated expectations.
+ And things go kind of, ooh, that's cool, to, we believe it solves all the problems
+ in the world, to, like, it doesn't solve any problem, and then things get better.
+ So this is 2012, the timeframe that I'm talking about.
+ And so what happened, actually, sometime, like I think 2016,
+ is they stopped mentioning NoSQL databases, cuz it really doesn't mean anything.
+ So NoSQL databases, which is how I kinda started all this,
+ it doesn't mean anything.
+ Base-style databases does mean something, meaning the eventual consistency databases.
+ So if you look at the data management hype cycle, you see a whole thing,
+ set of things that are kind of like the progeny of NoSQL,
+ like SQL interfaces to Hadoop, document store databases,
+ SQL interfaces to object stores.
+ So that the whole notion that there was going to be this NoSQL revolution,
+ and SQL was going to go away, that's kinda been replaced by these
+ cool non-acid databases are cool for certain kinds of applications.
+ And so that, we'll talk a little bit about the, we'll talk about the start of
+ the NoSQL movement, and the end, or
+ the maturation of the sort of true adoption of the NoSQL techniques.
+ So I had a friend who founded a company, and built it up, and
+ then eventually sold the company, called VeriSight.
+ And they had a problem.
+ They were gonna expect about 100 terabytes of information.
+ Cuz it was a cheat checker that would read papers and
+ see if they were borrowing from Wikipedia or whatever.
+ It was gonna be cloud, it was gonna be multi-tenant,
+ it was gonna be single instance, really a second generation cloud.
+ They started out with MySQL, like everybody does, as a proof of concept.
+ But they did not want to then build so much skill in how to shard.
+ And so they grabbed an open source NoSQL database, Cassandra, and
+ they leased a bunch of hardware.
+ They went, cuz they knew they had to play with the disk drives,
+ and play with the memory, and it worked great until it didn't.
+ And then they had to bring in somebody who was a Cassandra expert, and
+ that was super expensive, and it really didn't fix anything.
+ And so the problem with all these choices of NoSQL scales forever, it doesn't.
+ All it is, is you don't know when it fails, right?
+ It, nothing scales forever.
+ And the problem is, is that we have things like Postgres, which are decades old, and
+ then we have something that's just like a year and a half old.
+ You're gonna run into the problem.
+ It's that, that's the problem with these, especially in 2013, 2014.
+ And that's why it was going up into this over expectations.
+ And the consultant failed.
+ They had all this hardware.
+ They had to just discard, they had to throw all their Cassandra code away.
+ They had to throw all their hardware away.
+ They moved it all into Amazon, and then they switched to Amazon DynamoDB, and
+ all of a sudden it started working just fine.
+ And then they just started writing checks to Amazon, because they were gonna write
+ checks to consultants and get bad results with Cassandra, or
+ write checks to Amazon and have it work.
+ Now the key to Amazon DynamoDB is it's not magic.
+ You have to learn how it works.
+ But once you learn how it works, you will let Amazon upgrade it and do it, and
+ performance tune it, and whatever.
+ And if you are a big enough company, you hire an Amazon helper from Amazon and
+ they can look at your stuff and say, you can fix it this, this, this, this.
+ But the use of the NoSQL database allowed this startup to compete against a much
+ larger firm that was using their own hardware and just, it was really a much
+ larger firm that was building their own data centers and all this stuff and
+ sharding themselves, and they, doing their own sharding.
+ They were too, they were not agile because of those choices that they made.
+ And so they were able to compete, and even though their Amazon bills were expensive,
+ it was way cheaper than their competition.
+ And so it's a really good story of NoSQL, but it's also a bad story of NoSQL.
+ And that is, be careful of what you just read on a website to adopt a technology.
+ And that, that's just a case study.
+ So that's sort of the rise of NoSQL and the modernization of,
+ the modern interpretation of NoSQL is really just like,
+ these are really cool document style databases that have their purposes.
+ But the asset vendors have not stayed steady and
+ we will talk a bit about the reaction to the rise of NoSQL next.
+ [MUSIC]

@@ -1,0 +1,69 @@
+ACID
+BASE
+NoSQL
+Deno
+NodeJS
+Node.js
+TypeScript
+JavaScript
+CloudFlare
+Cloudflare
+CloudFront
+Fastly
+Netlify
+Deno Deploy
+Deno KV
+KV Watch
+FoundationDB
+SQLite
+Redis
+Upstash
+DynamoDB
+Firestore
+Firebase
+Aurora
+MySQL
+PostgreSQL
+SQLServer
+Mongo
+Cassandra
+BigTable
+ElasticSearch
+Map-Reduce
+scatter-gather
+GUID
+UUID
+ULID
+B-Tree
+B-Trees
+eventual consistency
+schema-on-read
+schema-on-write
+multi-master
+multi-tenant
+read replica
+sharding
+hashing
+JSONB
+HSTORE
+Backbone
+Angular
+React
+Vue
+Hono
+kvadmin.py
+pg4e
+py4e
+Ryan Dahl
+Marissa Mayer
+Matt Cutts
+Charles Severance
+Vittore Zen
+Barbara Oakley
+Clayton Christensen
+Tim Berners-Lee
+Katy Hafner
+Kristen Fontichiaro
+James Surowiecki
+Fernando Tardio
+

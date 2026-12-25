@@ -1,0 +1,212 @@
+# Drop this folder on Upload. Tsugi Video reads media.yaml.
+# collection is omitted so the selected collection is used.
+
+course_hint: PostgreSQL for Everybody, PG4E, PostgreSQL, SQL, Deno, Deno KV, Dr. Chuck, Chuck Severance
+whisper_vocabulary: pg4e-whisper-vocabulary.txt
+captions_replacements: pg4e-captions-replacements.txt
+caption_cleanup: pg4e-caption-prompt.txt
+collection: PG4E
+course_root: /Users/csev/htdocs/pg4e
+media_root: /Users/csev/Desktop/teach/pg4e-media
+whisper_root: /Users/csev/Desktop/teach/pg4e-media/whisper
+youtube_playlist: 'https://www.youtube.com/playlist?list=PLlRFEj9H3Oj7Oj3ndXmNS1FFOUyQP-gEa'
+title_prefix: PG
+extra_tags: pg4e, pg4e-lecture
+extra_description: 'For more materials, auto graders, and more courses, please see https://www.pg4e.com and https://www.masterprogrammer.com.'
+entries:
+  07-Architecture/07-01-acid-base.m4v:
+    logical_key: 07_Architecture_07_01_acid_base
+    youtube_id: 2k3GiQWTcnY
+    title: 'Database Architectures (07 01 acid base) (18:41)'
+    tags: pg4e, pg4e-lecture
+    size: 1410032526
+    sha256: 8359c2ea7c4f4023b3eda20a5d4e81ee5f0d30ba4499e868c241c122fa363d2e
+    duration: 1121
+    duration_text: '18:41'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:04:11.000000Z'
+    caption_media_size: 1410032526
+    caption_at: 2026-05-10
+    caption_by: whisper
+  07-Architecture/07-02-acid-scale.m4v:
+    logical_key: 07_Architecture_07_02_acid_scale
+    youtube_id: WRuuhgMdn6w
+    title: 'Scaling ACID Databases (07 02 acid scale) (fixed) (11:15)'
+    tags: pg4e, pg4e-lecture
+    size: 846210949
+    sha256: b7ab58236225fa5facdc2ab2b9bcd0db162beb5903077746d284f00edde19a80
+    duration: 675
+    duration_text: '11:15'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T14:16:12.000000Z'
+    caption_media_size: 846210949
+    caption_at: 2026-05-10
+    caption_by: whisper
+  07-Architecture/07-03-cloud-first-gen-1.m4v:
+    logical_key: 07_Architecture_07_03_cloud_first_gen_1
+    youtube_id: apUkKLbckSg
+    title: 'True Cloud Applications (Part 1) 07 03 cloud first gen 1 1080 (10:32)'
+    tags: pg4e, pg4e-lecture
+    size: 794930963
+    sha256: 7a84929c05d8c17a6fd9b924a49765f6a0925b5929ea2467736503aedb6f6006
+    duration: 632
+    duration_text: '10:32'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:09:09.000000Z'
+    caption_media_size: 794930963
+    caption_at: 2026-05-10
+    caption_by: whisper
+  07-Architecture/07-04-cloud-first-gen-2.m4v:
+    logical_key: 07_Architecture_07_04_cloud_first_gen_2
+    youtube_id: W6z7A2ZDgck
+    title: 'First Generation Cloud Applications (Part 2) (07 04 cloud first gen 2 fixed) (13:18)'
+    tags: pg4e, pg4e-lecture
+    size: 1006080347
+    sha256: 3062005daeac4ba200d1b9636c3caa10b1719c40a7ce2242ed1b072916763fa0
+    duration: 798
+    duration_text: '13:18'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:10:29.000000Z'
+    caption_media_size: 1006080347
+    caption_at: 2026-05-10
+    caption_by: whisper
+  07-Architecture/07-05-cloud-second-gen.m4v:
+    logical_key: 07_Architecture_07_05_cloud_second_gen
+    youtube_id: jj3W-VU4Mhg
+    title: 'Second Generation Cloud Applications (07 05 cloud second gen fixed)1080 (8:33)'
+    tags: pg4e, pg4e-lecture
+    size: 494423849
+    sha256: e82d3e346cf592a1e3c5f553e3a322296a2c34b299430fa37655868d3afaed08
+    duration: 513
+    duration_text: '08:33'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:12:11.000000Z'
+    caption_media_size: 494423849
+    caption_at: 2026-05-10
+    caption_by: whisper
+  07-Architecture/07-06-base.m4v:
+    logical_key: 07_Architecture_07_06_base
+    youtube_id: bbEx6tkyblM
+    title: 'Emerging BASE Databases 07 06 base (12:39)'
+    tags: pg4e, pg4e-lecture
+    size: 957265822
+    sha256: 7487923bf9e1180b9e5656e35d735c837006a1b07a4cc932549597f078202405
+    duration: 759
+    duration_text: '12:39'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:13:15.000000Z'
+    caption_media_size: 957265822
+    caption_at: 2026-05-10
+    caption_by: whisper
+  07-Architecture/07-07-acid-reaction.m4v:
+    logical_key: 07_Architecture_07_07_acid_reaction
+    youtube_id: 3CBSqWh_-JE
+    title: 'Evolving ACID Databases (07 07 acid reaction 1080) (17:49)'
+    tags: pg4e, pg4e-lecture
+    size: 1348986476
+    sha256: 35d0119afc6204e0cfee236c3edefb67e0ded16ca8e37df80190adb971905290
+    duration: 1069
+    duration_text: '17:49'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T14:23:11.000000Z'
+    caption_media_size: 1348986476
+    caption_at: 2026-05-10
+    caption_by: whisper
+  09-Deno/01-Deno-Intro.m4v:
+    logical_key: 09_Deno_01_Deno_Intro
+    youtube_id: zYgXMEF9NbA
+    title: 'Intro to Deno and Deno KV (22:02)'
+    tags: pg4e, pg4e-lecture
+    size: 1035030524
+    sha256: 0c33c51621a162f917f4cea844f299afa09a5dc51c4680bb19ee4ab745b9dc31
+    duration: 1321
+    duration_text: '22:01'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:17:07.000000Z'
+    caption_media_size: 1035030524
+    caption_at: 2026-05-10
+    caption_by: whisper
+  09-Deno/02-Deno-BTree.m4v:
+    logical_key: 09_Deno_02_Deno_BTree
+    youtube_id: EahOy1OpdOo
+    title: 'Exploring Deno KV Architecture Through B-Trees (13:14)'
+    tags: pg4e, pg4e-lecture
+    size: 561920465
+    sha256: 6f62615c7fe1dd4fd966a38e7fb0dbdb3b5b7e7557aa610ef7ee32b687a2b80a
+    duration: 793
+    duration_text: '13:13'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:20:37.000000Z'
+    caption_media_size: 561920465
+    caption_at: 2026-05-10
+    caption_by: whisper
+  09-Deno/03-Deno-JavaScript.m4v:
+    logical_key: 09_Deno_03_Deno_JavaScript
+    youtube_id: v5kWjIzdwCc
+    title: 'JavaScript in Three Slides (For Python Developers) (6:20)'
+    tags: pg4e, pg4e-lecture
+    size: 222606363
+    sha256: 10b27fd4a501ffeca47012ff8dbe3b4a67c8ddce18c3e1730f91040b8997a9a9
+    duration: 379
+    duration_text: '06:19'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:22:36.000000Z'
+    caption_media_size: 222606363
+    caption_at: 2026-05-10
+    caption_by: whisper
+  09-Deno/04-Deno-CRUD.m4v:
+    logical_key: 09_Deno_04_Deno_CRUD
+    youtube_id: MiNneJNIjbg
+    title: 'Exploring CRUD in Deno KV Using KVAdmin.py (11:45)'
+    tags: pg4e, pg4e-lecture
+    size: 459919606
+    sha256: 2769b57254510ecbb7199231078c4fbd782acfc13b979f15cb8d4371861b10e2
+    duration: 704
+    duration_text: '11:44'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:23:34.000000Z'
+    caption_media_size: 459919606
+    caption_at: 2026-05-10
+    caption_by: whisper
+  09-Deno/05-Deno-Model.m4v:
+    logical_key: 09_Deno_05_Deno_Model
+    youtube_id: LFcmd9P9UXU
+    title: 'Building a Deno KV Model with Secondary Indexes (10:38)'
+    tags: pg4e, pg4e-lecture
+    size: 533764156
+    sha256: 702bca24ff36cae7ef073d4cbe7359cfc79291300183de8155fd5d0c87af6081
+    duration: 637
+    duration_text: '10:37'
+    added_at: 2026-12-25
+    container_creation: '2026-05-10T13:25:19.000000Z'
+    caption_media_size: 533764156
+    caption_at: 2026-05-10
+    caption_by: whisper
+  09-Deno/11-2025-07-07-Deno-Install.mov:
+    logical_key: 09_Deno_11_2025_07_07_Deno_Install
+    youtube_id: null
+    title: '11-2025-07-07-Deno-Install (9:16)'
+    tags: pg4e, pg4e-lecture
+    size: 156471823
+    sha256: 300c6a1556810ae6a78ced636acae7bd16917dfed729102f6a18d4d8ab4ea800
+    duration: 556
+    duration_text: '09:16'
+    added_at: 2026-12-25
+    container_creation: '2025-07-08T03:02:12.000000Z'
+    caption_media_size: 156471823
+    caption_at: 2026-05-10
+    caption_by: whisper
+  09-Deno/12-2025-07-09-Deno-Kvadmin.mov:
+    logical_key: 09_Deno_12_2025_07_09_Deno_Kvadmin
+    youtube_id: null
+    title: '12-2025-07-09-Deno-Kvadmin (23:16)'
+    tags: pg4e, pg4e-lecture
+    size: 351108425
+    sha256: a87f5b066ff3f055a635f7dd086da14a4bc31652003fea9e7738a73534fab0bf
+    duration: 1396
+    duration_text: '23:16'
+    added_at: 2026-12-25
+    container_creation: '2025-07-09T16:08:53.000000Z'
+    caption_media_size: 351108425
+    caption_at: 2026-05-10
+    caption_by: whisper
