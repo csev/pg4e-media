@@ -16,22 +16,32 @@ Dino Dev => deno.dev
 Deno Dev => deno.dev
 Deno deploy => Deno Deploy
 Dino deploy => Deno Deploy
+deno deploy => Deno Deploy
 Dino Dashboard => Deno Deploy dashboard
 Deno Dashboard => Deno Deploy dashboard
 Dino application => Deno application
 Dino applications => Deno applications
 Dino Deploy => Deno Deploy
+docs.Deno.com/deployed/KV/manual => docs.deno.com/deploy/kv/
+-deno.com => deno.com
 
 # Deno APIs / tools
 openkv => openKv
 OpenKV => openKv
+openKV => openKv
+Deno.openKV => Deno.openKv
 KV admin => KV Admin
 KVadmin => KV Admin
 KV admin pie => kvadmin.py
 KV admin.py => kvadmin.py
+KV Admin.py => kvadmin.py
 PG admin => pgAdmin
 PGAdmin => pgAdmin
+pgadmin => pgAdmin
 phpmyadmin => phpMyAdmin
+dbeaver => DBeaver
+hidden disc.py => hidden-dist.py
+PSQL => psql
 
 # Database / product names
 Postgres SQL => PostgreSQL
@@ -41,10 +51,15 @@ my SQL => MySQL
 mySQL => MySQL
 SQL Lite => SQLite
 SQLLite => SQLite
+SQL lights => SQLite
+SQL light => SQLite
 NongoDB => MongoDB
 Dynamo DB => DynamoDB
 Foundation DB => FoundationDB
 Elastic Cache => ElastiCache
+JSON B => JSONB
+H store => HSTORE
+UpStash => Upstash
 
 # Web / cloud names
 CloudFlare => Cloudflare
@@ -58,6 +73,7 @@ type script => TypeScript
 Node JS => Node.js
 NodeJS => Node.js
 Nodejs => Node.js
+Python anywhere => PythonAnywhere
 
 # Course / people / repo vocabulary
 PG 4E => PG4E
@@ -69,6 +85,7 @@ Severn's => Severance's
 Ryan Doll => Ryan Dahl
 Marisa Mayer => Marissa Mayer
 Marissa Meyer => Marissa Mayer
+CSIV => csev
 
 # Technical acronyms / concepts
 acid based => ACID-based
@@ -85,9 +102,22 @@ GUID's => GUIDs
 asset and base architectures => ACID and BASE architectures
 asset database => ACID database
 asset vendors => ACID vendors
+imply asset => imply ACID
+asset semantics => ACID semantics
+demand asset => demand ACID
+a NASA database => an ACID database
+NASA database => ACID database
+Eventually consistency => Eventual consistency
+eventually consistency => eventual consistency
+read-right => read-write
+carpet clusters => commodity clusters
+carpet cluster => commodity cluster
+University Unique Lexigraphically Sortable Identifier => Universally Unique Lexicographically Sortable Identifier
+Lexigraphically => Lexicographically
 
 # Frameworks / platforms
 Hanno => Hono
+HONO => Hono
 Hono dot PG free dot com => hono.pgfree.com
 Deno land => deno.land
 Dino land => deno.land
@@ -96,3 +126,4 @@ distributed dial and dial-a-service => distributed denial-of-service
 dial and dial-a-service => denial-of-service
 Java web token => JSON web token
 Old Anglican => Old English
+old Anglican => Old English

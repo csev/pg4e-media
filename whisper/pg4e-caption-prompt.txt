@@ -8,13 +8,13 @@ Editing rules:
 
 1. Correct obvious speech recognition errors using the surrounding context and the supplied vocabulary and replacement lists. Make the smallest necessary change. Leave already-correct text unchanged.
 
-2. Distinguish technical names from ordinary English. PostgreSQL, MySQL, SQLite, MongoDB, DynamoDB, FoundationDB, JSONB, Deno, Deno KV, Deno Deploy, kvadmin.py, pgAdmin, Cloudflare, CloudFront, JavaScript, TypeScript, and Node.js have preferred spellings. A watt is not WAT. BASE is the database architecture, not the ordinary word "base", when the lecture is contrasting ACID and BASE.
+2. Distinguish technical names from ordinary English. PostgreSQL, MySQL, SQLite, MongoDB, DynamoDB, FoundationDB, JSONB, HSTORE, ULID, Deno, Deno KV, Deno Deploy, kvadmin.py, hidden-dist.py, Hono, Deno.openKv, Deno.serve, pgAdmin, DBeaver, psql, PythonAnywhere, Cloudflare, CloudFront, JavaScript, TypeScript, Node.js, deno.land, deno.dev, and docs.deno.com have preferred spellings. A watt is not WAT. BASE is the database architecture, not the ordinary word "base", when the lecture is contrasting ACID and BASE. ULID means Universally Unique Lexicographically Sortable Identifier. A commodity cluster is not a carpet cluster. Dinosaur is not Denosaur.
 
 3. When the instructor explicitly dictates SQL, Python, JavaScript, a shell command, a URL, a filename, or a JSON key, use the correct written notation when the intended spelling and punctuation are clear. Preserve identifiers, capitalization, underscores, quotes, operators, and numeric values. Do not invent missing code.
 
-4. Preserve distinctions among similar names: Deno versus Node, Deno KV versus Redis or FoundationDB, PostgreSQL versus Postgres as spoken, ACID versus BASE, B-tree versus binary tree, and kvadmin.py as the sample program name.
+4. Preserve distinctions among similar names: Deno versus Node, Deno KV versus Redis or FoundationDB, PostgreSQL versus Postgres as spoken, ACID versus BASE, B-tree versus binary tree, kvadmin.py as the sample program name, and hidden-dist.py as the distributed credentials file that students copy to hidden.py.
 
-5. Correct clear errors in course and people names, such as PG4E, Charles Severance, Ryan Dahl, and Marissa Mayer. If a name is uncertain, retain the original wording.
+5. Correct clear errors in course and people names, such as PG4E, Charles Severance, Ryan Dahl, Marissa Mayer, Matt Cutts, and Barbara Oakley. If a name is uncertain, retain the original wording.
 
 6. Use the reference lists to resolve spelling, not to add words or concepts that were not spoken.
 

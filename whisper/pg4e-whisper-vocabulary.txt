@@ -1,69 +1,83 @@
 ACID
 BASE
 NoSQL
-Deno
-NodeJS
-Node.js
-TypeScript
-JavaScript
-CloudFlare
+B-tree
+ULID
+GUID
+JSONB
+HSTORE
+eventual consistency
+schema-on-read
+read replica
+sharding
+kvadmin.py
+hidden-dist.py
+Hono
+openKv
+Deno.serve
+Deno Deploy
+deno.land
+deno.dev
+pgAdmin
+DBeaver
+psql
+PythonAnywhere
+Postgres
+SQLite
+SQL Server
+MongoDB
+Cassandra
+Bigtable
+DynamoDB
+FoundationDB
+B-trees
+UUID
+schema-on-write
+hashing
+multi-master
+multi-tenant
+scatter-gather
+phpMyAdmin
+deno.com
+KV Watch
+PostgreSQL
+MySQL
+Mongo
+Redis
+Upstash
+Firestore
+Firebase
+Redshift
+App Engine
 Cloudflare
+Cloudflare Workers
 CloudFront
 Fastly
 Netlify
-Deno Deploy
+JavaScript
+TypeScript
+Node.js
+JSON
+Deno
 Deno KV
-KV Watch
-FoundationDB
-SQLite
-Redis
-Upstash
-DynamoDB
-Firestore
-Firebase
-Aurora
-MySQL
-PostgreSQL
-SQLServer
-Mongo
-Cassandra
-BigTable
-ElasticSearch
-Map-Reduce
-scatter-gather
-GUID
-UUID
-ULID
-B-Tree
-B-Trees
-eventual consistency
-schema-on-read
-schema-on-write
-multi-master
-multi-tenant
-read replica
-sharding
-hashing
-JSONB
-HSTORE
+Ryan Dahl
+Marissa Mayer
+Matt Cutts
+Barbara Oakley
+Charles Severance
+pg4e
+py4e
 Backbone
 Angular
 React
 Vue
-Hono
-kvadmin.py
-pg4e
-py4e
-Ryan Dahl
-Marissa Mayer
-Matt Cutts
-Charles Severance
+Aurora
+ElasticSearch
+Map-Reduce
 Vittore Zen
-Barbara Oakley
 Clayton Christensen
 Tim Berners-Lee
 Katy Hafner
 Kristen Fontichiaro
 James Surowiecki
 Fernando Tardio
-
