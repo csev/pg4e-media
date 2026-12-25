@@ -1,20 +1,21 @@
- - Hello and welcome to our lecture on database architectures.
- So, if you've taken any classes from me,
+ - Hello, and welcome to our lecture on database architectures.
+ So, if you've taken any classes for me,
  you've seen this slide.
  Whenever I talk about relational databases,
  whether it's MySQL or SQLite,
- or even Postgres in an earlier class.
+ or even PostgreSQL in an earlier class.
  Every time I give this slide,
  there's this little part inside of me
- that like sort of breaks my heart,
+ that sort of breaks my heart,
  because I'm trying in the beginning
  to give you a set of rules that are simple
  and easy to understand,
  and database normalization is a very hard concept.
  And so, I'm oversimplifying here.
  This notion of don't replicate data is most of the time.
- And the reason I just in the beginning say it's all the time
- is because most people when they first start out
+ And the reason I just, in the beginning,
+ say it's all the time is because most people,
+ when they first start out,
  don't need to know that you can replicate data
  if you feel like it, because it's not true.
  You don't replicate data if you feel like it,
@@ -31,40 +32,40 @@
  until you fully understand database normalization.
  So, a lot of this evolving database architecture
  is captured in this sort of NoSQL movement.
- You know, is SQL the right answer,
- or is there something else?
+ Is SQL the right answer, or is there something else?
  Is there something that is better than SQL
  that's gonna be super cool and whatever?
  And there is so much in technology,
  this sort of wheel of what's new.
  Some people like to say it's this tech circle
  where you just rediscover something they did 15 years ago.
- And so, NoSQL in a way is kind of like
+ And so, NoSQL, in a way, is kinda like
  just storing stuff on disk rather than in a database,
- which of course is also on disk,
+ which, of course, is also on disk,
  but storing stuff in files.
  And, you know, honestly, in 1996,
  we wrote a lot of web applications
  that did nothing but store everything in files,
  and then we realized they didn't scale
- for things like transactions and money and so on.
- You just couldn't do it in files,
+ and for things like transactions and money, et cetera,
+ you just couldn't do it in files
  'cause you're rewriting the whole file too often,
- and then you start writing index.
+ and then you start writing indexes.
  It's like, and then you need transactions.
- So, there's NoSQL in a sense.
- It was a movement that kind of came in 2010, 2013.
+ So, there's no SQL in a sense,
+ was a movement that kinda came in, you know, 2010, 2013.
  It says, like, SQL is bad, it's too constricting.
  Look at this cool thing I found.
  And the answer is, no, we all found that 20 years ago,
  and then we decided it wasn't such a bad idea.
- So this is really not the right question,
+ So this is really not the right question
  is whether or not SQL is a good idea or not,
  'cause SQL is just like a shape.
  It's a syntax that we use to communicate.
- A better question almost is whether or not it's relational.
- Is this a set of rows and columns?
- And again, relational, to remember,
+ A better question, almost,
+ is whether or not it's relational.
+ You know, is this a set of rows and columns?
+ And against relational, to remember,
  is the connection between a row and a column.
  That's the relationship, not just rows and columns.
  That's a spreadsheet, is rows and columns.
@@ -77,20 +78,19 @@
  And these days, this isn't even a good sort of way
  to split the market.
  Really, the way to split the market, I think,
- in a healthy way, is to use the term acid or base.
+ in a healthy way, is to use the term ACID or BASE.
  This is the best question to ask,
  and it is a question that is more about the underlying truth
- of how databases work, and less about the syntax of it,
+ of how databases work, and less about the syntax of it
  or the storage tricks that happen to be used by it.
- And so this is a nice, true technical difference
+ And so, this is a nice, true technical difference
  between some of the old traditional databases,
- like Postgres, and the new databases,
- like Mongo or Cassandra.
- And so let's look at the acid and the base acronyms.
+ like Postgres, and the new databases, like Mongo or Cassandra.
+ And so, let's look at the acid and the base acronyms.
  They're both a little bit contrived,
  although the acid is much older.
  The base is sort of like a more recently convenient thing.
- So acid stands for atomicity, consistency,
+ So, acid stands for atomicity, consistency,
  isolation, and durability.
  It can really be summed up with,
  these databases go to great extents to ensure
@@ -105,12 +105,12 @@
  at a given moment in time, maybe a millisecond later,
  it's different, but at a given moment in time,
  everyone is seeing the same thing.
- And that's the consistency.
- When you make a change, it's isolated from the other changes.
+ And that's the consistency when you make a change,
+ it's isolated from the other changes.
  You might, you know, a one writer might set it to two,
- and one might write a moment later, set it to four.
- That's okay, as long as it was two, and then it was four.
- Not like two for a little while again,
+ and one might write a moment later, set it to four,
+ that's okay, as long as it was two and then it was four,
+ not like two for a little while again,
  four for a little while, et cetera.
  And that's the isolation, that everything you do happens,
  and then when it's done, it's done,
@@ -186,33 +186,32 @@
  and doesn't bounce back and forth.
  And then once that is finished,
  it's not like we're prohibiting it from ever being changed
- again, we just then let that one through.
- And then the readers, whatever it has to do,
+ again, we just then let that one through,
+ and then the readers, whatever it has to do,
  so that everyone sees it, 20, 20, 20, 20, 10, 10, 10, 10, 10,
  not 20, 10, 20, 10, okay, so you get it.
  So that's ACID, and it's all about sort of like
  setting this barrier and stopping transactions
- from coming in once a transaction has made it in
- to kind of the inner circle of this thing
+ from coming in once a transaction has made it into
+ kind of the inner circle of this thing
  and putting up this little wall
  that stops things from coming in.
  The key to base or eventual consistency systems
  is they are much more scalable
  because they spread the data out using many copies, right?
- They're replicated, and this is the old don't replicate.
+ They're replicated, and this is the, oh, don't replicate.
  The whole idea of don't replicate
  is so that that ACID can work, right?
  So if you have one number,
  it's really one place in the database,
- and it's not 42 places.
- But if you have multiple servers,
+ and it's not 42 places, but if you have multiple servers,
  you could have 1,000 different servers
  and have 1,000 copies of X,
  and then your readers can like just read willy-nilly, right?
  Your readers can read willy-nilly.
- So the thing we've introduced here in this BASE-style
- is we have kind of a time stamp.
- And so we have many copies of X.
+ So the thing we've introduced here in this base style
+ is we have kind of a timestamp,
+ and so we have many copies of X.
  We have three copies of X of a value 42 at time zero, right?
  Now the key thing here is this is eventually consistent.
  X has been 42 for a long time,
@@ -221,19 +220,19 @@
  So no matter how many readers you have,
  you say what's X, they're all gonna see 42.
  Okay, they're all gonna see 42.
- Now IN's coming, IN is racing.
+ Now In's coming, In is racing.
  There's multiple writers that are gonna try
  to set X to 10 and set X to 20.
- Now the key is is that in a BASE-style database,
+ Now the key is is that in a base style database,
  any of these systems can be the one
- that receives the request to change X to 10.
- And so it changes its copy of X to 10.
- But it also has to mark the time that it happened
- as you're gonna see, 'cause we got racing happen, right?
+ that receives the request to change X to 10,
+ and so it changes its copy of X to 10,
+ but it also has to mark the time that it happened
+ 'cause you're gonna see, 'cause we got racing happen, right?
  So we set X to 10, and we know that X
  in this middle system is 10 at time one.
  And so if you're asking now what is X,
- well, depending on which of those three systems you see,
+ well depending on which of those three systems you see,
  you might see 42, or you might see 10, or you might see 42.
  And if you ask again, you don't, if you keep asking,
  and we're sort of stopped this in time,
@@ -243,102 +242,104 @@
  So this is the inconsistent moment
  where depending on the reader, the same reader,
  now if it's kind of cached and sticky and all that,
- you might see it not change.
- But the point is, as you technically could see
+ you might see it not change, but the point is,
+ as you technically could see,
  in the outside world of watching, X is either 42 or 10.
- And the 42 ones don't know that they're invalid
- at this point.
+ And the 42 ones don't know
+ that they're invalid at this point.
  Now they're, like if it was a cache,
  there'd be invalidation.
  We can't afford that kind of coordination at this point.
- We can't get them all simultaneously to change,
- 'cause there's 10,000 of them, right?
- They're all over the internet, and there's 10,000 of them.
+ We can't get them all simultaneously to change
+ 'cause there's 10,000 of 'em, right?
+ They're all over the internet and there's 10,000 of 'em.
  We'll get there.
  So at this point, X is in an inconsistent state.
  Different viewers will see different values of X.
  One viewer can see X flipping back and forth
  between two values.
  And then the next thing that happens is actually
- before anything else happens, X equals 20
- finds its way to another server.
- And it's not going to that same server,
- 'cause there's 10,000 of them.
+ before anything else happens,
+ X equals 20 finds its way to another server.
+ And it's not going to that same server
+ 'cause there's 10,000 of 'em.
  And so the second server, the third server at the bottom
  now has X with a value of 20 at time two.
  Now, we're done here.
  And so the problem is is that if you're a viewer,
- you might see 42 or 10 or 20,
- and a single viewer might see it sort of flipping
+ you might see 42 or 10 or 20.
+ And a single viewer might see it sort of flipping
  between 10, 20, and 42.
  You're just like, what is it?
- Oh, it's 42, it's 10, it's 20, it's 42, it's 10, it's 20.
+ Ooh, it's 42, it's 10, it's 20.
+ It's 42, it's 10, it's 20.
  It could go back and forth.
  Because again, the routing of the read requests
  might go to any of these three
  while it's in this inconsistent state.
- We paused it, and it's in an inconsistent state,
- and away we go.
- Well, we gotta fix it, 'cause we do have to have
- eventual consistency.
+ We paused it, and it's in an inconsistent state.
+ And away we go.
+ Well, we gotta fix it
+ 'cause we do have to have eventual consistency.
  So more time passes, and the middle server says,
  you know what, I'm gonna start telling everybody
  about my great news that I have a new value for X
- at time one, and it sends it to the bottom server.
+ at time one.
+ And it sends it to the bottom server.
  And it's like, well, sorry, Mr. Middle Server.
  We have a time two value, so you're no good.
  So we'll just throw away your requested update.
  It's like, oh, okay.
- And at this point, again, we have three possible values
- of X at any given moment.
+ And at this point, again,
+ we have three possible values of X at any given moment.
  And then the middle server decides to talk to the server,
- which had a 42 at time zero, and it's like,
- yeah, 10 at time one is way better than 42.
- So it's getting less inconsistent,
+ which had a 42 at time zero.
+ And it's like, yeah, 10 at time one is way better than 42.
+ So it's getting less inconsistent
  in that you can only see the value at this moment
  of 10 and 20.
- And of course, you can guess what's gonna happen,
+ And of course, you can guess what's gonna happen
  is that the bottom one wakes up and decides,
  time to forward all my data to all my close,
  my 10,000 closest friends connected on the internet.
  So it goes to the first one, which has got 10 at one.
- It's like, well, 20 at two is better, 'cause it's later.
- And that one updates it, and we still are inconsistent.
+ It's like, well, 20 at two is better 'cause it's later.
+ And that one updates it and we still are inconsistent.
  And now we communicate between the third server
- and the second server, and all of the data.
+ and the second server and all of the data.
  And this happens, you know, 10,000 times or whatever.
  And so this is eventually consistent.
  Now, for now, from time going forward,
- you, no matter how many times you ask,
- no matter how many servers you end up touching
- and then asking, X is now 20, and it's gonna stay 20.
- And so the question really is, how long did it take
+ no matter how many times you ask
+ and no matter how many servers you end up touching
+ and then asking, X is now 20 and it's gonna stay 20.
+ And so the question really is how long did it take
  while the value of X was inconsistent?
  And so you can kind of say, really?
  Is that the big deal if it's gonna take a half a second
  or five seconds or 10 seconds?
  Do we really care?
  And what if your data is so widely spread
- that it's not just an X, it's like 100,000 Xs,
+ that it's not just an X, it's like 100,000 Xs
  and everyone's looking at different ones?
- So eventually consistency is not entirely all bad.
+ So eventual consistency is not entirely all bad.
  It is bad if it's a bank, right?
- Because eventually something bad's gonna happen, right?
+ Because eventually something bad is gonna happen, right?
  So it is bad for a bank.
  So database software basically works hard
  to meet sort of its semantic rules.
  So you have this atomic, right?
  Which in a moment in time, it's always consistent.
- Things like Oracle, Postgres, MySQL, SQL,
- Ida, SQL Server, all kind of classic acid-based.
+ Things like Oracle, Postgres, MySQL, SQL, Ida, SQL Server,
+ all kind of classic acid-based.
  And then the eventual consistency are things like Mongo,
  Cassandra, and Google's Bigtable, and many others, right?
- And so basically, this is the compromise.
+ And so basically this is the compromise.
  And the idea is that you can scale these base systems
- far higher, especially in read mostly.
- And literally almost all database work is read mostly,
- although we'll talk a bit about sort of writes as much,
- if not more, than reads sometimes.
+ far higher, especially in read-mostly.
+ And literally almost all database work is read-mostly,
+ although we'll talk a bit about sort of
+ write-writes as much if not more than reads sometimes.
  Those databases are a little bit different.
  But, and so it seems like it's a pretty small compromise.
  But when you're dealing with like membership and classes
@@ -346,42 +347,40 @@
  it actually is a big deal.
  And it turns out you spend way too much time
  in the application recovering from possible errors
- that are actually rare in BASE-style systems,
+ that are actually rare in base style systems,
  but you still gotta go like,
- I just created a new account at csev@umich.edu.
+ "Hmm, I just created a new account at csev@umich.edu."
  Okay, hang on, let's wait a second.
  And this is actually kind of cool, like in account creation,
- when you say, I'd like to make a new account,
+ when you say, "I'd like to make a new account,"
  what's the first thing they do?
  They send you an email to verify you're an account.
  So your account is actually not even made yet.
- And what happens is, is think about,
- what happens is if you ask to make an account,
- make an account in one browser with an email address,
- and make the account in another browser and email address,
+ And what happens is, is think about what happens
+ is if you ask to make an account in one browser
+ with an email address, then make the account
+ in another browser an email address,
  and then you get these emails and you click.
- So that's the kind of thing to think about,
- about consistency.
+ So that's the kind of thing to think about about consistency.
  Now most systems, when they do new accounts,
  will have a little relational database
  just for new account creation,
- even if they're a fully NoSQL/base kind of a system.
+ even if they're a fully no SQL/base kind of a system.
  So there are some compromises.
- One of the primary cool features
- of acid style databases is serial integer keys.
- But you don't do that.
- In BASE-style, you actually generate
+ One of the primary cool features of ACID-style databases
+ is serial integer keys, but you don't do that.
+ In base style, you actually generate
  what's called a global unique identifier
  that's a combination of random numbers and the current time
  that are carefully constructed to be global.
  And then that becomes kind of your primary key.
  They're longer, but they're not terrible.
- If you, like in Postgres,
- there's a pretty efficient storage for GUIDs.
- Transactions ensure that on an acid-based database
+ Like in Postgres, there's a pretty efficient storage
+ for GUIDs.
+ Transactions, ensure that on an acid-based database
  that you're not getting stale data,
  and you just have to have retry loops in your application
- in case there might be stale data,
+ in case there might be stale data
  and deal with the fact that you've got
  two new account requests from the same person
  because they talked to different servers when they started.
@@ -393,14 +392,13 @@
  In base, you got none because you just don't know.
  You're talking to one of 10,000 servers,
  and there's no way for them to contact all other ones.
- You have to insert it and then find a way to recover
+ You have to insert it, and then find a way to recover
  when you turn out to have inserted the same record.
  There's no uniqueness.
- And one of the things we do
- when we're dealing with acid databases
- is we build beautiful queries.
- We join a bunch of things.
- We sort of give this beautiful query, we hand it,
+ And one of the things we do when we're dealing
+ with acid databases is we build beautiful queries.
+ We join a bunch of things,
+ we sort of give this beautiful query, we hand it,
  we optimize it, we get the index just right,
  and then we get a little tiny bit of data back,
  and it's exactly the data that we want.
@@ -410,10 +408,10 @@
  and then throw away the stuff we don't want.
  And we'll see sort of applications
  that use this type of base eventual consistency system
- with a bunch of retrieve and throw away methodology.
- So the next thing I wanna talk about is the difficulty
- of scaling relational databases,
+ with a bunch of retrieve and throwaway methodology.
+ So the next thing I wanna talk about
+ is the difficulty of scaling relational databases,
  and why it is that we turn to something else
- as we try to scale relational databases
+ as we try to scale relational databases,
  probably starting 20 years ago.
  (upbeat music)

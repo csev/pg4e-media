@@ -1,112 +1,82 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.500
- Hello and welcome to a code walkthrough for PostgreSQL for everybody.
+00:00:00.000 --> 00:00:05.000
+ Hello and welcome to a code walkthrough for PostgreSQL for Everybody.
 
-00:00:04.500 --> 00:00:07.500
- The code walkthrough that I'm going to be doing right now is really
+00:00:05.000 --> 00:00:09.000
+ The code walkthrough that I'm going to be doing right now is really the install process
 
-00:00:07.500 --> 00:00:13.500
- the install process for setting up the Deno KV Admin.
+00:00:09.000 --> 00:00:13.000
+ for setting up the Deno KV Admin.
 
-00:00:13.500 --> 00:00:17.000
- So this is really two parts as described in the lectures.
+00:00:13.000 --> 00:00:15.000
+ So this is really two parts.
 
-00:00:17.000 --> 00:00:21.500
- This KV Admin is going to be a Python application that uses web server,
+00:00:15.000 --> 00:00:20.000
+ As described in the lectures, this KV Admin is going to be a Python application
 
-00:00:21.500 --> 00:00:27.500
- web services to talk to a JavaScript application running on Deno Deploy.
+00:00:20.000 --> 00:00:27.000
+ that uses web server, web services to talk to a JavaScript application running on Deno Deploy.
 
-00:00:27.500 --> 00:00:30.000
- I'm going to give you the JavaScript application and so
+00:00:27.000 --> 00:00:31.000
+ I'm going to give you the JavaScript application, and so you don't have to learn too much JavaScript.
 
-00:00:30.000 --> 00:00:31.500
- you don't have to learn too much JavaScript.
+00:00:31.000 --> 00:00:34.000
+ You sort of have to look at it and read it and understand it,
 
-00:00:31.500 --> 00:00:34.500
- You sort of have to look at it and read it and understand it and
+00:00:34.000 --> 00:00:37.000
+ and have a really short lecture on how to do JavaScript.
 
-00:00:34.500 --> 00:00:37.500
- have a really short lecture on how to do JavaScript.
-
-00:00:37.500 --> 00:00:41.000
+00:00:37.000 --> 00:00:41.000
  So the first thing you need to do is you need to make a Deno Deploy account.
 
-00:00:41.000 --> 00:00:42.500
- It's 100% free.
+00:00:41.000 --> 00:00:46.000
+ It's 100% free. Don't worry about it. Just go to deno.com.
 
-00:00:42.500 --> 00:00:43.500
- Don't worry about it.
-
-00:00:43.500 --> 00:00:46.500
- Just go to -deno.com.
-
-00:00:46.500 --> 00:00:51.500
+00:00:46.000 --> 00:00:51.000
  Now I'm already logged in, so I'm set up, but this is just a free account.
 
-00:00:51.500 --> 00:00:55.500
- And so I'm just using a free account both for my reference implementation of
+00:00:51.000 --> 00:00:58.000
+ And so I'm just using a free account both for my reference implementation of a couple of things that I've got going.
 
-00:00:55.500 --> 00:00:58.000
- a couple of things that I've got going.
-
-00:00:58.000 --> 00:01:00.500
+00:00:58.000 --> 00:01:00.000
  I don't think I'll have to pay for it.
 
-00:01:00.500 --> 00:01:07.000
+00:01:00.000 --> 00:01:07.000
  The things you're going to do to this shouldn't overwhelm my traffic.
 
-00:01:07.000 --> 00:01:13.500
+00:01:07.000 --> 00:01:13.000
  And so I've got this set up, and so we'll start following the instructions.
 
-00:01:13.500 --> 00:01:15.500
+00:01:13.000 --> 00:01:16.000
  We're going to go to the Deno Deploy dashboard.
 
-00:01:15.500 --> 00:01:19.000
- In the overview section, we're going to do new playground.
+00:01:16.000 --> 00:01:21.000
+ In the overview section, we're going to do New Playground, and it's going to create a playground for us.
 
-00:01:19.000 --> 00:01:21.000
- And it's going to create a playground for us.
+00:01:21.000 --> 00:01:26.000
+ And what's a playground? Playground is just like a really tiny deployment.
 
-00:01:21.000 --> 00:01:22.000
- And what's a playground?
+00:01:26.000 --> 00:01:31.000
+ You're going to get a URL. It's called Lazy Wolf 17.
 
-00:01:22.000 --> 00:01:26.000
- A playground is just like a really tiny deployment.
+00:01:31.000 --> 00:01:39.000
+ And this is a URL. At this point, I now have a global web page called Lazy Wolf 17 deno.dev.
 
-00:01:26.000 --> 00:01:27.500
- You're going to get a URL.
-
-00:01:27.500 --> 00:01:31.000
- And this one is called Lazy Wolf 17.
-
-00:01:31.000 --> 00:01:33.000
- And this is a URL.
-
-00:01:33.000 --> 00:01:39.500
- At this point, I now have a global web page called Lazy Wolf 17 deno.dev.
-
-00:01:39.500 --> 00:01:42.000
+00:01:39.000 --> 00:01:42.000
  I mean, I could do all kinds of cool stuff with this.
 
 00:01:42.000 --> 00:01:54.000
  But what I want you to do is I want you to install code that I am giving you.
 
-00:01:54.000 --> 00:01:56.000
- So I just select it all.
+00:01:54.000 --> 00:02:03.000
+ So I'm going to just select it all. I'm going to copy this code in the main.ts in the same...
 
-00:01:56.000 --> 00:02:06.000
- I'm going to copy this code in the main.ts in the same GitHub repo, the main.ts.
+00:02:03.000 --> 00:02:07.000
+ in this same GitHub repo, the main.ts. It's just one file.
 
-00:02:06.000 --> 00:02:07.000
- It's just one file.
-
-00:02:07.000 --> 00:02:08.000
- So this is all JavaScript.
-
-00:02:08.000 --> 00:02:10.000
- We'll cover this later.
+00:02:07.000 --> 00:02:10.000
+ So this is all JavaScript. We'll cover this later.
 
 00:02:10.000 --> 00:02:15.000
  The things that you need to work on are the things at the end.
@@ -115,88 +85,61 @@ WEBVTT
  There's a cron job that I use in mine because this is also my reference implementation.
 
 00:02:22.000 --> 00:02:30.000
- If you change this cron string as described, it means that it will clear the data only once a month rather than once every hour.
+ If you change this cron string as described, it means that it'll clear the data only once a month rather than once every hour.
 
 00:02:30.000 --> 00:02:34.000
- Cron is kind of a Unix concept that's also there in Deno.
+ Cron is a kind of a UNIX concept that's also there in Deno.
 
-00:02:34.000 --> 00:02:36.000
- The other thing is this check token.
+00:02:34.000 --> 00:02:41.000
+ The other thing is this check token. Most of the rest of this, you're not going to have to change.
 
-00:02:36.000 --> 00:02:41.000
- For the rest of this, you're not going to have to change.
-
-00:02:41.000 --> 00:02:43.000
+00:02:41.000 --> 00:02:44.000
  So now we're going to save it and deploy.
 
-00:02:43.000 --> 00:02:46.000
+00:02:44.000 --> 00:02:47.000
  And so this is going to take 15 seconds or so.
 
-00:02:46.000 --> 00:02:51.000
+00:02:47.000 --> 00:02:52.000
  And it just put it out on 32 Deno servers around the world.
 
-00:02:51.000 --> 00:02:53.000
- So now this is the new version.
+00:02:52.000 --> 00:02:55.000
+ So now this is the new version. I just upgraded this.
 
-00:02:53.000 --> 00:02:55.000
- I just upgraded this.
-
-00:02:55.000 --> 00:03:00.000
+00:02:55.000 --> 00:03:01.000
  And so you'll notice that that Lazy Wolf deno.dev doesn't say hello world in it anymore.
 
-00:03:00.000 --> 00:03:02.000
- It says 404 not found.
+00:03:01.000 --> 00:03:10.000
+ It's not found. But if you say slash dump, which is one of the URLs this application handles, it dumps all the request data.
 
-00:03:02.000 --> 00:03:10.000
- But if you say slash dump, which is one of the URLs this application handles, it dumps all the request data.
+00:03:10.000 --> 00:03:18.000
+ So so we now have a running server at Lazy Wolf 17.
 
-00:03:10.000 --> 00:03:17.000
- So we now have a running server at Lazy Wolf 17.
+00:03:18.000 --> 00:03:23.000
+ OK. And we just did that, except ours is called Lazy Wolf 17.
 
-00:03:17.000 --> 00:03:18.000
- OK.
+00:03:23.000 --> 00:03:26.000
+ And we got a 404 not found. We did a dump.
 
-00:03:18.000 --> 00:03:19.000
- And we just did that.
+00:03:26.000 --> 00:03:29.000
+ And it's like, there we go. OK.
 
-00:03:19.000 --> 00:03:22.000
- Except ours is called Lazy Wolf 17.
+00:03:29.000 --> 00:03:40.000
+ And so we'll we we could look for data with KV list books to see if there's anything in the data.
 
-00:03:22.000 --> 00:03:24.000
- And we got a 404 not found.
+00:03:40.000 --> 00:03:44.000
+ KV list books token. We know what the token is.
 
-00:03:24.000 --> 00:03:25.000
- We did a dump.
+00:03:44.000 --> 00:03:48.000
+ It's 42. And there are no records in there.
 
-00:03:25.000 --> 00:03:28.000
- And it's like, there we go.
-
-00:03:28.000 --> 00:03:39.000
- OK, and so we could look for data with KV list books to see if there's anything in the data.
-
-00:03:39.000 --> 00:03:41.000
- KV list books token.
-
-00:03:41.000 --> 00:03:43.000
- We know what the token is.
-
-00:03:43.000 --> 00:03:45.000
- It's 42.
-
-00:03:45.000 --> 00:03:47.000
- And there are no records in there.
-
-00:03:47.000 --> 00:03:54.000
+00:03:48.000 --> 00:03:55.000
  You could verify this same thing by quickly going into the KV viewer and looking at data.
 
-00:03:54.000 --> 00:03:57.000
+00:03:55.000 --> 00:03:58.000
  And by the time you're doing this, this UA may be changed.
 
-00:03:57.000 --> 00:04:00.000
- I mean, I don't quite understand why they don't have a way to insert the data.
-
-00:04:00.000 --> 00:04:03.000
- But all they can do is browse the data.
+00:03:58.000 --> 00:04:03.000
+ I don't quite understand why they don't have a way to insert the data, but they all they can do is browse the data.
 
 00:04:03.000 --> 00:04:06.000
  We'll come back to this in a second.
@@ -204,152 +147,92 @@ WEBVTT
 00:04:06.000 --> 00:04:13.000
  So let's go back to our Lazy Wolf playground.
 
-00:04:13.000 --> 00:04:15.000
- There's our Lazy Wolf playground.
-
-00:04:15.000 --> 00:04:16.000
- This is where we edit it.
+00:04:13.000 --> 00:04:16.000
+ There's our Lazy Wolf playground. This is where we edit it.
 
 00:04:16.000 --> 00:04:19.000
  We're not going to do much to edit it right now.
 
-00:04:19.000 --> 00:04:20.000
- OK.
+00:04:19.000 --> 00:04:22.000
+ OK. So we verify that.
 
-00:04:20.000 --> 00:04:22.000
- So we verified that.
+00:04:22.000 --> 00:04:28.000
+ Yeah. Yeah. So now we're going to do another thing. We're going to install some code on our laptop.
 
-00:04:22.000 --> 00:04:23.000
- Yeah, yada.
+00:04:28.000 --> 00:04:33.000
+ And so I'm going to open this in a new tab and open this in a new tab.
 
-00:04:23.000 --> 00:04:25.000
- So now we're going to do another thing.
+00:04:33.000 --> 00:04:36.000
+ These are just flat files. I'm going to save this file.
 
-00:04:25.000 --> 00:04:28.000
- We're going to install some code on our laptop.
+00:04:36.000 --> 00:04:42.000
+ Save page as I'm going to have this in a CSEV desktop code folder.
 
-00:04:28.000 --> 00:04:30.000
- And so I'm going to open this in a new tab.
+00:04:42.000 --> 00:04:46.000
+ Save that. And then this hidden hidden dist.
 
-00:04:30.000 --> 00:04:33.000
- I'm going to open this in a new tab.
+00:04:46.000 --> 00:04:56.000
+ PY. I'm going to save that, except I'm also going to rename it because KV Admin wants this to be called hidden dot PY.
 
-00:04:33.000 --> 00:04:34.000
- These are just flat files.
-
-00:04:34.000 --> 00:04:36.000
- I'm going to save this file.
-
-00:04:36.000 --> 00:04:38.000
- Save page as.
-
-00:04:38.000 --> 00:04:42.000
- I'm going to have this in a CSIV desktop code folder.
-
-00:04:42.000 --> 00:04:44.000
- Save that.
-
-00:04:44.000 --> 00:04:46.000
- And then this hidden disc.py.
-
-00:04:46.000 --> 00:04:48.000
- I'm going to save that.
-
-00:04:48.000 --> 00:04:56.000
- Except I'm also going to rename it because KV Admin wants this to be called hidden.py.
-
-00:04:56.000 --> 00:04:57.000
- OK.
-
-00:04:57.000 --> 00:05:00.000
- So I'm going to close these tabs because I've got these down there.
-
-00:05:00.000 --> 00:05:02.000
- Let's go into here.
+00:04:56.000 --> 00:05:02.000
+ OK. So I'm going to close these tabs because I've got these down there. Let's go into here.
 
 00:05:02.000 --> 00:05:07.000
- So if I look and I do a PWD, Print Working Directory, LS, I got two files.
+ So if I look and I do a PWD print working directory LS, I got two files.
 
-00:05:07.000 --> 00:05:08.000
- OK.
+00:05:07.000 --> 00:05:10.000
+ OK. So it told us to download these.
 
-00:05:08.000 --> 00:05:10.000
- So it told us to download these.
+00:05:10.000 --> 00:05:19.000
+ And then it says copy hidden dist dot PY and then edit the edit this hidden file.
 
-00:05:10.000 --> 00:05:14.000
- And then it says copy hidden disc.py.
+00:05:19.000 --> 00:05:25.000
+ So I'm going to edit the hidden file and there is a Dino section to it.
 
-00:05:14.000 --> 00:05:19.000
- And then edit this hidden file.
+00:05:25.000 --> 00:05:32.000
+ And instead of using my reference implementation, let's put your URI loops.
 
-00:05:19.000 --> 00:05:22.000
- So I'm going to edit the hidden file.
+00:05:32.000 --> 00:05:40.000
+ Your URL, which is without the slash, it's Lazy Wolf 17 Dino Dev.
 
-00:05:22.000 --> 00:05:25.000
- And there is a Deno section to it.
+00:05:40.000 --> 00:05:44.000
+ OK. So that's the instruction to copy it.
 
-00:05:25.000 --> 00:05:37.000
- And instead of using my reference implementation, let's put your URL, which is without the slash.
-
-00:05:37.000 --> 00:05:40.000
- It's lazy wolf 17 Deno dev.
-
-00:05:40.000 --> 00:05:41.000
- OK.
-
-00:05:41.000 --> 00:05:44.000
- So that's the instruction to copy it.
-
-00:05:44.000 --> 00:05:49.000
+00:05:44.000 --> 00:05:48.000
  And now we're going to talk to Deno KV.
 
-00:05:49.000 --> 00:05:52.000
+00:05:48.000 --> 00:05:52.000
  I don't need that tab anymore.
 
 00:05:52.000 --> 00:05:55.000
  I don't really need that tab anymore.
 
-00:05:55.000 --> 00:05:56.000
- OK.
+00:05:55.000 --> 00:05:59.000
+ OK. So we'll get out of here and I'm going to say Python 3.
 
-00:05:56.000 --> 00:05:57.000
- So we'll get out of here.
+00:05:59.000 --> 00:06:05.000
+ I'm going to Macintosh. So you could say Python KV Admin dot PY.
 
-00:05:57.000 --> 00:05:59.000
- And I'm going to say Python 3.
-
-00:05:59.000 --> 00:06:00.000
- I'm going to Macintosh.
-
-00:06:00.000 --> 00:06:05.000
- So you could say Python kvadmin.py.
-
-00:06:05.000 --> 00:06:10.000
+00:06:05.000 --> 00:06:11.000
  So the first thing it does is it checks to see if it can kind of ping using that dump.
 
-00:06:10.000 --> 00:06:15.000
+00:06:11.000 --> 00:06:16.000
  The dump doesn't take a token, so it can always check to see if the server's name is right.
 
-00:06:15.000 --> 00:06:16.000
- And it does.
-
 00:06:16.000 --> 00:06:19.000
- If it complains, you'll see it with a message like this.
+ And it does. If it complains, you'll see it with a message like this.
 
 00:06:19.000 --> 00:06:21.000
- It'll say, unable to communicate with Deno.
+It'll say unable to communicate with Deno.
 
-00:06:21.000 --> 00:06:24.000
- Sometimes it takes a while to start the Deno instance after it's been idle.
+00:06:21.000 --> 00:06:25.000
+Sometimes it takes a while to start the Deno instance after it's been idle.
 
-00:06:24.000 --> 00:06:30.000
+00:06:25.000 --> 00:06:31.000
  You might want to access the URL in a browser, wait 30 seconds, and then restart KV Admin.
 
-00:06:30.000 --> 00:06:33.000
- So you just go to your terminal.
-
-00:06:33.000 --> 00:06:36.000
- And you can go to this URL, which we already did.
+00:06:31.000 --> 00:06:36.000
+ So you just go to your terminal and you can go to this URL, which we already did.
 
 00:06:36.000 --> 00:06:39.000
  And it wakes it up.
@@ -367,7 +250,7 @@ WEBVTT
  And so now we are talking to your lazy wolf 17.
 
 00:06:55.000 --> 00:06:59.000
- Remember this KV Admin is kind of like phpMyAdmin or psql.
+ Remember this KV Admin is kind of like PHP MyAdmin or psql.
 
 00:06:59.000 --> 00:07:03.000
  It's a command line way to talk to these systems.
@@ -381,17 +264,17 @@ WEBVTT
 00:07:09.000 --> 00:07:11.000
  There's some samples.
 
-00:07:11.000 --> 00:07:14.000
+00:07:11.000 --> 00:07:13.000
  This works with JSON documents.
 
-00:07:14.000 --> 00:07:20.000
+00:07:13.000 --> 00:07:19.000
  And so here's just some JSON documents based on some books that we've been playing with in this course.
 
-00:07:20.000 --> 00:07:22.000
+00:07:19.000 --> 00:07:22.000
  And set and get are the store.
 
 00:07:22.000 --> 00:07:28.000
- Set/books/hamlet.
+ Set slash books slash Hamlet.
 
 00:07:28.000 --> 00:07:30.000
  And then we can just grab some JSON.
@@ -405,11 +288,8 @@ WEBVTT
 00:07:33.000 --> 00:07:34.000
  OK, so this worked.
 
-00:07:34.000 --> 00:07:37.000
- The things that we posted, we sent it with a token.
-
-00:07:37.000 --> 00:07:38.000
- We did all that stuff.
+00:07:34.000 --> 00:07:38.000
+ That means that we posted, we sent it with a token, we did all that stuff.
 
 00:07:38.000 --> 00:07:40.000
  So let's really go quickly here.
@@ -417,14 +297,14 @@ WEBVTT
 00:07:40.000 --> 00:07:46.000
  Now let's go back to lazy wolf 17 and look at the KV and look at the data in the KV and boom.
 
-00:07:46.000 --> 00:07:49.000
+00:07:46.000 --> 00:07:48.000
  Now the lecture talks about this.
 
-00:07:49.000 --> 00:07:55.000
- The real key in KV, there's no tables, but we tend to use that first key as a table, the books table as it were.
+00:07:48.000 --> 00:07:55.000
+ The real key in KV, there's no tables, but we tend to use that first key as a table, a books table as it were.
 
 00:07:55.000 --> 00:07:59.000
- But it's really just the first key in a hierarchical key.
+ But it's really just the first first key in a hierarchical key.
 
 00:07:59.000 --> 00:08:02.000
  The real key is JavaScript array.
@@ -433,40 +313,34 @@ WEBVTT
  And I just happened for my own craziness.
 
 00:08:06.000 --> 00:08:14.000
- I treat this book/hamlet because I got to put it on a URL and then parse it and turn it back into a JavaScript array.
+ I treat this book slash Hamlet because I got to put it on a URL and then parse it and turn it back into a JavaScript array.
 
 00:08:14.000 --> 00:08:16.000
  We'll cover all that stuff later.
 
-00:08:16.000 --> 00:08:19.000
- And so you see that we've stored something.
-
-00:08:19.000 --> 00:08:27.000
- And you have all these commands like I can do a list of slash books, which is like almost like select star from books.
+00:08:16.000 --> 00:08:27.000
+ And so you see that we've stored something and you have all these commands like I can do a list of slash books, which is like almost like select star from books.
 
 00:08:27.000 --> 00:08:30.000
- And so there were the records that had books.
+ And so there were the books, the records that had books.
 
 00:08:30.000 --> 00:08:35.000
  And so that's pretty much all I wanted to cover in this little video.
 
-00:08:35.000 --> 00:08:41.000
- And that is how to install on.
+00:08:35.000 --> 00:08:46.000
+ And that is how to install on back to overview, how to install.
 
-00:08:41.000 --> 00:08:43.000
- Back to overview.
+00:08:46.000 --> 00:08:48.000
+ Oh, let's go.
 
-00:08:43.000 --> 00:08:47.000
- How to install.
-
-00:08:47.000 --> 00:08:50.000
- Let's go. Where's the playground?
+00:08:48.000 --> 00:08:50.000
+ Where's the playground?
 
 00:08:50.000 --> 00:08:51.000
- Put it in the playground.
+ Put it in the playground, right?
 
 00:08:51.000 --> 00:08:53.000
- Right. How to install a bit of code.
+ How to install a bit of code.
 
 00:08:53.000 --> 00:08:59.000
  And I'll walk through all this code and I will walk through all the KV Admin code in separate videos.
@@ -477,9 +351,5 @@ WEBVTT
 00:09:07.000 --> 00:09:13.000
  So that you watch my walkthrough videos so that you can actually look at the code that you're really running.
 
-00:09:13.000 --> 00:09:15.000
- OK. Hope this helps.
-
-00:09:15.000 --> 00:09:16.000
- Cheers.
-
+00:09:13.000 --> 00:09:16.000
+ OK, hope this helps chairs.

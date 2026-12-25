@@ -1,360 +1,1183 @@
 1
-00:00:00,000 --> 00:00:14,000
- So the NoSQL movement comes out of these second generation highly complex, pure cloud systems like Facebook and then a whole bunch of startups that wanted to capitalize on this notion to operate at cloud scale.
+00:00:00,000 --> 00:00:08,720
+ The NoSQL movement comes out of these second-generation, highly complex, pure cloud systems like Facebook
 
 2
-00:00:14,000 --> 00:00:29,000
- Everyone wanted to have a single application, which is not a bad thing, but the asset vendors who had been doing this for 15, 20 years, some from the 60s and on, they were like, wait a second.
+00:00:08,720 --> 00:00:13,880
+ and then a whole bunch of startups that wanted to capitalize on this notion to operate at
 
 3
-00:00:29,000 --> 00:00:36,000
- You know, you upstart, think you know something about database. We actually did learn something in 20 years of database systems.
+00:00:13,880 --> 00:00:14,880
+ cloud scale.
 
 4
-00:00:36,000 --> 00:00:46,000
- And so they saw in 2013, 2014 that if they sat down and just said, we're better, that they would lose market share. And there's no question about it.
+00:00:14,880 --> 00:00:22,560
+ Everyone wanted to have a single application, which is not a bad thing, but the ACID vendors
 
 5
-00:00:46,000 --> 00:00:51,000
- I mean, everybody thought NoSQL was the answer to everything in 2013, 2014.
+00:00:22,560 --> 00:00:28,280
+ who had been doing this for 15, 20 years, some from the '60s and on, they were like,
 
 6
-00:00:51,000 --> 00:01:03,000
- But the problem is also in 2013, 2014, those who were using BASE-style databases started to complain because every once in a while they wanted to do a join.
+00:00:28,280 --> 00:00:32,680
+ "Wait a second, you upstarts think you know something about database."
 
 7
-00:01:03,000 --> 00:01:08,000
- And every once in a while they would want to do something like a transaction to do a new account or some billing or whatever.
+00:00:32,680 --> 00:00:36,880
+ We actually did learn something in 20 years of database systems.
 
 8
-00:01:08,000 --> 00:01:23,000
- And so what happened was is the NoSQL vendors were hearing complaints and a lot of vendors tried NoSQL and then it was sort of negative results or costly results.
+00:00:36,880 --> 00:00:44,200
+ And so they saw in 2013, 2014 that if they sat down and just said, "We're better," that
 
 9
-00:01:23,000 --> 00:01:38,000
- And so what happened was, is you saw like a rush to ACID plus base, right? And if you go back to the database scaling, ACID vendors have had kind of a base like variation with the master and read replica.
+00:00:44,200 --> 00:00:45,200
+ they would lose market share.
 
 10
-00:01:38,000 --> 00:01:45,000
- And the technology didn't stand still either in that decade between 2009 and 2019.
+00:00:45,200 --> 00:00:46,200
+ And there's no question about it.
 
 11
-00:01:45,000 --> 00:01:57,000
- Amazon now can, I don't know how they do it, but they can sell you a 32 CPU system with a whole bunch of RAM and dock the slow disk really, really, really fast and you can't own it.
+00:00:46,200 --> 00:00:52,560
+ I mean, everybody thought NoSQL was the answer to everything in 2013, 2014.
 
 12
-00:01:57,000 --> 00:02:03,000
- So if you want to vertically scale an application, you can. You can. It's not just a carpet cluster anymore.
+00:00:52,560 --> 00:00:59,720
+But the problem is also in 2013, 2014, those who were using BASE-style databases started
 
 13
-00:02:03,000 --> 00:02:11,000
- Amazon has done amazing things to give you a wide range of buffet of wonderful hardware that you can buy.
+00:00:59,720 --> 00:01:03,960
+ to complain because every once in a while they wanted to do a join.
 
 14
-00:02:11,000 --> 00:02:16,000
- And the change from spinning disk drives to solid state disk drives is changing everything.
+00:01:03,960 --> 00:01:06,600
+ And every once in a while they would wanna do something like a transaction to do a new
 
 15
-00:02:16,000 --> 00:02:20,000
- I've already mentioned the scatter gather as a notion, right?
+00:01:06,600 --> 00:01:08,640
+ account or some billing or whatever.
 
 16
-00:02:20,000 --> 00:02:33,000
- Like the Google scatter gather, disk drives can now do scatter gather and so you can, who knows by the time you're watching it, maybe more than 32, but some disk drives, you can say I want this block and this block and this block and this block and this block.
+00:01:08,640 --> 00:01:18,520
+ And so what happened was is the NoSQL vendors were hearing complaints and a lot of vendors
 
 17
-00:02:33,000 --> 00:02:42,000
- Bundle that up into effectively in one message fired at the disk drive and then disk drive just like it's fast as it can give you those things back.
+00:01:18,520 --> 00:01:23,780
+ tried NoSQL and then it ended up with sort of negative results or costly results.
 
 18
-00:02:42,000 --> 00:02:49,000
- You get all those things back. Now think about a database that has blocks and all the stuff we've talked about of how databases work.
+00:01:23,780 --> 00:01:28,040
+ And so what happened was is you saw like a rush to ACID Plus Base, right?
 
 19
-00:02:49,000 --> 00:02:56,000
- You can ask for 32 blocks if you have a little bit of in memory information and you say give me these 32 blocks.
+00:01:28,040 --> 00:01:34,520
+And if you go back to the database scaling, ACID vendors have had kind of a BASE-like
 
 20
-00:02:56,000 --> 00:03:01,000
- It's as if you asked for one block. It's just like holy mackerel.
+00:01:34,520 --> 00:01:39,040
+ variation with Master and Read Replica.
 
 21
-00:03:01,000 --> 00:03:09,000
- So the ability to scale relational acid-based databases has greatly improved in that decade.
+00:01:39,040 --> 00:01:45,320
+ And the technology didn't stand still either in that decade between 2009 and 2019.
 
 22
-00:03:09,000 --> 00:03:22,000
- And so it seemed like every time like a Cassandra or a Mongo would like be better, you're just like well I just bought new hardware and my old fashioned Postgres is pretty fast.
+00:01:45,320 --> 00:01:50,600
+ Amazon now can, I don't know how they do it, but they can sell you a 32 CPU system with
 
 23
-00:03:22,000 --> 00:03:32,000
- And so they also had these acid style database vendors reacted. They're like this is kind of easy. We could add this to our stuff pretty easily.
+00:01:50,600 --> 00:01:57,000
+ a whole bunch of RAM and dock the slow disks really, really, really fast and you can't
 
 24
-00:03:32,000 --> 00:03:40,000
- And so Oracle adds JSON columns. MySQL adds JSON columns. Oracle adds some kind of a NoSQL database. I don't know as much about Oracle that I don't want to know.
+00:01:57,000 --> 00:01:58,000
+ own it.
 
 25
-00:03:40,000 --> 00:03:46,000
- But MySQL 8 really is the addition of really cool and flexible JSON columns.
+00:01:58,000 --> 00:02:01,220
+ So if you want to vertically scale an application, you can.
 
 26
-00:03:46,000 --> 00:03:55,000
- I told you why I'm not using MySQL because I fear that Oracle will bend away from open source. Postgres is pure open source.
+00:02:01,220 --> 00:02:03,320
+ It's not just a carpet cluster anymore.
 
 27
-00:03:55,000 --> 00:04:09,000
- Postgres has slowly over the years 2008 through 2014 have been adding and now we're lucky here that their JSONB which is by far their most sophisticated sort of aggregate column came out in 2014.
+00:02:03,320 --> 00:02:10,040
+ Amazon has done amazing things to give you a wide range, a buffet of wonderful hardware
 
 28
-00:04:09,000 --> 00:04:22,000
- So it's at least five years old and you know if we were teaching this course in 2014 might like say well you might not want to use JSONB but I mean today let's use JSONB.
+00:02:10,040 --> 00:02:11,880
+ that you can buy.
 
 29
-00:04:22,000 --> 00:04:33,000
- And just as an example of this is Amazon has built a data backend and just a data lake basically called Redshift.
+00:02:11,880 --> 00:02:16,760
+ And the change from spinning disk drives to solid state disk drives is changing everything.
 
 30
-00:04:33,000 --> 00:04:43,000
- And it's like based on Postgres. It's not based on Cassandra. Cassandra remember came from Facebook but Amazon's like I'm going to build a data lake. Oh and I'm going to grab Postgres.
+00:02:16,760 --> 00:02:20,840
+ I've already mentioned the scatter gather as a notion, right?
 
 31
-00:04:43,000 --> 00:05:01,000
- And another thing that's a little less well known is that a little while back Amazon got rid of all of its Oracle presumably replacing it with Postgres which means that Amazon's own infrastructure its own billing and its own tracking uses in effect 100 percent open source technology.
+00:02:20,840 --> 00:02:25,560
+ Like the Google scatter gather, disk drives can now do scatter gather.
 
 32
-00:05:01,000 --> 00:05:20,000
- And I think that greatly benefits we in Postgres. Now Amazon Redshift is based on 8.0 which is before H store JSON and JSONB but I'm going to guess that what they really did was they advanced some of those features and separately from the open source community which more slowly put them in in a way that we can use.
+00:02:25,560 --> 00:02:28,800
+ And so you can, who knows by the time you're watching it, maybe more than 32.
 
 33
-00:05:20,000 --> 00:05:37,000
- To some degree that you know and they're common there. I'm sure Amazon Redshift is a very efficient master slave replica kind of a thing because it's really the Redshift is aimed at kind of a pulling in lots of data simultaneously and a lot of simultaneous readers.
+00:02:28,800 --> 00:02:32,400
+ But some disk drives, you can say I want this block and this block and this block and this
 
 34
-00:05:37,000 --> 00:05:43,000
- And so they probably just tweaked everything but you still kind of pretend it's SQL.
+00:02:32,400 --> 00:02:37,840
+ block and this block, bundle that up into effectively in one message, fired at the disk
 
 35
-00:05:43,000 --> 00:06:00,000
- So it turns out that it is been easier for the old line asset vendors to add base features than it was for the new base vendor base folks that started distributed to come up with kind of this non distributed way and part of it had to do with the master slave replica model.
+00:02:37,840 --> 00:02:40,360
+ drive, and then disk drive just like.
 
 36
-00:06:00,000 --> 00:06:19,000
- So, the other thing that's happening is it used to be that the reason NoSQL doesn't have so much meaning anymore is SQL does not imply asset, the concept of begin transaction select for update etc. Yes, that is acid to implement that correctly you have to have acid, but just the select and the insert and update.
+00:02:40,360 --> 00:02:44,080
+ As fast as it can give you those things back, you get all those things back.
 
 37
-00:06:19,000 --> 00:06:37,000
- That's neither acid nor base that's just a syntax and so the folks got. There was a feeling like SQL was going to die and that's why they called it NoSQL and then after they realized SQL is not going to die and that SQL is probably better for 90 to 95% of the applications.
+00:02:44,080 --> 00:02:48,600
+ Now think about a database that has blocks and all the stuff we talked about of how databases
 
 38
-00:06:37,000 --> 00:06:48,000
- They kind of realized well let's just kind of join the SQL movement and have a different set of semantics that underlie it in the base so you can either have SQL with acid semantics or SQL with base semantics.
+00:02:48,600 --> 00:02:49,600
+ work.
 
 39
-00:06:48,000 --> 00:07:03,000
- And so the runtime is what changes right. And so you're seeing a trend towards yeah, here's this completely distributed database but we got SQL, but don't do a begin transaction because that'll blow thing that won't work very well because it's all it's really distributed underneath
+00:02:49,600 --> 00:02:51,700
+ You can ask for 32 blocks.
 
 40
-00:07:03,000 --> 00:07:18,000
- right it's shared and distributed underneath. But it makes it so developers can move back and forth and so I think most applications really these days should start out as ACID-based applications using something like Postgres, and then they could move to something but why not.
+00:02:51,700 --> 00:02:56,480
+ If you have a little bit of in-memory information and you say give me these 32 blocks, it's
 
 41
-00:07:18,000 --> 00:07:36,000
- So everyone's going to learn SQL which was not a foregone conclusion in 2012 that we might SQL might become like a Denosaur and go away, but it isn't going to be a Denosaur. So now you might as well take the BASE-style database vendors, and for them to support basic SQL, not all that hard right there
+00:02:56,480 --> 00:02:57,900
+ as if you asked for one block.
 
 42
-00:07:36,000 --> 00:07:43,000
- supporting the subset, and they're clear on what that subset is but it makes it easier for developers to go back and forth between these things.
+00:02:57,900 --> 00:03:01,020
+ It's just like holy mackerel.
 
 43
-00:07:43,000 --> 00:07:59,000
- And so you can kind of imagine that, you know, you've got some hypothetical thing that might be like Amazon Redshift I literally don't know anything about this but you have some really big vertically scaled acid master with a transaction log.
+00:03:01,020 --> 00:03:09,540
+So the ability to scale relational ACID-based databases has greatly improved in that decade.
 
 44
-00:07:59,000 --> 00:08:13,000
- And you route the SQL transactions that are going to make changes SQL statements that are going to make changes to that master and you just use old school techniques.
+00:03:09,540 --> 00:03:14,840
+ And so it seemed like every time like a Cassandra or a Mongo would like be better, you're just
 
 45
-00:08:13,000 --> 00:08:29,000
- And then you could even have a base database living right next door that if you're doing just if you're saying this is a table that doesn't need any acidness and then we'll talk about how you might indicate that a table doesn't need acid capabilities, you might have a completely
+00:03:14,840 --> 00:03:22,120
+ like, well, I just bought new hardware and my old fashioned Postgres is pretty fast.
 
 46
-00:08:29,000 --> 00:08:56,000
- separate implementation under the covers for inserts and updates into certain tables, where you're saying, I'm willing to tolerate eventual consistency, right. And so you can do this all the SQL where you really have in effect three databases in the back, and they're talking to one another and you just create a table and sometimes it's stored in an acid database and the other time with acid semantics and sometimes tables are in a store that has base semantics.
+00:03:22,120 --> 00:03:28,360
+ And so they also had these ACID-style database vendors reacted.
 
 47
-00:08:56,000 --> 00:09:02,000
- Here's some examples from a really cool blog post that I recommend that you take a look at.
+00:03:28,360 --> 00:03:30,400
+ They're like, this is kind of easy.
 
 48
-00:09:02,000 --> 00:09:11,000
- And that's how to think in a base like way when using a NASA database. And this is where I'm going to tell you all the rules that I told you before like not true anymore.
+00:03:30,400 --> 00:03:32,520
+ We could add this to our stuff pretty easily.
 
 49
-00:09:11,000 --> 00:09:14,000
- So don't normalize.
+00:03:32,520 --> 00:03:34,240
+ And so Oracle adds JSON columns.
 
 50
-00:09:14,000 --> 00:09:16,000
- Replicate, right.
+00:03:34,240 --> 00:03:35,920
+ My SQL adds JSON columns.
 
 51
-00:09:16,000 --> 00:09:31,000
- Don't use serial. Oh, it breaks my heart to even tell you these things don't use serial don't use auto increment key right because that's that's a place of commonality that across 10,000 systems there's no way you can do that but that's okay use GUIDs.
+00:03:35,920 --> 00:03:37,960
+Oracle adds some kind of a NoSQL database.
 
 52
-00:09:31,000 --> 00:09:48,000
- You pick them in each server and they're guaranteed to be different, right, because they include timestamp and a bunch of other random things so it's like the likelihood of good collision is so low that you just basically create the primary key for your new documents that you're putting in
+00:03:37,960 --> 00:03:40,800
+ I don't know as much about Oracle that I don't want to know.
 
 53
-00:09:48,000 --> 00:10:05,000
- columns not more columns, you have one column called JSON B, which is, you know, a bunch of key value pairs which is great. The only use like have like a key, an ID, which is a good. And then a, you know, body which is JSON and you see some of the stuff I have you do or just like
+00:03:40,800 --> 00:03:45,320
+ But MySQL 8 really is the addition of really cool and flexible JSON columns.
 
 54
-00:10:05,000 --> 00:10:16,000
- ID JSON, two things. Now that doesn't mean you can't have more columns right some columns that are extracts of the JSON. The only time you make column is for indexing.
+00:03:45,320 --> 00:03:53,220
+ I told you why I'm not using MySQL cuz I fear that Oracle will bend away from open source.
 
 55
-00:10:16,000 --> 00:10:26,000
- Right. And so now it's okay to go into Postgres and have exactly two columns, the GUID and the document, or the JSON B document, right.
+00:03:53,220 --> 00:03:55,720
+ Postgres is pure open source.
 
 56
-00:10:26,000 --> 00:10:32,000
- Don't use foreign keys, or if you do don't mark them as such right don't.
+00:03:55,720 --> 00:04:00,320
+ Postgres has slowly over the years, 2008 through 2014, have been adding.
 
 57
-00:10:32,000 --> 00:10:51,000
- You can say this is an integer or this is a GUID that points to, so I'm in like a post and I want to point to its owner. I could have a column called owner which is a GUID not an ID, but don't mark it as a foreign key in the create table, which means then it doesn't feel it has any need to kind of synchronize across that.
+00:04:00,320 --> 00:04:06,200
+ And now we're lucky here that their JSONB, which is by far their most sophisticated sort
 
 58
-00:10:51,000 --> 00:11:07,000
- It's just a string within the context of this table. So you have to make sure there's no on delete cascade and there's no on update cascade, none of that. You don't do that. That's beautifully magic, but it requires acid for it to work and so you just don't tell it to do that.
+00:04:06,200 --> 00:04:09,480
+ of aggregate column, came out in 2014.
 
 59
-00:11:07,000 --> 00:11:20,000
- You just have some other like process that once you've deleted this thing over here that like at midnight it goes and checks to see it points to a thing that doesn't exist so can we, can we delete that and then you delete it right so you have
+00:04:09,480 --> 00:04:11,160
+ So it's at least five years old.
 
 60
-00:11:20,000 --> 00:11:33,000
- maintenance tasks rather than acid semantics right and design your indexes and queries so that you're getting one and exactly one row right so it's like a document store there's a lot of in that row.
+00:04:11,160 --> 00:04:16,120
+ And if we were teaching this course in 2014 might like say, well,
 
 61
-00:11:33,000 --> 00:11:47,000
- You get it all and then you work with it and you might say you might get the row and then if there's kind of this kind of a pseudo foreign key, you might have to go get that too and you might do two transactions but you don't necessarily use a join to do that you just do two select
+00:04:16,120 --> 00:04:20,240
+ you might not want to use JSONB, but I mean, today let's use JSONB.
 
 62
-00:11:47,000 --> 00:11:53,000
- statements and that starts to be kind of the semantics of base at that point.
+00:04:20,240 --> 00:04:30,280
+ And just as an example of this is Amazon has built a data back end and
 
 63
-00:11:53,000 --> 00:12:05,000
- And you're relaxing what you're demanding of the database so when you make a serial column, you're demanding something the database you're making a contract with the database that the database has got to comply with.
+00:04:30,280 --> 00:04:32,400
+ just a data lake basically called Redshift.
 
 64
-00:12:05,000 --> 00:12:19,000
- But if you say no it's just a GUID and I'll tell you what it is in my application I'll make it up in my application tell you, you take that responsibility away, so the database doesn't have to sort of put that lock up to put that like barrier that says oh sorry I got to wait for everybody else.
+00:04:32,400 --> 00:04:35,200
+ And it's like based on Postgres.
 
 65
-00:12:19,000 --> 00:12:32,000
- Hang on everybody you got to wait until this one gets through right it's kind of like a going down from many lanes to one lane well the serial is going from many lanes to one lane, but the GUID is just many lanes going straight through and so you just don't have to
+00:04:35,200 --> 00:04:37,120
+ It's not based on Cassandra.
 
 66
-00:12:32,000 --> 00:12:35,000
- do that anymore. So you see.
+00:04:37,120 --> 00:04:39,480
+ Cassandra, remember, came from Facebook.
 
 67
-00:12:35,000 --> 00:12:48,000
- And so the day that the blog post, that's so cool is, we use NoSQL and then we stopped. We use NoSQL, and then we use BASE-style thinking inside of Postgres and it turned out to be faster and better.
+00:04:39,480 --> 00:04:43,240
+ But Amazon's like, I'm gonna build a data lake and I'm gonna grab Postgres.
 
 68
-00:12:48,000 --> 00:13:03,000
- Postgres handles really large data sets and has for so long is way better than some of these upstart things that just haven't seen scale. And the problem is now more and more folks are just using something like Postgres, as they're NoSQL database they're
+00:04:43,240 --> 00:04:48,480
+ And another thing that's a little less well known is that a little while back,
 
 69
-00:13:03,000 --> 00:13:17,000
- careful as they design things, but then they release the constraints, and now what's happening is fewer and fewer folks and like Amazon Redshift goes to is Postgres which just blows my mind in a really good way.
+00:04:48,480 --> 00:04:53,560
+ Amazon got rid of all of its Oracle, presumably replacing it with Postgres.
 
 70
-00:13:17,000 --> 00:13:28,000
- For software migration don't use alter table, because alter table is itself trying to be transactional so it's like lock lock lock lock lock lock lock. No, no, no, just write a thing that loops through and reads all these things and checks to see if the other
+00:04:53,560 --> 00:04:56,960
+ Which means that Amazon's own infrastructure, its own billing and
 
 71
-00:13:28,000 --> 00:13:39,000
- thing is there it might take way longer, and it might be loops instead of SQL statements, but then you're not triggering kind of the acid nature when you don't need it.
+00:04:56,960 --> 00:05:01,440
+ its own tracking uses, in effect, 100% open source technology.
 
 72
-00:13:39,000 --> 00:13:51,000
- If you're using a record by primary key or index column. Don't, don't read the whole thing because it's a document store it's gigantic. Don't use, and again, because you're using the index, and the indexes are small like do it or something
+00:05:01,440 --> 00:05:04,480
+ And I think that greatly benefits we in Postgres.
 
 73
-00:13:51,000 --> 00:14:04,000
- you're going, and like three disk hits or something and you've got it. Don't use don't use joins, even if you have to manually retrieve the other documents. And this is what NoSQL does right I mean you're matching the good and the bad of NoSQL.
+00:05:04,480 --> 00:05:10,040
+ Now, Amazon Redshift is based on 8.0 which is before HSTORE, JSON and JSONB.
 
 74
-00:14:04,000 --> 00:14:20,000
- Parallel updates, parallel reads, you gotta read more stuff sometimes you can't just send a beautiful SQL query. And don't use aggregations, although I, I'm not sure I, I think that, I think I would say this, but I don't have any experience to back me up.
+00:05:10,040 --> 00:05:13,160
+ But I'm gonna guess that what they really did was they advanced some of those
 
 75
-00:14:20,000 --> 00:14:35,000
- I would say don't use aggregations other than count, cuz don't use aggregations that count can be done. If I was building it, I could build count using an index only scan versus like an average which actually has to retrieve the data.
+00:05:13,160 --> 00:05:18,720
+ features and separately from the open source community which more slowly put
 
 76
-00:14:35,000 --> 00:14:53,000
- So somehow my instinct with no backing, my instinct says count aggregations are different than a max min or average aggregation, but someone smarter than me will have to tell you that. So NoSQL is fine, right? NoSQL is doing great.
+00:05:18,720 --> 00:05:20,560
+ them in in a way that we can use.
 
 77
-00:14:53,000 --> 00:15:08,000
- They're realizing that they're more specialized and there are times when that fire hose of updates is essential. There's less conversation about the end of the SQL language and more conversation about BASE-style databases adopting it.
+00:05:20,560 --> 00:05:25,760
+ To some degree that, I'm sure Amazon Redshift is a very
 
 78
-00:15:08,000 --> 00:15:18,000
- There is far less, I would almost say no breathless like, oh NoSQL is great, great, great. At least people over 30 don't care about it.
+00:05:25,760 --> 00:05:28,960
+ efficient master slave replica kind of a thing.
 
 79
-00:15:18,000 --> 00:15:36,000
- There is a learning curve. Anytime you pick a NoSQL technology, understand that you're gonna have to learn. And if you don't know what you're doing and you're starting a company, you're so much better off starting out with a relational database and then adding NoSQL bits to it rather than just saying I'm NoSQL cuz I don't feel like learning how to model data.
+00:05:28,960 --> 00:05:34,120
+ Cuz it's really, the Redshift is aimed at kind of pulling in lots of data
 
 80
-00:15:36,000 --> 00:15:43,000
- That's the thing that ticks me off the most is like, if you don't know how to model data and you're gonna choose NoSQL cuz you don't wanna learn how to model data.
+00:05:34,120 --> 00:05:37,240
+ simultaneously and a lot of simultaneous readers.
 
 81
-00:15:43,000 --> 00:15:55,000
- What I want you to do is I want you to learn how to model data and then say this is great except and then know that not modeling data when it's the right thing to do not just because it's lazy and you don't wanna learn it.
+00:05:37,240 --> 00:05:39,480
+ And so they probably just tweaked everything, but
 
 82
-00:15:55,000 --> 00:16:02,000
- Cuz modeling data is so beautiful, elegant and simple. Sorry.
+00:05:39,480 --> 00:05:41,480
+ you still kind of pretend it's SQL.
 
 83
-00:16:02,000 --> 00:16:21,000
- SaaS vendors like Amazon and Google and Azure are really changing the game because these are multi-tenant natural. The cost can be really much lower than doing your own stuff and so the idea of hosting your own NoSQL database is hosting your own database.
+00:05:41,480 --> 00:05:46,200
+ So it turns out that it has been easier for
 
 84
-00:16:21,000 --> 00:16:33,000
- I'm sorry, your own ACID database is a normal thing. You know how to manage it. We've done that for decades now but like figuring out how to make it work, heck just let Amazon or Google or Microsoft figure that out.
+00:05:46,200 --> 00:05:50,520
+ the old line ACID vendors to add BASE features than it was for
 
 85
-00:16:33,000 --> 00:16:43,000
- Go ahead and Google like move from Mongo to Postgres or move from Mongo to MySQL and you will find that lots of mid-tier pure cloud applications are leaving.
+00:05:50,520 --> 00:05:55,780
+the new BASE folks that started distributed to come up with kind of
 
 86
-00:16:43,000 --> 00:16:56,000
- Are leaving. They tried it, they built it, they scaled it and they said I'm sorry this just doesn't scale as well as something like Postgres when you don't demand asset semantics.
+00:05:55,780 --> 00:05:57,640
+ this non-distributed way.
 
 87
-00:16:56,000 --> 00:17:03,000
- When you create tables and you use those tables in a BASE-style way and then you do things like read replicas.
+00:05:57,640 --> 00:06:00,720
+ And part of it had to do with the master slave replica model.
 
 88
-00:17:03,000 --> 00:17:25,000
- So I'd call your attention why it is that I picked Postgres for this class and that is Postgres is one of the better NoSQL databases right and so I couldn't have said that in 2012 but now in 2020 and beyond, Postgres is a good choice for NoSQL applications.
+00:06:00,720 --> 00:06:04,800
+So the other thing that's happening is it used to be the reason NoSQL doesn't have
 
 89
-00:17:25,000 --> 00:17:39,000
- That doesn't mean it's the choice for all NoSQL applications or document or key value store. So Postgres is great. You've learned a lot already about JSON and Postgres and I hope that helps as you go forward making good choices.
+00:06:04,800 --> 00:06:08,080
+ so much meaning anymore is SQL does not imply ACID.
 
 90
-00:17:39,000 --> 00:17:50,000
+00:06:08,080 --> 00:06:12,240
+ The concept of begin transaction, select for update, etc.
+
+91
+00:06:12,240 --> 00:06:14,240
+Yes, that is ACID.
+
+92
+00:06:14,240 --> 00:06:16,640
+To implement that correctly, you have to have ACID.
+
+93
+00:06:16,640 --> 00:06:21,320
+But just the select and the insert and the update, that's neither ACID nor BASE.
+
+94
+00:06:21,320 --> 00:06:22,440
+ That's just a syntax.
+
+95
+00:06:22,440 --> 00:06:27,400
+ And so the folks got, there was a feeling like SQL was gonna die and
+
+96
+00:06:27,400 --> 00:06:31,480
+ that's why they called it no SQL and then after they realized SQL is not gonna die
+
+97
+00:06:31,480 --> 00:06:35,320
+ and that SQL is probably better for 90 to 95% of the applications.
+
+98
+00:06:35,320 --> 00:06:41,240
+ They kind of realized, well, let's just kind of join the SQL movement and
+
+99
+00:06:41,240 --> 00:06:44,000
+have a different set of semantics that underlie it in the BASE.
+
+100
+00:06:44,000 --> 00:06:48,720
+So you can either have SQL with ACID semantics or SQL with BASE semantics.
+
+101
+00:06:48,720 --> 00:06:52,320
+ And so the runtime is what changes, right?
+
+102
+00:06:52,320 --> 00:06:55,480
+ And so you're seeing a trend towards, yeah,
+
+103
+00:06:55,480 --> 00:06:58,200
+ here's this completely distributed database, but we got SQL.
+
+104
+00:06:58,200 --> 00:07:00,680
+ But don't do a begin transaction cuz that'll blow things and
+
+105
+00:07:00,680 --> 00:07:03,840
+ that won't work very well cuz it's truly distributed underneath, right?
+
+106
+00:07:03,840 --> 00:07:05,440
+ It's shared and distributed underneath.
+
+107
+00:07:05,440 --> 00:07:09,240
+ But it makes it so developers can move back and forth.
+
+108
+00:07:09,240 --> 00:07:12,920
+ And so I think most applications really these days should start out as
+
+109
+00:07:12,920 --> 00:07:15,880
+ACID-based applications using something like Postgres.
+
+110
+00:07:15,880 --> 00:07:18,360
+ And then they could move to something, but why not?
+
+111
+00:07:18,360 --> 00:07:23,400
+ So everyone's gonna learn SQL, which was not a foregone conclusion in 2012.
+
+112
+00:07:23,400 --> 00:07:27,000
+ That SQL might become like a dinosaur and go away.
+
+113
+00:07:27,000 --> 00:07:28,640
+ But it isn't gonna be a dinosaur.
+
+114
+00:07:28,640 --> 00:07:32,040
+So now you might as well take the BASE style database vendors and
+
+115
+00:07:32,040 --> 00:07:34,000
+ for them to support basic SQL.
+
+116
+00:07:34,000 --> 00:07:35,760
+ Not all that hard, right?
+
+117
+00:07:35,760 --> 00:07:38,480
+ They're supporting the subset and they're clear on what that subset is.
+
+118
+00:07:38,480 --> 00:07:40,400
+ But it makes it easier for developers to go back and
+
+119
+00:07:40,400 --> 00:07:42,000
+ forth between these things.
+
+120
+00:07:42,000 --> 00:07:48,400
+ And so you can kind of imagine that you've got some hypothetical thing
+
+121
+00:07:48,400 --> 00:07:51,040
+ that might be like Amazon Redshift.
+
+122
+00:07:51,040 --> 00:07:52,720
+ I literally don't know anything about this.
+
+123
+00:07:52,720 --> 00:07:58,880
+But you have some really big vertically scaled ACID master with a transaction log.
+
+124
+00:07:58,880 --> 00:08:02,200
+ And you route the SQL transactions that are gonna make changes,
+
+125
+00:08:02,200 --> 00:08:05,440
+ SQL statements that are gonna make changes to that master.
+
+126
+00:08:05,440 --> 00:08:08,240
+ And you just use old school techniques.
+
+127
+00:08:08,240 --> 00:08:11,400
+ If you wanna do a multi-master, you wanna hide that.
+
+128
+00:08:11,400 --> 00:08:13,320
+ And they have a bunch of read replicas.
+
+129
+00:08:13,320 --> 00:08:18,000
+And then you could even have a BASE database living right next door.
+
+130
+00:08:18,000 --> 00:08:22,000
+ That if you're doing just, if you're saying this is a table that doesn't need
+
+131
+00:08:22,000 --> 00:08:25,360
+any ACIDness and we'll talk about how you might indicate that a table
+
+132
+00:08:25,360 --> 00:08:27,480
+doesn't need ACID capabilities.
+
+133
+00:08:27,480 --> 00:08:30,960
+ You might have a completely separate implementation under the covers for
+
+134
+00:08:30,960 --> 00:08:34,120
+ inserts and updates into certain tables where you're saying,
+
+135
+00:08:34,120 --> 00:08:37,360
+ I'm willing to tolerate eventual consistency, right?
+
+136
+00:08:37,360 --> 00:08:39,920
+ And so you can do this all at the SQL level where you really have,
+
+137
+00:08:39,920 --> 00:08:42,400
+ in effect, three databases in the back.
+
+138
+00:08:42,400 --> 00:08:45,720
+ And they're talking to one another and you just create a table and
+
+139
+00:08:45,720 --> 00:08:50,800
+sometimes it's stored in a ACID database and the other time with ACID semantics and
+
+140
+00:08:50,800 --> 00:08:55,560
+sometimes tables are in a store that has BASE semantics.
+
+141
+00:08:55,560 --> 00:09:00,280
+ So here's some examples from a really cool blog post that I recommend that you
+
+142
+00:09:00,280 --> 00:09:02,160
+ take a look at.
+
+143
+00:09:02,160 --> 00:09:06,320
+And that's how to think in a BASE-like way when using an ACID database.
+
+144
+00:09:06,320 --> 00:09:09,000
+ And this is where I'm gonna tell you all the rules that I told you before are like,
+
+145
+00:09:09,000 --> 00:09:10,760
+ not true anymore.
+
+146
+00:09:10,760 --> 00:09:15,560
+ So don't normalize, [LAUGH] replicate, right?
+
+147
+00:09:15,560 --> 00:09:19,640
+ Don't use serial, it breaks my heart to even tell you these things.
+
+148
+00:09:19,640 --> 00:09:22,560
+ Don't use serial, don't use auto increment key, right?
+
+149
+00:09:22,560 --> 00:09:26,200
+ Because that's a place of commonality that across 10,000 systems,
+
+150
+00:09:26,200 --> 00:09:28,200
+ there's no way you can do that.
+
+151
+00:09:28,200 --> 00:09:30,240
+ But that's okay, use GUIDs.
+
+152
+00:09:30,240 --> 00:09:32,800
+ You randomly pick them in each server and
+
+153
+00:09:32,800 --> 00:09:35,160
+ they're guaranteed to be different, right?
+
+154
+00:09:35,160 --> 00:09:37,800
+ Cuz they include timestamp and a bunch of other random things.
+
+155
+00:09:37,800 --> 00:09:40,360
+ So it's like the likelihood of GUID collision is so
+
+156
+00:09:40,360 --> 00:09:43,600
+ low that you just basically create the primary key for
+
+157
+00:09:43,600 --> 00:09:45,240
+ your new documents that you're putting in.
+
+158
+00:09:45,240 --> 00:09:49,360
+ Fewer columns, not more columns.
+
+159
+00:09:49,360 --> 00:09:53,960
+ You have one column called JSONB, which is a bunch of key value pairs,
+
+160
+00:09:53,960 --> 00:09:55,020
+ which is great.
+
+161
+00:09:55,020 --> 00:09:59,760
+ The only, you just have a key, an ID, which is a GUID, and
+
+162
+00:09:59,760 --> 00:10:04,360
+ then a body, which is JSON, and you see some of the stuff I have you do are just
+
+163
+00:10:04,360 --> 00:10:07,080
+ like ID, JSON, two things.
+
+164
+00:10:07,080 --> 00:10:09,440
+ Now, that doesn't mean you can't have more columns, right?
+
+165
+00:10:09,440 --> 00:10:12,080
+ Some columns that are extracts of the JSON,
+
+166
+00:10:12,080 --> 00:10:16,920
+ the only time you make a column is for indexing, right?
+
+167
+00:10:16,920 --> 00:10:21,260
+ And so now it's okay to go into Postgres and have exactly two columns,
+
+168
+00:10:21,260 --> 00:10:25,680
+ the GUID and the document, or the JSONB document, right?
+
+169
+00:10:25,680 --> 00:10:29,840
+ Don't use foreign keys, or if you do, don't mark them as such, right?
+
+170
+00:10:29,840 --> 00:10:33,600
+ Don't, and so you can say this is an integer, or
+
+171
+00:10:33,600 --> 00:10:39,840
+ this is a GUID that points to, so I'm in like a post and I want to point to its owner.
+
+172
+00:10:39,840 --> 00:10:43,640
+ I could have a column called owner, which is a GUID, not an ID.
+
+173
+00:10:43,640 --> 00:10:46,680
+ But don't mark it as a foreign key in the create table,
+
+174
+00:10:46,680 --> 00:10:51,220
+ which means then it doesn't feel it has any need to kind of synchronize across that.
+
+175
+00:10:51,220 --> 00:10:54,360
+ It's just a string within the context of this table.
+
+176
+00:10:54,360 --> 00:10:57,360
+ And so you have to make sure there's no onDeleteCascade and
+
+177
+00:10:57,360 --> 00:11:00,160
+ there's no onUpdateCascade, none of that.
+
+178
+00:11:00,160 --> 00:11:01,380
+ You don't do that.
+
+179
+00:11:01,380 --> 00:11:05,240
+That's beautifully magic, but it requires ACID for it to work.
+
+180
+00:11:05,240 --> 00:11:07,800
+ And so you just don't tell it to do that.
+
+181
+00:11:07,800 --> 00:11:12,000
+ You just have some other like process that once you've deleted this thing over
+
+182
+00:11:12,000 --> 00:11:16,520
+ here that like at midnight it goes and checks to see it points to a thing that
+
+183
+00:11:16,520 --> 00:11:18,600
+ doesn't exist, so can we delete that?
+
+184
+00:11:18,600 --> 00:11:19,600
+ And then you delete it, right?
+
+185
+00:11:19,600 --> 00:11:24,040
+So you have maintenance tasks rather than ACID semantics, right?
+
+186
+00:11:24,040 --> 00:11:26,840
+ And design your indexes and queries so
+
+187
+00:11:26,840 --> 00:11:30,320
+ that you're getting one and exactly one row, right?
+
+188
+00:11:30,320 --> 00:11:31,760
+ So it's like a document store.
+
+189
+00:11:31,760 --> 00:11:33,400
+ There's a lot in that row.
+
+190
+00:11:33,400 --> 00:11:35,120
+ You get it all and then you work with it.
+
+191
+00:11:35,120 --> 00:11:38,680
+ And you might say, you might get the row and then if there's kind of this kind of
+
+192
+00:11:38,680 --> 00:11:42,280
+ a pseudo foreign key, you might have to go get that too and you might do two
+
+193
+00:11:42,280 --> 00:11:45,680
+ transactions, but you don't necessarily use a join to do that.
+
+194
+00:11:45,680 --> 00:11:48,320
+ You just do two select statements.
+
+195
+00:11:48,320 --> 00:11:52,480
+And that starts to be kind of the semantics of BASE at that point.
+
+196
+00:11:52,480 --> 00:11:57,200
+ And you're relaxing what you're demanding of the database.
+
+197
+00:11:57,200 --> 00:12:00,960
+ So when you make a serial column, you're demanding something with the database.
+
+198
+00:12:00,960 --> 00:12:04,520
+ You're making a contract with the database that the database has got to
+
+199
+00:12:04,520 --> 00:12:05,520
+ comply with.
+
+200
+00:12:05,520 --> 00:12:09,360
+ But if you say, no, it's just a GUID, and I'll tell you what it is in my application.
+
+201
+00:12:09,360 --> 00:12:11,160
+ I'll make it up in my application and tell you.
+
+202
+00:12:11,160 --> 00:12:13,040
+ You take that responsibility away, so
+
+203
+00:12:13,040 --> 00:12:17,640
+ the database doesn't have to sort of put that lock up, put that barrier that says,
+
+204
+00:12:17,640 --> 00:12:19,080
+ sorry, I gotta wait for everybody else.
+
+205
+00:12:19,080 --> 00:12:22,000
+ Hang on, everybody, you gotta wait until this one gets through, right?
+
+206
+00:12:22,000 --> 00:12:24,960
+ It's kind of like going down from many lanes to one lane.
+
+207
+00:12:24,960 --> 00:12:28,320
+ Well, the serial is going from many lanes to one lane, but
+
+208
+00:12:28,320 --> 00:12:32,560
+ the GUID is just many lanes going straight through, and so you just don't have to.
+
+209
+00:12:32,560 --> 00:12:37,120
+ So you see, and so the blog post that's so
+
+210
+00:12:37,120 --> 00:12:41,360
+ cool is we use NoSQL and then we stopped.
+
+211
+00:12:41,360 --> 00:12:45,280
+We use NoSQL and then we use BASE style thinking inside of Postgres and
+
+212
+00:12:45,280 --> 00:12:47,320
+ it turned out to be faster and better.
+
+213
+00:12:47,320 --> 00:12:51,320
+ And the fact that Postgres handles really large data sets and has for so
+
+214
+00:12:51,320 --> 00:12:56,560
+ long is way better than some of these upstart things that just haven't seen scale.
+
+215
+00:12:56,560 --> 00:13:00,920
+ And the problem is now more and more folks are just using something like Postgres
+
+216
+00:13:00,920 --> 00:13:02,320
+ as their NoSQL database.
+
+217
+00:13:02,320 --> 00:13:06,400
+ They're careful as they design things, but then they release the constraints.
+
+218
+00:13:06,400 --> 00:13:09,360
+ And now what's happening is fewer and fewer folks.
+
+219
+00:13:09,360 --> 00:13:12,200
+ And like Amazon Redshift goes to Postgres,
+
+220
+00:13:12,200 --> 00:13:16,520
+ which just blows my mind in a really good way.
+
+221
+00:13:16,520 --> 00:13:19,200
+ So things like software migration don't use alter table,
+
+222
+00:13:19,200 --> 00:13:21,600
+ cuz alter table is itself trying to be transactional.
+
+223
+00:13:21,600 --> 00:13:23,680
+ So it's like lock, lock, lock, lock, lock, lock, lock.
+
+224
+00:13:23,680 --> 00:13:26,720
+ No, no, no, just write a thing that loops through and reads all these things and
+
+225
+00:13:26,720 --> 00:13:28,080
+ checks to see if the other thing is there.
+
+226
+00:13:28,080 --> 00:13:33,000
+ It might take way longer, and it might be loops instead of SQL statements.
+
+227
+00:13:33,000 --> 00:13:36,760
+But then you're not triggering kind of the ACID nature when you don't need it.
+
+228
+00:13:36,760 --> 00:13:40,880
+ Query for record by primary key or index column.
+
+229
+00:13:40,880 --> 00:13:45,920
+ Don't read the whole thing cuz it's a document store, it's gigantic.
+
+230
+00:13:45,920 --> 00:13:49,880
+ And again, because you're using the index and the indexes are small,
+
+231
+00:13:49,880 --> 00:13:53,000
+ like do it or something, you're going and like three disk hits or
+
+232
+00:13:53,000 --> 00:13:54,400
+ something and you've got it.
+
+233
+00:13:54,400 --> 00:13:57,760
+ Don't use joins even if you have to manually retrieve the other
+
+234
+00:13:57,760 --> 00:14:00,400
+ documents, and this is what NoSQL does, right?
+
+235
+00:14:00,400 --> 00:14:03,520
+ I mean, you're matching the good and the bad of NoSQL.
+
+236
+00:14:03,520 --> 00:14:06,120
+ You got parallel updates, parallel reads.
+
+237
+00:14:06,120 --> 00:14:07,480
+ You gotta read more stuff sometimes.
+
+238
+00:14:07,480 --> 00:14:10,000
+ You can't just send a beautiful SQL query.
+
+239
+00:14:10,000 --> 00:14:17,400
+ And don't use aggregations, although I'm not sure, I think I would say this,
+
+240
+00:14:17,400 --> 00:14:20,360
+ but I don't have any experience to back me up.
+
+241
+00:14:20,360 --> 00:14:23,880
+ I would say don't use aggregations other than count.
+
+242
+00:14:23,880 --> 00:14:28,200
+ Cuz don't use aggregations that count can be done.
+
+243
+00:14:28,200 --> 00:14:32,160
+ If I was building it, I could build count using an index only scan
+
+244
+00:14:32,160 --> 00:14:35,320
+ versus like an average which actually has to retrieve the data.
+
+245
+00:14:35,320 --> 00:14:40,920
+ So somehow my instinct, with no backing, my instinct says
+
+246
+00:14:40,920 --> 00:14:45,200
+ count aggregations are different than a max min or average aggregation.
+
+247
+00:14:45,200 --> 00:14:47,640
+ But someone smarter than me will have to tell you that.
+
+248
+00:14:47,640 --> 00:14:51,920
+ So NoSQL's fine, right?
+
+249
+00:14:51,920 --> 00:14:53,760
+ NoSQL is doing great.
+
+250
+00:14:53,760 --> 00:14:56,880
+ They're realizing that they're more specialized.
+
+251
+00:14:56,880 --> 00:15:02,040
+ And there are times when that fire hose of updates is essential.
+
+252
+00:15:02,040 --> 00:15:04,920
+ There's less conversation about the end of the SQL language and
+
+253
+00:15:04,920 --> 00:15:09,040
+more conversation about BASE style databases adopting it.
+
+254
+00:15:09,040 --> 00:15:12,400
+ There is far less, I would almost say no breathless,
+
+255
+00:15:12,400 --> 00:15:14,880
+ like no SQL is great, great, great.
+
+256
+00:15:14,880 --> 00:15:19,160
+ At least people over 30 don't care about it.
+
+257
+00:15:19,160 --> 00:15:20,160
+ There is a learning curve.
+
+258
+00:15:20,160 --> 00:15:22,000
+ Anytime you pick a NoSQL technology,
+
+259
+00:15:22,000 --> 00:15:24,200
+ understand that you're gonna have to learn.
+
+260
+00:15:24,200 --> 00:15:27,800
+ And if you don't know what you're doing and you're starting a company,
+
+261
+00:15:27,800 --> 00:15:30,840
+ you're so much better off starting out with a relational database and
+
+262
+00:15:30,840 --> 00:15:34,880
+ then adding NoSQL bits to it rather than just saying I'm NoSQL cuz I
+
+263
+00:15:34,880 --> 00:15:36,800
+ don't feel like learning how to model data.
+
+264
+00:15:36,800 --> 00:15:39,880
+ That's the thing that ticks me off the most is like, if you don't know how to
+
+265
+00:15:39,880 --> 00:15:43,080
+ model data and you're gonna choose NoSQL cuz you don't wanna learn how to model
+
+266
+00:15:43,080 --> 00:15:46,280
+ data, what I want you to do is I want you to learn how to model data and
+
+267
+00:15:46,280 --> 00:15:49,120
+ then say, this is great, accept.
+
+268
+00:15:49,120 --> 00:15:53,360
+ And then know that not modeling data when it's the right thing to do,
+
+269
+00:15:53,360 --> 00:15:56,000
+ not just because it's lazy and you don't wanna learn it.
+
+270
+00:15:56,000 --> 00:15:59,040
+ Cuz modeling data is so beautiful, elegant and simple.
+
+271
+00:15:59,040 --> 00:16:04,480
+ Sorry, SAS vendors like Amazon and Google and
+
+272
+00:16:04,480 --> 00:16:10,920
+ Azure are really changing the game because these are multi-tenant, natural.
+
+273
+00:16:10,920 --> 00:16:14,440
+ The cost can be really much lower than doing your own stuff.
+
+274
+00:16:14,440 --> 00:16:19,320
+ And so the idea of hosting your own NoSQL database is hosting
+
+275
+00:16:19,320 --> 00:16:24,440
+ your own database, I'm sorry, your own ACID database is a normal thing.
+
+276
+00:16:24,440 --> 00:16:27,200
+ You know how to manage it, we've done that for decades now.
+
+277
+00:16:27,200 --> 00:16:29,400
+ But like figuring out how to make it work,
+
+278
+00:16:29,400 --> 00:16:32,280
+ heck just let Amazon or Google or Microsoft figure that out.
+
+279
+00:16:32,280 --> 00:16:36,400
+ Go ahead and Google like move from Mongo to Postgres or
+
+280
+00:16:36,400 --> 00:16:41,320
+ move from Mongo to MySQL and you will find that lots of mid-tier pure cloud
+
+281
+00:16:41,320 --> 00:16:46,520
+ applications are leaving, are leaving, they tried it, they built it,
+
+282
+00:16:46,520 --> 00:16:51,120
+ they scaled it, and they said, I'm sorry, this just doesn't scale.
+
+283
+00:16:51,120 --> 00:16:56,760
+As well as something like Postgres, when you don't demand ACID semantics,
+
+284
+00:16:56,760 --> 00:17:01,040
+when you create tables and you use those tables in a BASE style way.
+
+285
+00:17:01,040 --> 00:17:02,520
+ And then you do things like read replicas.
+
+286
+00:17:02,520 --> 00:17:08,960
+ So I'd call your attention why it is that I picked Postgres for this class.
+
+287
+00:17:08,960 --> 00:17:15,480
+ And that is Postgres is one of the better NoSQL databases, right?
+
+288
+00:17:15,480 --> 00:17:21,000
+ And so I wouldn't, I couldn't have said that in 2012, but now in 2020 and
+
+289
+00:17:21,000 --> 00:17:25,600
+ beyond, Postgres is a good choice for NoSQL applications.
+
+290
+00:17:25,600 --> 00:17:28,840
+ That doesn't mean it's the choice for all NoSQL applications or
+
+291
+00:17:28,840 --> 00:17:30,680
+ document or key value store.
+
+292
+00:17:30,680 --> 00:17:31,960
+ So Postgres is great.
+
+293
+00:17:31,960 --> 00:17:35,120
+ You've learned a lot already about JSON and Postgres.
+
+294
+00:17:35,120 --> 00:17:39,300
+ And I hope that helps as you go forward making good choices.
+
+295
+00:17:39,300 --> 00:17:39,800
  Cheers.
 
+296
+00:17:39,800 --> 00:17:49,800
+ [MUSIC]

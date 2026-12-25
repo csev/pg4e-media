@@ -1,134 +1,134 @@
 1
-00:00:00,000 --> 00:00:05,260
+00:00:00,000 --> 00:00:05,280
  So now I want to talk about the great disruption that led to, in a sense, the NoSQL movement
 
 2
-00:00:05,260 --> 00:00:09,440
+00:00:05,280 --> 00:00:09,480
  and started changing database architectures forever.
 
 3
-00:00:09,440 --> 00:00:16,600
- So prior to this, let's just pick 2002, you know, everybody had their own relational database.
+00:00:09,480 --> 00:00:14,020
+ So prior to this, let's just pick 2002.
 
 4
-00:00:16,600 --> 00:00:22,600
- Everybody bought a $40,000 computer if you had a big school like the University of Michigan.
+00:00:14,020 --> 00:00:16,640
+ You know, everybody had their own relational database.
 
 5
-00:00:22,600 --> 00:00:27,640
- Everybody bought a $40,000 computer and ran your database for your HR on a $40,000 computer,
+00:00:16,640 --> 00:00:22,640
+ Everybody bought a $40,000 computer if you had a big school like the University of Michigan.
 
 6
-00:00:27,640 --> 00:00:32,200
- ran your database for your mail on a $40,000 computer, and just vertically scaled it.
+00:00:22,640 --> 00:00:27,680
+ Everybody bought a $40,000 computer and ran your database for your HR on a $40,000 computer,
 
 7
-00:00:32,200 --> 00:00:37,200
- And it worked because the software worked in this environment, the hardware worked in
+00:00:27,680 --> 00:00:32,200
+ ran your database for your mail on a $40,000 computer, and just vertically scaled it.
 
 8
-00:00:37,200 --> 00:00:38,200
- this environment.
+00:00:32,200 --> 00:00:37,240
+ And it worked because the software worked in this environment, the hardware worked in
 
 9
-00:00:38,200 --> 00:00:43,280
- It was not cheap to do it, but it was something we needed to do and away we go.
+00:00:37,240 --> 00:00:38,240
+ this environment.
 
 10
-00:00:43,280 --> 00:00:49,520
- And so, again, a lot of what I'll call pseudo-cloud vendors use this as their technique, and that
+00:00:38,240 --> 00:00:43,280
+ It was not cheap to do it, but it was something we needed to do and away we go.
 
 11
-00:00:49,520 --> 00:00:53,920
- is to just make a bunch of databases, they put them all on Amazon, and they put the application
+00:00:43,280 --> 00:00:49,600
+ And so, again, a lot of what I'll call pseudo-cloud vendors use this as their technique, and that
 
 12
+00:00:49,600 --> 00:00:53,920
+ is to just make a bunch of databases, they put them all on Amazon, and they put the application
+
+13
 00:00:53,920 --> 00:00:57,360
  in front of them and then switch between databases and claim, "We're cloud."
 
-13
-00:00:57,360 --> 00:01:01,100
- And the answer is no, we just collected all of the individual ones and put them together
-
 14
-00:01:01,100 --> 00:01:04,640
- in one building, or in a couple of buildings in the case of Amazon.
+00:00:57,360 --> 00:01:01,080
+ And the answer is, "No, we just collected all of the individual ones and put them together
 
 15
+00:01:01,080 --> 00:01:04,640
+ in one building," or in a couple of buildings in the case of Amazon.
+
+16
 00:01:04,640 --> 00:01:06,360
  So that's 2002.
 
-16
+17
 00:01:06,360 --> 00:01:09,040
  And what happened is Google.
 
-17
+18
 00:01:09,040 --> 00:01:13,680
  So Google's gonna search, they're gonna write a database crawler, and they're gonna crawl
 
-18
+19
 00:01:13,680 --> 00:01:16,280
  the web and they're gonna make a full copy of the web, then they're gonna index that
 
-19
+20
 00:01:16,280 --> 00:01:20,120
  full copy of the web, then they're gonna look at, like, connections between it, sounds like
 
-20
+21
 00:01:20,120 --> 00:01:24,640
  a perfect thing for a database, 'cause it's all about connections, just like relational,
 
-21
+22
 00:01:24,640 --> 00:01:25,640
  right?
 
-22
+23
 00:01:25,640 --> 00:01:30,840
  And then, of course, you have Gmail that comes quick on the heels, right, 2009, and that
 
-23
-00:01:30,840 --> 00:01:32,120
+24
+00:01:30,840 --> 00:01:32,080
  is, here's Gmail.
 
-24
-00:01:32,120 --> 00:01:37,600
- Now, Gmail's not just a read-only thing, well, read-mostly thing, but Gmail's read-right.
-
 25
+00:01:32,080 --> 00:01:37,600
+ Now, Gmail's not just a read-only thing, well, read-mostly thing, but Gmail's read-write.
+
+26
 00:01:37,600 --> 00:01:41,800
  We're gonna log in and check our mail all the time and send a message and delete it,
 
-26
+27
 00:01:41,800 --> 00:01:42,800
  and just that and the other thing.
 
-27
+28
 00:01:42,800 --> 00:01:50,840
  And so Gmail is very much like a typical application that would use a relational database, going
 
-28
+29
 00:01:50,840 --> 00:01:54,040
  back to how universities were doing it in 2002.
 
-29
+30
 00:01:54,040 --> 00:01:55,180
  But it could not.
 
-30
+31
 00:01:55,180 --> 00:01:56,760
  It just couldn't.
 
-31
+32
 00:01:56,760 --> 00:02:01,800
  Google was not going to give everybody their own domain, even though these days they've
 
-32
-00:02:01,800 --> 00:02:02,800
- changed that.
-
 33
-00:02:02,800 --> 00:02:04,360
- But let's go back to 2009.
+00:02:01,800 --> 00:02:04,360
+ changed that, but let's go back to 2009.
 
 34
 00:02:04,360 --> 00:02:07,300
@@ -140,7 +140,7 @@
 
 36
 00:02:12,960 --> 00:02:18,340
- didn't exactly need transactions, that eventually consistency was fine.
+ didn't exactly need transactions, that eventual consistency was fine.
 
 37
 00:02:18,340 --> 00:02:19,720
@@ -167,44 +167,44 @@
  I could only delete messages from my own mail.
 
 43
-00:02:37,040 --> 00:02:40,480
- And then I would send and receive mail, but that was just kind of this ever little mail
+00:02:37,040 --> 00:02:41,160
+ And then I would send and receive mail, but that was just kind of this little mail sending
 
 44
-00:02:40,480 --> 00:02:41,760
- sending thing.
+00:02:41,160 --> 00:02:42,160
+ thing.
 
 45
-00:02:41,760 --> 00:02:46,480
+00:02:42,160 --> 00:02:46,480
  And it was all nicely client-server, and so my little corner of the world would send
 
 46
 00:02:46,480 --> 00:02:50,760
- your little corner of the world a message, and then a couple seconds later, your corner
+ your little corner of the world a message and then a couple seconds later, your corner
 
 47
 00:02:50,760 --> 00:02:54,520
- of the world would see my message, and vice versa, then you'd reply.
+ of the world would see my message and vice versa, then you'd reply.
 
 48
 00:02:54,520 --> 00:03:01,400
- And so Google worked in these cloud scale applications, and it was a chicken and egg
+ And so Google worked in these cloud-scale applications, and it was a chicken and egg
 
 49
 00:03:01,400 --> 00:03:06,500
- problem in that they wanted to build these really cool scalable cloud scale applications,
+ problem in that they wanted to build these really cool, scalable cloud-scale applications,
 
 50
 00:03:06,500 --> 00:03:08,480
  and so they couldn't do certain things.
 
 51
-00:03:08,480 --> 00:03:13,360
- Now, you'll notice in the early days of Google, they didn't have charging.
+00:03:08,480 --> 00:03:14,920
+ Now, you'll notice in the early days of Google, they didn't have charging, because then, like,
 
 52
-00:03:13,360 --> 00:03:19,120
- Because then, like, do you really want any eventual consistency on an accounting system?
+00:03:14,920 --> 00:03:19,120
+ do you really want any eventual consistency on an accounting system?
 
 53
 00:03:19,120 --> 00:03:20,520
@@ -212,26 +212,26 @@
 
 54
 00:03:20,520 --> 00:03:24,400
- You want to know I billed them, or I didn't bill them, right?
+ You wanna know I've billed them, or I didn't bill them, right?
 
 55
 00:03:24,400 --> 00:03:27,760
- Or you want to be able to, like, if the bill came and you got an email about the bill,
+ Or you wanna be able to, like, if the bill came and you got an email about the bill,
 
 56
-00:03:27,760 --> 00:03:30,320
- you want to be able to log in and see what the bill was, right?
+00:03:27,760 --> 00:03:30,300
+ you wanna be able to log in and see what the bill was, right?
 
 57
-00:03:30,320 --> 00:03:35,440
+00:03:30,300 --> 00:03:35,440
  But oh, it's an eventual consistency, so the bill's not perfect yet.
 
 58
-00:03:35,440 --> 00:03:38,840
+00:03:35,440 --> 00:03:38,760
  And even writing to Gmail was widely distributed, right?
 
 59
-00:03:38,840 --> 00:03:43,080
+00:03:38,760 --> 00:03:43,080
  I mean, like I said, there's just these little pockets of data.
 
 60
@@ -251,11 +251,11 @@
  And then all of a sudden, it'd be really fast.
 
 64
-00:04:00,320 --> 00:04:01,840
+00:04:00,320 --> 00:04:01,860
  So there was this data migration.
 
 65
-00:04:01,840 --> 00:04:06,680
+00:04:01,860 --> 00:04:06,680
  Your little silo of data might follow you around the world as you travel.
 
 66
@@ -267,426 +267,409 @@
  They were not Twitter.
 
 68
-00:04:10,400 --> 00:04:11,400
+00:04:10,400 --> 00:04:11,640
  They were not connection-oriented.
 
 69
-00:04:11,400 --> 00:04:14,920
- They were just like, here's a thing for you, and whatever.
+00:04:11,640 --> 00:04:14,920
+ They were just like, "Here's a thing for you," and whatever.
 
 70
-00:04:14,920 --> 00:04:20,160
- And so these systems used cleverly named files.
+00:04:14,920 --> 00:04:21,280
+ And so these systems used cleverly named files, used hashing, right?
 
 71
-00:04:20,160 --> 00:04:21,280
- Used hashing, right?
-
-72
-00:04:21,280 --> 00:04:24,680
+00:04:21,280 --> 00:04:24,700
  You can hash an email address, and that could be like a folder that has a bunch of files
 
-73
-00:04:24,680 --> 00:04:25,680
+72
+00:04:24,700 --> 00:04:25,700
  in it.
 
-74
-00:04:25,680 --> 00:04:29,840
+73
+00:04:25,700 --> 00:04:29,840
  Then you take the folder names and you hash them, and then you basically make it so that
 
-75
+74
 00:04:29,840 --> 00:04:34,320
  when you delete a file, it just rewrites that folder a little bit, right?
 
-76
+75
 00:04:34,320 --> 00:04:37,460
  And they even could use little bits of relational database if they felt like it.
 
-77
+76
 00:04:37,460 --> 00:04:41,040
  Something like SQLite, which really reads and writes one file on disk.
 
-78
+77
 00:04:41,040 --> 00:04:46,320
- It's not great for multi-reader, multi-writer, but if there's one database for each user,
+ It's not great for multi-reader, multi-writer, but if there is one database for each user,
 
-79
+78
 00:04:46,320 --> 00:04:49,200
  then SQLite could be a good little database, right?
 
-80
+79
 00:04:49,200 --> 00:04:54,660
  So sharding is the idea of slicing a problem across a bunch of servers, and then you sort
 
-81
+80
 00:04:54,660 --> 00:04:56,120
  of have your particular view.
 
-82
+81
 00:04:56,120 --> 00:05:00,200
  It's not like a read replica where you could go to any of them.
 
-83
+82
 00:05:00,200 --> 00:05:04,080
  No, you had your email address and your data was on this one server.
 
-84
+83
 00:05:04,080 --> 00:05:05,080
  That's your shard.
 
+84
+00:05:05,080 --> 00:05:08,360
+ And so you've been sharded, so your data's not on all the servers.
+
 85
-00:05:05,080 --> 00:05:09,080
- And so you've been sharded, so your data's not on all the servers, it's just on this
+00:05:08,360 --> 00:05:09,800
+ It's just on this one.
 
 86
-00:05:09,080 --> 00:05:10,080
- one.
-
-87
-00:05:10,080 --> 00:05:14,140
+00:05:09,800 --> 00:05:14,140
  And unlike the stuff I showed you before, there's only one.
 
-88
+87
 00:05:14,140 --> 00:05:16,520
  That's a shard.
 
-89
+88
 00:05:16,520 --> 00:05:18,400
  And so I want you to watch a couple of videos.
 
-90
+89
 00:05:18,400 --> 00:05:20,440
  You can either watch these on YouTube.
 
-91
+90
 00:05:20,440 --> 00:05:22,680
- This is an hour long keynote.
+ This is an hour-long keynote.
 
-92
+91
 00:05:22,680 --> 00:05:26,020
  I've got a much shorter version of it that you can watch.
 
-93
+92
 00:05:26,020 --> 00:05:29,320
  This is Marissa Mayer, Google I/O 2008.
 
+93
+00:05:29,320 --> 00:05:32,600
+ I was actually in the audience when she was giving this talk.
+
 94
-00:05:29,320 --> 00:05:36,240
- I was actually in the audience when she was giving this talk, and I will tell you that
+00:05:32,600 --> 00:05:39,160
+ And I will tell you that my mind was blown as she was talking.
 
 95
-00:05:36,240 --> 00:05:39,200
- my mind was blown as she was talking.
-
-96
-00:05:39,200 --> 00:05:43,120
+00:05:39,160 --> 00:05:43,100
  You know, I go to a lot of conferences, and I'm always sitting with my laptop in the conference,
 
+96
+00:05:43,100 --> 00:05:45,720
+ and I'm like, get some code done, yeah, whatever.
+
 97
-00:05:43,120 --> 00:05:47,120
- and I'm like, get some code done, yeah, whatever, they're gonna say dumb things, right?
+00:05:45,720 --> 00:05:47,040
+ They're going to say dumb things, right?
 
 98
-00:05:47,120 --> 00:05:51,960
- I mean, I'm enjoying it, and I'll clap once, and I'll lift, and then I'll go back to coding.
+00:05:47,040 --> 00:05:51,400
+ I mean, I'm enjoying it, and I'll clap once, and then I'll lift, and then I'll go back
 
 99
-00:05:51,960 --> 00:06:00,120
- As she hit this part of the speech that I've cut out, my jaw just dropped, and I'm like...
+00:05:51,400 --> 00:05:52,400
+ to coding.
 
 100
-00:06:00,120 --> 00:06:06,320
- And you're gonna watch it here in, you know, 2020 or later, and you'll be like, why was
+00:05:52,400 --> 00:06:00,060
+ As she hit this part of the speech that I've cut out, my jaw just dropped, and I'm like...
 
 101
-00:06:06,320 --> 00:06:07,320
- that so amazing?
+00:06:00,060 --> 00:06:06,080
+ And you're going to watch it here in, you know, 2020 or later, and you'll be like, why
 
 102
-00:06:07,320 --> 00:06:15,480
- And the answer was that in 2008, Google, prior to this, this was the first Google I/O conference,
+00:06:06,080 --> 00:06:07,080
+ was that so amazing?
 
 103
-00:06:15,480 --> 00:06:19,860
- this Google Developer Conference, which I encourage you to go to.
+00:06:07,080 --> 00:06:15,320
+ And the answer was that in 2008, Google, prior to this, this was the first Google I/O conference,
 
 104
-00:06:19,860 --> 00:06:22,160
- They're kind of repetitive after you've gone to one or two of them.
+00:06:15,320 --> 00:06:19,840
+ this is the Google Developer Conference, which I encourage you to go to.
 
 105
-00:06:22,160 --> 00:06:28,120
- I went only to two of them and stopped going, 'cause they're so repetitive.
+00:06:19,840 --> 00:06:22,200
+ They're kind of repetitive after you've gone to one or two of them.
 
 106
-00:06:28,120 --> 00:06:31,720
- Google from a developer perspective just, it's crap.
+00:06:22,200 --> 00:06:26,000
+ I went only to two of them and stopped going, because they're so repetitive.
 
 107
-00:06:31,720 --> 00:06:35,000
- They just come up with an idea, and then they throw it away just like two years later.
+00:06:26,000 --> 00:06:31,720
+ Google, from a developer perspective, just, it's crap.
 
 108
-00:06:35,000 --> 00:06:38,720
- So Google is really not stable enough for me to like as a developer.
+00:06:31,720 --> 00:06:34,980
+ They just come up with an idea, and then they throw it away just like two years later.
 
 109
+00:06:34,980 --> 00:06:38,720
+ So Google is really not stable enough for me to like as a developer.
+
+110
 00:06:38,720 --> 00:06:43,400
  I like Amazon, I like Microsoft if you're kind of into that closed source kind of thing,
 
-110
-00:06:43,400 --> 00:06:47,160
- and then Google just, someday I'll just go be president of Google and I'll just slap
-
 111
-00:06:47,160 --> 00:06:48,160
- those people.
+00:06:43,400 --> 00:06:47,880
+ but Google just, someday I'll just go be president of Google, and I'll just slap those people.
 
 112
-00:06:48,160 --> 00:06:49,160
- I'm like, quit it!
+00:06:47,880 --> 00:06:50,360
+ I'm like, quit it, quit it.
 
 113
-00:06:49,160 --> 00:06:50,160
- Quit it!
+00:06:50,360 --> 00:06:52,320
+ Sorry, sorry, sorry.
 
 114
-00:06:50,160 --> 00:06:51,160
- Sorry.
+00:06:52,320 --> 00:06:54,840
+ Marissa Mayer, great keynote.
 
 115
-00:06:51,160 --> 00:06:52,160
- Sorry.
+00:06:54,840 --> 00:06:59,960
+ Google I/O was like opening the covers to what had been for almost a decade at that
 
 116
-00:06:52,160 --> 00:06:53,160
- Sorry.
+00:06:59,960 --> 00:07:05,760
+ point, completely the most secretive way of building fast systems.
 
 117
-00:06:53,160 --> 00:06:54,160
- Marissa Mayer.
+00:07:05,760 --> 00:07:10,400
+ And I walked in thinking, as a high performance computing person, that thought that a million
 
 118
-00:06:54,160 --> 00:06:55,160
- Great keynote.
-
-119
-00:06:55,160 --> 00:07:02,160
- Google I/O was like opening the covers to what had been for almost a decade at that point,
-
-120
-00:07:02,160 --> 00:07:05,760
- completely the most secretive way of building fast systems.
-
-121
-00:07:05,760 --> 00:07:10,400
- And I walked in thinking as a high performance computing person that thought that a million
-
-122
 00:07:10,400 --> 00:07:13,160
  dollar computer was the way to solve most problems.
 
-123
-00:07:13,160 --> 00:07:18,360
- And what she showed with this gather scatter technique in this is like, oh no.
+119
+00:07:13,160 --> 00:07:18,520
+ And what she showed with this gather scatter technique in this is like, oh no, she has
 
-124
-00:07:18,360 --> 00:07:22,540
- She has a bunch of thousand dollar computers and they go so much faster than my one million
+120
+00:07:18,520 --> 00:07:22,560
+ a bunch of thousand dollar computers, and they go so much faster than my one million
 
-125
-00:07:22,540 --> 00:07:24,000
+121
+00:07:22,560 --> 00:07:24,000
  dollar computer.
 
-126
+122
 00:07:24,000 --> 00:07:27,640
  And she can add as many thousand dollars computers as she wants, and I'm like, yeah, that's pretty
 
-127
+123
 00:07:27,640 --> 00:07:29,120
  dang cool.
 
-128
+124
 00:07:29,120 --> 00:07:31,600
  So this, it was revolutionary.
 
-129
-00:07:31,600 --> 00:07:32,840
+125
+00:07:31,600 --> 00:07:32,820
  So please watch it.
 
-130
-00:07:32,840 --> 00:07:38,400
- Put your mind in the sense that this was to me the first time that Google was showing
+126
+00:07:32,820 --> 00:07:38,400
+ Put your mind in the sense that this was, to me, the first time that Google was showing
 
-131
+127
 00:07:38,400 --> 00:07:43,320
- how it was able to do search cost effectively and not charge you for it.
+ how it was able to do search cost-effectively and not charge you for it.
 
-132
+128
 00:07:43,320 --> 00:07:48,560
- Because if I'd have built search in 1997, '98, I'd have built it out of really expensive
+ Because if I'd have built search in 1997, '98, I'd have built it on a really expensive
 
-133
+129
 00:07:48,560 --> 00:07:52,240
- hardware and Google did not build it out of really expensive hardware.
+ hardware and Google did not build it on a really expensive hardware.
 
-134
+130
 00:07:52,240 --> 00:07:57,240
  A year later, they started showing some of their actual techniques for how they build
 
-135
+131
 00:07:57,240 --> 00:07:59,840
  virtualizable hardware.
 
-136
-00:07:59,840 --> 00:08:01,200
+132
+00:07:59,840 --> 00:08:01,240
  And this is amazing.
 
-137
-00:08:01,200 --> 00:08:06,880
+133
+00:08:01,240 --> 00:08:06,880
  Again, before this time, I would see rumors about Google's, this is how Google does it.
 
-138
+134
 00:08:06,880 --> 00:08:08,960
  It was a big secret, right?
 
-139
+135
 00:08:08,960 --> 00:08:16,840
- And what happened was, and in 2000 it was a big secret, but by 2009 what people realized
+ And what happened was, and in 2000, it was a big secret, but by 2009, what people realized
 
-140
+136
 00:08:16,840 --> 00:08:23,280
  was with the energy crisis and all these concerns about the footprint of the energy costs of
 
-141
+137
 00:08:23,280 --> 00:08:29,360
- these systems and the fact that they would throw these things away after one or two years.
+ these systems, and the fact that they would throw these things away after one or two years,
 
-142
+138
 00:08:29,360 --> 00:08:36,840
- And so everybody's Google and Facebook and Twitter and Amazon, they realized that for
+ and so everybody's Google and Facebook and Twitter and Amazon, they realized that for
 
-143
-00:08:36,840 --> 00:08:40,680
+139
+00:08:36,840 --> 00:08:40,660
  the greater good, they ought to share some of their best practices on how to do all these
 
-144
-00:08:40,680 --> 00:08:42,640
+140
+00:08:40,660 --> 00:08:42,620
  things efficiently.
 
-145
-00:08:42,640 --> 00:08:45,040
+141
+00:08:42,620 --> 00:08:45,000
  And so they started having summits.
 
-146
-00:08:45,040 --> 00:08:49,320
+142
+00:08:45,000 --> 00:08:49,320
  And so again, when I first saw this, I'm like, jaw drop.
 
-147
+143
 00:08:49,320 --> 00:08:52,080
  I'm like, that's their secret.
 
-148
+144
 00:08:52,080 --> 00:08:53,080
  Holy mackerel.
 
-149
+145
 00:08:53,080 --> 00:08:54,600
  I can't believe it.
 
-150
+146
 00:08:54,600 --> 00:08:55,800
  It's amazing.
 
-151
-00:08:55,800 --> 00:08:57,080
+147
+00:08:55,800 --> 00:08:57,060
  I would have never thought of it.
 
-152
-00:08:57,080 --> 00:08:59,240
+148
+00:08:57,060 --> 00:08:59,240
  That is not how I would have built Google.
 
-153
+149
 00:08:59,240 --> 00:09:00,240
  Not me.
 
-154
+150
 00:09:00,240 --> 00:09:04,920
  That's not how I would build it.
 
-155
+151
 00:09:04,920 --> 00:09:09,320
- But then you watch it and you go like, of course, what a good idea, right?
+ But then you watch it, and you go like, of course, what a good idea, right?
 
-156
+152
 00:09:09,320 --> 00:09:15,040
- And again, acid and base are the essence of this, and I was an acid kind of guy, right?
+And again, ACID and BASE are the essence of this, and I was an acid kind of guy, right?
 
-157
+153
 00:09:15,040 --> 00:09:19,360
- And I was looking at this base world and I'm like, dang, that's really cool.
+ And I was looking at this base world, and I'm like, dang, that's really cool.
 
-158
-00:09:19,360 --> 00:09:23,120
+154
+00:09:19,360 --> 00:09:23,140
  And then I also want you to see, and so you see this is 2010, so you see Google's kind
 
-159
-00:09:23,120 --> 00:09:26,120
+155
+00:09:23,140 --> 00:09:26,120
  of opening up their secrets to the world.
 
-160
+156
 00:09:26,120 --> 00:09:28,400
  How do these even search work?
 
-161
+157
 00:09:28,400 --> 00:09:30,800
  So this is a Matt Cutts, Mark 2010.
 
-162
+158
 00:09:30,800 --> 00:09:35,120
  It's a beautifully done production with animation.
 
-163
+159
 00:09:35,120 --> 00:09:42,980
- But it's also, think of it from an acid versus base perspective of how they can use a distributed
+But it's also, think of it from an ACID versus BASE perspective of how they can use a distributed
 
-164
+160
 00:09:42,980 --> 00:09:49,080
  set of computers to go through the web, to pull the web down, to index the web, and then
 
-165
+161
 00:09:49,080 --> 00:09:50,540
  to run searches.
 
-166
+162
 00:09:50,540 --> 00:09:53,860
  So I really want you to watch these three videos.
 
-167
+163
 00:09:53,860 --> 00:09:58,960
- You can either watch the short versions that I've provided or you can watch the long ones.
+ You can either watch the short versions that I've provided, or you can watch the long ones.
 
-168
+164
 00:09:58,960 --> 00:10:04,120
- The Marissa Mayer is the only one where the long one is an hour and my short one is like
+ The Marissa Mayer is the only one where the long one is an hour, and my short one is like
 
-169
+165
 00:10:04,120 --> 00:10:05,120
  three minutes.
 
-170
+166
 00:10:05,120 --> 00:10:09,480
  And so you've got to catch the part where she talks about how to do searching.
 
-171
+167
 00:10:09,480 --> 00:10:13,600
  But the Matt Cutts one and the Google Container Tour, those, if you watch the long one, they're
 
-172
+168
 00:10:13,600 --> 00:10:17,040
  not that much longer than my succinct versions of them.
 
-173
-00:10:17,040 --> 00:10:28,600
+169
+00:10:17,040 --> 00:10:28,520
  So please watch those, and then come back and we'll talk a little bit more.
-

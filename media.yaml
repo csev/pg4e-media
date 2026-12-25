@@ -18,7 +18,9 @@ entries:
     logical_key: 07_Architecture_07_01_acid_base
     youtube_id: 2k3GiQWTcnY
     title: 'Database Architectures (07 01 acid base) (18:41)'
+    title_ai: 'PG 07 01 ACID vs BASE: Understanding Database Consistency Models (18:41)'
     tags: pg4e, pg4e-lecture
+    tags_ai: database normalization, ACID, BASE, consistency, scalability, relational databases, non-relational databases, eventual consistency, transaction isolation, database replication, pg4e, pg4e-lecture
     size: 1410032526
     sha256: 8359c2ea7c4f4023b3eda20a5d4e81ee5f0d30ba4499e868c241c122fa363d2e
     duration: 1121
@@ -26,13 +28,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:04:11.000000Z'
     caption_media_size: 1410032526
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: db06c0d47ced7406a0e82b08246c4363fea268746ada8e47fa133fc1e245a912
+    description_ai: |
+      This lecture explores the fundamental differences between ACID and BASE database models, focusing on consistency, scalability, and the trade-offs involved in choosing between relational and non-relational databases. It discusses the importance of understanding database normalization, the evolution of database architecture, and the implications of eventual consistency in distributed systems.
   07-Architecture/07-02-acid-scale.m4v:
     logical_key: 07_Architecture_07_02_acid_scale
     youtube_id: WRuuhgMdn6w
     title: 'Scaling ACID Databases (07 02 acid scale) (fixed) (11:15)'
+    title_ai: 'PG 07 02 ACID vs BASE: Scaling Databases in the Real World (11:15)'
     tags: pg4e, pg4e-lecture
+    tags_ai: ACID, BASE, vertical scaling, read replicas, multi-store, multi-tenancy, database scalability, transaction logs, consistency, eventual consistency, pg4e, pg4e-lecture
     size: 846210949
     sha256: b7ab58236225fa5facdc2ab2b9bcd0db162beb5903077746d284f00edde19a80
     duration: 675
@@ -40,13 +47,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T14:16:12.000000Z'
     caption_media_size: 846210949
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: ab7a7321b52645a860b010cfafded95478754cf0ae15b01de7146e4ead4dbaed
+    description_ai: |
+      This video explores the trade-offs between ACID and BASE principles in database design, focusing on how vertical scaling, read replicas, multi-store architectures, and multi-tenancy impact database performance and scalability. It highlights the limitations of ACID databases in the face of growing data demands and the need for hybrid approaches to ensure both consistency and scalability.
   07-Architecture/07-03-cloud-first-gen-1.m4v:
     logical_key: 07_Architecture_07_03_cloud_first_gen_1
     youtube_id: apUkKLbckSg
     title: 'True Cloud Applications (Part 1) 07 03 cloud first gen 1 1080 (10:32)'
+    title_ai: 'PG 07 03 The Rise of NoSQL and Cloud Databases (10:32)'
     tags: pg4e, pg4e-lecture
+    tags_ai: NoSQL, cloud databases, eventual consistency, Google search, distributed systems, relational databases, ACID vs BASE, sharding, Google I/O, database scaling, pg4e, pg4e-lecture
     size: 794930963
     sha256: 7a84929c05d8c17a6fd9b924a49765f6a0925b5929ea2467736503aedb6f6006
     duration: 632
@@ -54,13 +66,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:09:09.000000Z'
     caption_media_size: 794930963
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 927306586cccba22e316cbff19725797a6c36fb71e2456520c2e2aa873f4198b
+    description_ai: |
+      This video explores the shift from traditional relational databases to NoSQL and cloud-based systems, focusing on how Google's early innovations influenced modern database architecture. It discusses the challenges of scaling, eventual consistency, and the open-sourcing of technologies like Google's search and container systems.
   07-Architecture/07-04-cloud-first-gen-2.m4v:
     logical_key: 07_Architecture_07_04_cloud_first_gen_2
     youtube_id: W6z7A2ZDgck
     title: 'First Generation Cloud Applications (Part 2) (07 04 cloud first gen 2 fixed) (13:18)'
+    title_ai: 'PG 07 04 Distributed Systems and Scalability in Google and Amazon (13:18)'
     tags: pg4e, pg4e-lecture
+    tags_ai: distributed computing, eventual consistency, commodity hardware, Google search, Amazon AWS, data replication, scalable systems, sharding, network latency, database replication, pg4e, pg4e-lecture
     size: 1006080347
     sha256: 3062005daeac4ba200d1b9636c3caa10b1719c40a7ce2242ed1b072916763fa0
     duration: 798
@@ -68,13 +85,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:10:29.000000Z'
     caption_media_size: 1006080347
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: d09fca73fb20260d281d2dfd4fcc3336f81b28a8f4c8e06d229efc2f79bf279b
+    description_ai: |
+      This video explores how Google and Amazon designed their systems to handle massive scale, focusing on distributed computing, eventual consistency, and the use of commodity hardware. It discusses Google's search infrastructure, Gmail replication, and Amazon's AWS and DynamoDB, highlighting the shift from relational databases to scalable, distributed solutions.
   07-Architecture/07-05-cloud-second-gen.m4v:
     logical_key: 07_Architecture_07_05_cloud_second_gen
     youtube_id: jj3W-VU4Mhg
     title: 'Second Generation Cloud Applications (07 05 cloud second gen fixed)1080 (8:33)'
+    title_ai: 'PG 07 05 Eventual Consistency in Cloud Applications (8:33)'
     tags: pg4e, pg4e-lecture
+    tags_ai: sharding, replication, eventual consistency, distributed systems, data consistency, cloud applications, base-style databases, non-ACID databases, pg4e, pg4e-lecture
     size: 494423849
     sha256: e82d3e346cf592a1e3c5f553e3a322296a2c34b299430fa37655868d3afaed08
     duration: 513
@@ -82,13 +104,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:12:11.000000Z'
     caption_media_size: 494423849
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 76fd366085cafca6d096461f140b102df097ec02123e43626d93bcf78749593e
+    description_ai: |
+      This video explores how second-generation cloud applications, like Facebook, handle complex data distribution and privacy issues. It discusses sharding, replication, and eventual consistency in databases, using Facebook as an example of a system that balances performance and data consistency across distributed servers.
   07-Architecture/07-06-base.m4v:
     logical_key: 07_Architecture_07_06_base
     youtube_id: bbEx6tkyblM
     title: 'Emerging BASE Databases 07 06 base (12:39)'
+    title_ai: 'PG 07 06 NoSQL Databases and Their Evolution (12:39)'
     tags: pg4e, pg4e-lecture
+    tags_ai: NoSQL, JSON, document store, BASE, ACID, cloud computing, schema on read, schema on write, MongoDB, Cassandra, DynamoDB, Elasticsearch, Bigtable, pg4e, pg4e-lecture
     size: 957265822
     sha256: 7487923bf9e1180b9e5656e35d735c837006a1b07a4cc932549597f078202405
     duration: 759
@@ -96,13 +123,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:13:15.000000Z'
     caption_media_size: 957265822
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 8b33aae5ff573a6f0503591fe1e7be68c04bea02280d1f6a3a30cc499bd6f7bc
+    description_ai: |
+      This video explores the emergence of NoSQL databases, their characteristics, and how they contrast with traditional SQL databases. It discusses the shift towards document-based storage, the role of JSON, and the impact of NoSQL on cloud computing and application development. The video also covers the challenges and eventual maturation of NoSQL technologies.
   07-Architecture/07-07-acid-reaction.m4v:
     logical_key: 07_Architecture_07_07_acid_reaction
     youtube_id: 3CBSqWh_-JE
     title: 'Evolving ACID Databases (07 07 acid reaction 1080) (17:49)'
+    title_ai: 'PG 07 07 PostgreSQL and the Evolution of Database Systems (17:49)'
     tags: pg4e, pg4e-lecture
+    tags_ai: ACID, BASE, JSON, PostgreSQL, NoSQL, SQL, JSONB, Redshift, database evolution, distributed databases, pg4e, pg4e-lecture
     size: 1348986476
     sha256: 35d0119afc6204e0cfee236c3edefb67e0ded16ca8e37df80190adb971905290
     duration: 1069
@@ -110,13 +142,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T14:23:11.000000Z'
     caption_media_size: 1348986476
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 61f90ad9540f9ee8ae1c29b6b966b0277d7e6aa613bd67f5fc72ba9611a10ec8
+    description_ai: |
+      This video explores the evolution of database systems, from NoSQL to ACID-based solutions, highlighting how PostgreSQL has adapted to modern demands. It discusses the rise of BASE semantics, the role of JSON in databases, and the integration of ACID and BASE features in PostgreSQL. The video also covers real-world applications like Amazon Redshift and the benefits of using PostgreSQL for both ACID and BASE-style operations.
   09-Deno/01-Deno-Intro.m4v:
     logical_key: 09_Deno_01_Deno_Intro
     youtube_id: zYgXMEF9NbA
     title: 'Intro to Deno and Deno KV (22:02)'
+    title_ai: 'PG 09 01 Deno and Deno KV: A Modern Approach to Distributed Applications (22:01)'
     tags: pg4e, pg4e-lecture
+    tags_ai: Deno, Node.js, JavaScript, Deno KV, distributed architecture, key-value store, cloudflare, web development, open source, database, web services, pg4e, pg4e-lecture
     size: 1035030524
     sha256: 0c33c51621a162f917f4cea844f299afa09a5dc51c4680bb19ee4ab745b9dc31
     duration: 1321
@@ -124,13 +161,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:17:07.000000Z'
     caption_media_size: 1035030524
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: da3acdd5288a2ade80dc23ac7846f22bc34fc30a4ab70523e306215017c88d82
+    description_ai: |
+      This lecture explores the origins of Deno, its relationship to Node.js, and its role in modern web development. It highlights the features of Deno KV, a built-in key-value store, and how it fits into a distributed architecture, alongside the benefits of using Deno for building scalable applications.
   09-Deno/02-Deno-BTree.m4v:
     logical_key: 09_Deno_02_Deno_BTree
     youtube_id: EahOy1OpdOo
     title: 'Exploring Deno KV Architecture Through B-Trees (13:14)'
+    title_ai: 'PG 09 02 Deno KV and B-Tree Architecture in PostgreSQL (13:13)'
     tags: pg4e, pg4e-lecture
+    tags_ai: B-tree, Deno KV, eventual consistency, logical key, distributed system, ULID, NoSQL, SQL, PostgreSQL, schemaless JSON, hierarchical key, pg4e, pg4e-lecture
     size: 561920465
     sha256: 6f62615c7fe1dd4fd966a38e7fb0dbdb3b5b7e7557aa610ef7ee32b687a2b80a
     duration: 793
@@ -138,13 +180,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:20:37.000000Z'
     caption_media_size: 561920465
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 8b939a68cc638bfd11e9c803bd608464c6cc17bc69ad2317320bced0de3692d8
+    description_ai: |
+      This video explores the Deno KV database architecture, focusing on its relationship with B-tree structures and eventual consistency. It compares NoSQL features with SQL concepts, explaining how Deno KV organizes data with logical keys, hierarchical structures, and how B-trees are used for indexing in PostgreSQL. The discussion also touches on distributed systems, redundancy, and the use of ULID for sorted identifiers.
   09-Deno/03-Deno-JavaScript.m4v:
     logical_key: 09_Deno_03_Deno_JavaScript
     youtube_id: v5kWjIzdwCc
     title: 'JavaScript in Three Slides (For Python Developers) (6:20)'
+    title_ai: 'PG 09 03 Python vs JavaScript: Syntax and Data Structures (6:19)'
     tags: pg4e, pg4e-lecture
+    tags_ai: Python, JavaScript, syntax, data structures, control flow, objects, arrays, indentation, C influence, JSON, console log, pg4e, pg4e-lecture
     size: 222606363
     sha256: 10b27fd4a501ffeca47012ff8dbe3b4a67c8ddce18c3e1730f91040b8997a9a9
     duration: 379
@@ -152,13 +199,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:22:36.000000Z'
     caption_media_size: 222606363
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: d25ea0ba9824645c0a9105968ae8f03bcda792f376666ddeda8b1b2b4636c3b2
+    description_ai: |
+      This video compares Python and JavaScript, focusing on their syntax, data structures, and differences in control flow. It highlights how Python and JavaScript handle objects, arrays, and loops, while also discussing the influence of C and the role of indentation in each language.
   09-Deno/04-Deno-CRUD.m4v:
     logical_key: 09_Deno_04_Deno_CRUD
     youtube_id: MiNneJNIjbg
     title: 'Exploring CRUD in Deno KV Using KVAdmin.py (11:45)'
+    title_ai: 'PG 09 04 Building Admin Tools for Deno KV with Python and JavaScript (11:44)'
     tags: pg4e, pg4e-lecture
+    tags_ai: Deno, JavaScript, Python, Hono, HTTP, Deno KV, Web server, Admin tool, JSON, SQL, Version timestamp, pg4e, pg4e-lecture
     size: 459919606
     sha256: 2769b57254510ecbb7199231078c4fbd782acfc13b979f15cb8d4371861b10e2
     duration: 704
@@ -166,13 +218,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:23:34.000000Z'
     caption_media_size: 459919606
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 1b8c0426b9481be5957d81d15b1879a9ca991230dc2b31c659c584432aededaf
+    description_ai: |
+      This video demonstrates how to create a custom admin tool for Deno KV using Python and JavaScript. The tool allows reading and writing data to Deno KV, which is essential since there is no built-in administration tool for Deno KV. The video covers both client and server code, including setting up a Deno web server with Hono and handling HTTP requests to interact with Deno KV.
   09-Deno/05-Deno-Model.m4v:
     logical_key: 09_Deno_05_Deno_Model
     youtube_id: LFcmd9P9UXU
     title: 'Building a Deno KV Model with Secondary Indexes (10:38)'
+    title_ai: 'PG 09 05 Designing Data Models in Deno KV with Logical Keys (10:37)'
     tags: pg4e, pg4e-lecture
+    tags_ai: deno kv, logical keys, data modeling, secondary indexes, deno kv key patterns, deno kv constraints, deno kv design, deno kv indexing, deno kv foreign keys, deno kv primary keys, pg4e, pg4e-lecture
     size: 533764156
     sha256: 702bca24ff36cae7ef073d4cbe7359cfc79291300183de8155fd5d0c87af6081
     duration: 637
@@ -180,13 +237,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2026-05-10T13:25:19.000000Z'
     caption_media_size: 533764156
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: aed9f7109f5ba5ad6136da6d876be1c877049f7cb2809614c0f736d1bef348de
+    description_ai: |
+      This video explores how to design data models in Deno KV without traditional SQL features like primary keys and foreign keys. It explains the use of hierarchical logical keys and secondary indexes to simulate relational database concepts in a key-value store environment.
   09-Deno/11-2025-07-07-Deno-Install.mov:
     logical_key: 09_Deno_11_2025_07_07_Deno_Install
     youtube_id: null
     title: '11-2025-07-07-Deno-Install (9:16)'
+    title_ai: 'PG 09 11 Setting Up Deno KV Admin with PostgreSQL (9:16)'
     tags: pg4e, pg4e-lecture
+    tags_ai: Deno Deploy, Python application, JavaScript, KV Admin, Deno KV, web server, cron job, data storage, Deno Deploy account, playground deployment, pg4e, pg4e-lecture
     size: 156471823
     sha256: 300c6a1556810ae6a78ced636acae7bd16917dfed729102f6a18d4d8ab4ea800
     duration: 556
@@ -194,13 +256,18 @@ entries:
     added_at: 2026-12-25
     container_creation: '2025-07-08T03:02:12.000000Z'
     caption_media_size: 156471823
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 0b70a1b20b0844b16e0079f501a947847d89a9e76edee0e0afd83759de1cf360
+    description_ai: |
+      This video walks through the installation process of Deno KV Admin, a Python application that interacts with a JavaScript app on Deno Deploy. It covers setting up a Deno Deploy account, creating a playground, deploying code, and using the KV Admin to manage data storage.
   09-Deno/12-2025-07-09-Deno-Kvadmin.mov:
     logical_key: 09_Deno_12_2025_07_09_Deno_Kvadmin
     youtube_id: null
     title: '12-2025-07-09-Deno-Kvadmin (23:16)'
+    title_ai: 'PG 09 12 Building a KV Admin Tool with PostgreSQL for Everybody (23:16)'
     tags: pg4e, pg4e-lecture
+    tags_ai: Deno KV, PostgreSQL, Python, JavaScript, Deno Deploy, KV protocol, web service, command-line interface, key-value store, JSON, API, server-side code, client-side code, pg4e, pg4e-lecture
     size: 351108425
     sha256: a87f5b066ff3f055a635f7dd086da14a4bc31652003fea9e7738a73534fab0bf
     duration: 1396
@@ -208,5 +275,8 @@ entries:
     added_at: 2026-12-25
     container_creation: '2025-07-09T16:08:53.000000Z'
     caption_media_size: 351108425
-    caption_at: 2026-05-10
+    caption_at: 2026-12-25
     caption_by: whisper
+    ai_caption_sha256: 03cbd0b87df1c76221bd4e18b909769056a744f9f17c3d6140ed3ca2388f30c7
+    description_ai: |
+      This video walks through the creation of a KV Admin tool that allows users to interact with Deno KV using a command-line interface. The tool is built using Python and JavaScript, and it demonstrates how to perform key-value operations such as set, get, delete, and list on a Deno KV instance.
