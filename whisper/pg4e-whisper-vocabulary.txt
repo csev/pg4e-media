@@ -1,35 +1,50 @@
+# Priority terms first: the initial Whisper prompt uses a limited prefix; Ollama receives the full list.
 ACID
 BASE
-NoSQL
-B-tree
-ULID
-GUID
-JSONB
-HSTORE
-eventual consistency
-schema-on-read
-read replica
-sharding
+Deno KV
+Deno.openKv
 kvadmin.py
 hidden-dist.py
 Hono
-openKv
-Deno.serve
-Deno Deploy
-deno.land
-deno.dev
+c.req.param
+kv.get
+kv.set
+kv.list
+versionstamp
+ULID
+lexicographically
+carpet cluster
+VeriCite
+ElastiCache
+FoundationDB
+DynamoDB
+JSONB
+HSTORE
 pgAdmin
 DBeaver
 psql
+DDoS mitigation
+NoSQL
+B-tree
+deno.dev
+eventual consistency
+Deno Deploy
+Deno.serve
+Ryan Dahl
+Upstash
 PythonAnywhere
+GUID
+schema-on-read
+read replica
+sharding
+openKv
+deno.land
 Postgres
 SQLite
 SQL Server
 MongoDB
 Cassandra
 Bigtable
-DynamoDB
-FoundationDB
 B-trees
 UUID
 schema-on-write
@@ -44,7 +59,6 @@ PostgreSQL
 MySQL
 Mongo
 Redis
-Upstash
 Firestore
 Firebase
 Redshift
@@ -59,8 +73,6 @@ TypeScript
 Node.js
 JSON
 Deno
-Deno KV
-Ryan Dahl
 Marissa Mayer
 Matt Cutts
 Barbara Oakley
@@ -72,7 +84,6 @@ Angular
 React
 Vue
 Aurora
-ElasticSearch
 Map-Reduce
 Vittore Zen
 Clayton Christensen
@@ -81,3 +92,219 @@ Katy Hafner
 Kristen Fontichiaro
 James Surowiecki
 Fernando Tardio
+carpet clusters
+commodity hardware
+Vericite
+PostgreSQL for Everybody
+PG4E
+SQL
+SQLAlchemy
+PL/pgSQL
+psycopg2
+psycopg
+pg_dump
+pg_restore
+pg_hba.conf
+SERIAL
+BIGSERIAL
+BIGINT
+VARCHAR
+NUMERIC
+TIMESTAMPTZ
+TIMESTAMP
+BOOLEAN
+BYTEA
+TEXT
+NULL
+NULLIF
+COALESCE
+SELECT
+INSERT
+UPDATE
+DELETE
+WHERE
+JOIN
+INNER JOIN
+LEFT JOIN
+RIGHT JOIN
+FULL OUTER JOIN
+GROUP BY
+ORDER BY
+HAVING
+DISTINCT
+LIMIT
+OFFSET
+RETURNING
+ON CONFLICT
+CREATE TABLE
+ALTER TABLE
+DROP TABLE
+CREATE INDEX
+UNIQUE
+PRIMARY KEY
+FOREIGN KEY
+many-to-many
+one-to-many
+junction table
+normalization
+denormalization
+third normal form
+3NF
+referential integrity
+foreign key constraint
+surrogate key
+natural key
+logical key
+compound key
+composite key
+relation
+relational algebra
+predicate calculus
+transaction
+transaction log
+atomicity
+consistency
+isolation
+durability
+BEGIN
+COMMIT
+ROLLBACK
+MVCC
+write-ahead log
+WAL
+read-only replica
+read-write
+read-mostly
+multi-reader
+multi-writer
+replication
+horizontal scaling
+vertical scaling
+transaction isolation
+locking
+row-level lock
+deadlock
+quorum
+CAP theorem
+BASE-style
+ACID-based
+partition tolerance
+document store
+key-value store
+MapReduce
+RDBMS
+DBMS
+Gartner Hype Cycle
+Teradata
+CouchDB
+Elasticsearch
+Apache Hadoop
+Amazon Aurora
+Amazon Redshift
+Amazon EC2
+Amazon S3
+AWS
+RDS
+Azure
+Azure Table Storage
+Google Cloud
+Google App Engine
+Cloudflare Workers KV
+DDoS
+DNS
+HTTPS
+JWT
+JSON Web Token
+SaaS
+multi-tenancy
+full-text search
+tsvector
+tsquery
+to_tsvector
+to_tsquery
+plainto_tsquery
+websearch_to_tsquery
+ts_rank
+GIN
+GiST
+pg_trgm
+B-tree index
+hash index
+EXPLAIN ANALYZE
+jsonb_build_object
+jsonb_array_elements
+jsonb_each
+hstore
+ISBN
+Gmane
+Gutenberg
+Project Gutenberg
+SWAPI
+XML
+XPath
+ElementTree
+BeautifulSoup
+urllib.request
+urllib.parse
+urllib.error
+json.loads
+json.dumps
+cursor.execute
+fetchone
+fetchall
+conn.commit
+Deno 1
+Deno 2
+Deno.serve(app.fetch)
+Fresh
+HTTPException
+main.ts
+rosetta.js
+rosetta.py
+deno_in_python.py
+hidden.py
+checkToken
+app.get
+app.post
+app.delete
+app.fetch
+c.req.json
+c.json
+kv.delete
+kv.getMany
+kv.atomic
+kv.watch
+key.split
+console.log
+const
+await
+async
+arrow function
+prefix
+cursor
+lexicographical order
+Universally Unique Lexicographically Sortable Identifier
+Deno KV Watch
+Deno Deploy dashboard
+docs.deno.com
+docs.deno.com/deploy/kv/manual/
+kv-admin-api.pg4e.com
+kvadminapi.pgfree.com
+hono.pgfree.com
+github.com/csev/deno-kv-admin
+/kv/set
+/kv/get
+/kv/list
+/kv/delete
+/kv/delete_prefix
+HTTP GET
+HTTP POST
+HTTP DELETE
+CRUD
+URI
+URL
+JSON object
+JavaScript object
+key-value pair
+pagination
+Lazy Wolf 17

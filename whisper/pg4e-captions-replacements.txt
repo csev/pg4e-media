@@ -1,31 +1,17 @@
-# PG4E caption replacements
-# Format: incorrect => correct. Literal, case-sensitive, whole-word matches.
-# Ordered longest first. Use Ollama for context-dependent corrections.
-
-# Deno / Deno KV / Deno Deploy
-Dino => Deno
-dino => Deno
+# PG4E replacements. Case-sensitive, whole-word, longest match first.
+# Keep ambiguous identifiers, ordinary words, and intentional wording in contextual cleanup.
+# "carpet cluster" is intentional terminology (07-Architecture.pptx, slide 42).
 DNOKV => Deno KV
 DinoKV => Deno KV
 Dino KV => Deno KV
-DNO => Deno
-dno => deno
 DinoDev => deno.dev
 DenoDev => deno.dev
-Dino Dev => deno.dev
-Deno Dev => deno.dev
-Deno deploy => Deno Deploy
 Dino deploy => Deno Deploy
-deno deploy => Deno Deploy
-Dino Dashboard => Deno Deploy dashboard
-Deno Dashboard => Deno Deploy dashboard
 Dino application => Deno application
 Dino applications => Deno applications
 Dino Deploy => Deno Deploy
-docs.Deno.com/deployed/KV/manual => docs.deno.com/deploy/kv/
+docs.Deno.com/deployed/KV/manual => docs.deno.com/deploy/kv/manual/
 -deno.com => deno.com
-
-# Deno APIs / tools
 openkv => openKv
 OpenKV => openKv
 openKV => openKv
@@ -42,8 +28,6 @@ phpmyadmin => phpMyAdmin
 dbeaver => DBeaver
 hidden disc.py => hidden-dist.py
 PSQL => psql
-
-# Database / product names
 Postgres SQL => PostgreSQL
 PostgresSQL => PostgreSQL
 Postgres Sequel => PostgreSQL
@@ -58,10 +42,7 @@ Dynamo DB => DynamoDB
 Foundation DB => FoundationDB
 Elastic Cache => ElastiCache
 JSON B => JSONB
-H store => HSTORE
 UpStash => Upstash
-
-# Web / cloud names
 CloudFlare => Cloudflare
 Cloud Flare => Cloudflare
 Cloud flare => Cloudflare
@@ -74,26 +55,16 @@ Node JS => Node.js
 NodeJS => Node.js
 Nodejs => Node.js
 Python anywhere => PythonAnywhere
-
-# Course / people / repo vocabulary
 PG 4E => PG4E
 PG for E => PG4E
 Dr Chuck => Dr. Chuck
 Charles Severn => Charles Severance
 Charles Severn's => Charles Severance's
-Severn's => Severance's
 Ryan Doll => Ryan Dahl
 Marisa Mayer => Marissa Mayer
 Marissa Meyer => Marissa Mayer
-CSIV => csev
-
-# Technical acronyms / concepts
 acid based => ACID-based
 acid-style => ACID-style
-base style => BASE-style
-base-style => BASE-style
-no SQL => NoSQL
-No SQL => NoSQL
 B tree => B-tree
 B trees => B-trees
 BTree => B-tree
@@ -106,24 +77,50 @@ imply asset => imply ACID
 asset semantics => ACID semantics
 demand asset => demand ACID
 a NASA database => an ACID database
-NASA database => ACID database
 Eventually consistency => Eventual consistency
 eventually consistency => eventual consistency
 read-right => read-write
-carpet clusters => commodity clusters
-carpet cluster => commodity cluster
 University Unique Lexigraphically Sortable Identifier => Universally Unique Lexicographically Sortable Identifier
 Lexigraphically => Lexicographically
-
-# Frameworks / platforms
-Hanno => Hono
 HONO => Hono
 Hono dot PG free dot com => hono.pgfree.com
 Deno land => deno.land
 Dino land => deno.land
-
 distributed dial and dial-a-service => distributed denial-of-service
 dial and dial-a-service => denial-of-service
-Java web token => JSON web token
-Old Anglican => Old English
-old Anglican => Old English
+Dino Dashboard => Deno dashboard
+H store JSON => HSTORE, JSON
+H store column => HSTORE column
+H store columns => HSTORE columns
+H store data => HSTORE data
+CSIV desktop => csev desktop
+DenoDeploy => Deno Deploy
+inside deno deploy => inside Deno Deploy
+inside Deno deploy => inside Deno Deploy
+Deno1 => Deno 1
+Deno2 => Deno 2
+Deno.land => deno.land
+deno.openKv => Deno.openKv
+deno.openKV => Deno.openKv
+const KV equals await Deno.openKV => const kv equals await Deno.openKv
+c.rec.param => c.req.param
+kvget => kv.get
+a wait kv get => await kv.get
+adjacent object with a key and a value => JSON object with a key and a value
+DDoS medication => DDoS mitigation
+an OSQL database => a NoSQL database
+acid style databases => ACID-style databases
+acid style database => ACID-style database
+term acid or base => term ACID or BASE
+neither acid nor base => neither ACID nor BASE
+ACID plus base => ACID plus BASE
+base like way => BASE-like way
+base like variation => BASE-like variation
+add base features => add BASE features
+new base vendor => new BASE vendor
+non-acid databases => non-ACID databases
+VeriSight => VeriCite
+ElasticSearch => Elasticsearch
+B tree friendly => B-tree friendly
+Map Reduce => MapReduce
+University Unique Lexicographically Sortable Identifier => Universally Unique Lexicographically Sortable Identifier
