@@ -1,0 +1,533 @@
+1
+00:00:00,000 --> 00:00:05,840
+Welcome to the world's shortest
+JavaScript lecture. I'm assuming that
+
+2
+00:00:05,840 --> 00:00:06,640
+you know Python.
+
+3
+00:00:06,640 --> 00:00:12,000
+Now, JavaScript is not based on Python,
+but it is influenced by Python.
+
+4
+00:00:12,000 --> 00:00:14,080
+So Python was created before
+
+5
+00:00:14,080 --> 00:00:19,390
+JavaScript. It was created in 1991.
+They're both interpreters, so they
+
+6
+00:00:19,390 --> 00:00:21,040
+have kind of a similar object
+
+7
+00:00:21,040 --> 00:00:25,960
+model. JavaScript was created in
+1995 as part of the web revolution.
+
+8
+00:00:25,960 --> 00:00:28,000
+Python was pre-web in many ways.
+
+9
+00:00:29,440 --> 00:00:35,260
+They're both interpreted. Python
+is written in C, so it has a lot of
+
+10
+00:00:35,260 --> 00:00:36,640
+influence of C, but it has a
+
+11
+00:00:36,640 --> 00:00:41,540
+very unique syntax, whitespace,
+et cetera. In JavaScript, it was
+
+12
+00:00:41,540 --> 00:00:43,840
+designed for more sophisticated
+
+13
+00:00:43,840 --> 00:00:47,430
+developers, and so it was just a
+variation of the C, which means it's
+
+14
+00:00:47,430 --> 00:00:49,040
+got whitespace is ignored,
+
+15
+00:00:49,040 --> 00:00:56,520
+it uses curly braces, et cetera.
+And so it kind of imitated C in many
+
+16
+00:00:56,520 --> 00:00:58,240
+ways. And again,
+
+17
+00:00:58,240 --> 00:01:03,120
+Python was influenced by C, but it
+didn't imitate C. Python's goal was
+
+18
+00:01:03,120 --> 00:01:04,880
+to create really cool data
+
+19
+00:01:04,880 --> 00:01:08,500
+structures, like lists and tuples
+and dictionaries, things that we as
+
+20
+00:01:08,500 --> 00:01:10,480
+developers would find natural to
+
+21
+00:01:10,480 --> 00:01:17,950
+use. JavaScript borrowed some of
+those same ideas. By then, things like
+
+22
+00:01:17,950 --> 00:01:19,600
+dynamic arrays with, you know,
+
+23
+00:01:19,600 --> 00:01:24,890
+easy to extend arrays and sortable
+arrays, et cetera, were natural. And
+
+24
+00:01:24,890 --> 00:01:25,600
+so they made a
+
+25
+00:01:25,600 --> 00:01:29,660
+really good array, which is very
+different than what C thinks of as an
+
+26
+00:01:29,660 --> 00:01:31,440
+array. And an object,
+
+27
+00:01:31,440 --> 00:01:36,320
+which is in JavaScript, which is
+very much like a Python dictionary.
+
+28
+00:01:36,320 --> 00:01:37,440
+And the JavaScript object
+
+29
+00:01:37,440 --> 00:01:42,660
+notation, which is JSON, in some
+ways almost looks identical to the
+
+30
+00:01:42,660 --> 00:01:45,200
+dictionary syntax. And so that's
+
+31
+00:01:45,200 --> 00:01:50,080
+really cool. So I have to kind of,
+in my mind, go, okay, which language
+
+32
+00:01:50,080 --> 00:01:51,680
+am I writing in at some point?
+
+33
+00:01:51,680 --> 00:01:56,560
+Now, the if statements and the for
+loops are very different because
+
+34
+00:01:56,560 --> 00:01:57,760
+Python invented its own,
+
+35
+00:01:57,760 --> 00:02:02,151
+really focused on its own data
+structures, whereas JavaScript was
+
+36
+00:02:02,151 --> 00:02:02,760
+imitating
+
+37
+00:02:02,760 --> 00:02:03,840
+C. So let's take a look
+
+38
+00:02:03,840 --> 00:02:09,850
+at the real slide that makes the money.
+I call this Rosetta, the Rosetta
+
+39
+00:02:09,850 --> 00:02:11,120
+stone, because it has
+
+40
+00:02:11,120 --> 00:02:16,040
+two languages on it and they
+correlate. And so if you look at the
+
+41
+00:02:16,040 --> 00:02:18,960
+Python, you see x equals key value
+
+42
+00:02:18,960 --> 00:02:23,960
+in lines 25. And that's a constant
+that is a dictionary constant. And
+
+43
+00:02:23,960 --> 00:02:25,600
+it uses curly braces.
+
+44
+00:02:25,600 --> 00:02:31,420
+And if you look at the JavaScript,
+it is the same except that the keys
+
+45
+00:02:31,420 --> 00:02:33,760
+are not strings. Okay. So key
+
+46
+00:02:33,760 --> 00:02:38,640
+is actually a member variable of the
+object. Lines is a member variable
+
+47
+00:02:38,640 --> 00:02:39,840
+of the object x.
+
+48
+00:02:39,840 --> 00:02:44,160
+So we print them out. And that's the
+other difference is you don't have
+
+49
+00:02:44,160 --> 00:02:44,880
+a print statement
+
+50
+00:02:44,880 --> 00:02:48,720
+in JavaScript, which makes me sad.
+Why not just make print be console
+
+51
+00:02:48,720 --> 00:02:49,920
+log? It's print to
+
+52
+00:02:49,920 --> 00:02:54,820
+not the user, but to the console.
+But you say console log, it's kind of
+
+53
+00:02:54,820 --> 00:02:56,160
+nice. Console logs are
+
+54
+00:02:56,160 --> 00:03:01,060
+sort of fun and useful and we'll
+use them. You see y equals square
+
+55
+00:03:01,060 --> 00:03:03,120
+bracket Bob Alice strings. And you
+
+56
+00:03:03,120 --> 00:03:08,000
+see on the JavaScript side, why
+Bob Alice strings in the syntax is
+
+57
+00:03:08,000 --> 00:03:09,120
+literally identical.
+
+58
+00:03:10,800 --> 00:03:13,780
+The if statements are a little
+different. We're going to set A to 17
+
+59
+00:03:13,780 --> 00:03:14,960
+and check to see if it's less
+
+60
+00:03:14,960 --> 00:03:20,043
+than 20. And in Python on the left,
+the print statement must be
+
+61
+00:03:20,043 --> 00:03:20,770
+indented.
+
+62
+00:03:20,770 --> 00:03:21,760
+The else must be
+
+63
+00:03:21,760 --> 00:03:25,330
+de-indented and the print statement
+must be indented. And then later
+
+64
+00:03:25,330 --> 00:03:26,560
+the for statement must
+
+65
+00:03:26,560 --> 00:03:31,440
+be de-indented. Yep. Now it turns
+out that good C programmers and good
+
+66
+00:03:31,440 --> 00:03:32,560
+JavaScript programmers,
+
+67
+00:03:32,560 --> 00:03:37,440
+you start and end blocks of code,
+not with the indenting, but with open
+
+68
+00:03:37,440 --> 00:03:38,080
+curly brace and close
+
+69
+00:03:38,080 --> 00:03:42,930
+curly brace. And so the if, the
+true part of the if is console.log
+
+70
+00:03:42,930 --> 00:03:45,920
+below 20. And the false part of
+
+71
+00:03:45,920 --> 00:03:49,860
+the if is in the else area, which is
+console.log 20 or higher doing the
+
+72
+00:03:49,860 --> 00:03:51,280
+exact same thing. Now,
+
+73
+00:03:51,280 --> 00:03:55,380
+ironically, good JavaScript programmers
+indent their code anyways. The
+
+74
+00:03:55,380 --> 00:03:56,880
+difference is, is in the
+
+75
+00:03:56,880 --> 00:04:00,710
+Python side, the indent is syntactically
+significant and required. In
+
+76
+00:04:00,710 --> 00:04:03,040
+the left-hand side, it's optional,
+
+77
+00:04:03,040 --> 00:04:07,320
+but highly recommended. So then we
+get to the for loop. So the for loop
+
+78
+00:04:07,320 --> 00:04:09,760
+in Python is trying to be
+
+79
+00:04:09,760 --> 00:04:14,620
+as abstract as it can be. And it
+wants to think about objects like
+
+80
+00:04:14,620 --> 00:04:16,720
+lists and tuples and iterators.
+
+81
+00:04:16,720 --> 00:04:20,960
+So for i in range five, print a.
+And there's a lot of different for
+
+82
+00:04:20,960 --> 00:04:22,880
+loops in both of these languages,
+
+83
+00:04:22,880 --> 00:04:28,290
+but the equivalent thing is for i
+equals zero, i less than five, i plus
+
+84
+00:04:28,290 --> 00:04:30,160
+plus, open curly brace.
+
+85
+00:04:30,160 --> 00:04:33,070
+And again, the scope of the loop
+is defined by curly braces in
+
+86
+00:04:33,070 --> 00:04:35,440
+JavaScript and indentation in
+
+87
+00:04:35,440 --> 00:04:41,860
+Python. So this is, these are two
+simple counted loops from one to five
+
+88
+00:04:41,860 --> 00:04:44,080
+and printing out the value.
+
+89
+00:04:44,080 --> 00:04:51,550
+You can take a string and split
+it based on a character in both
+
+90
+00:04:51,550 --> 00:04:52,640
+languages. You get a list in
+
+91
+00:04:52,640 --> 00:04:55,360
+the Python side of things and an array
+in the JavaScript side of things.
+
+92
+00:04:55,360 --> 00:04:56,240
+But again, lists and
+
+93
+00:04:56,240 --> 00:05:00,860
+arrays function very similarly between
+these two languages. And you can
+
+94
+00:05:00,860 --> 00:05:02,320
+do some concatenation,
+
+95
+00:05:02,320 --> 00:05:08,100
+string concatenation. Looks pretty
+similar. So if we were to run this
+
+96
+00:05:08,100 --> 00:05:08,880
+code, either one is
+
+97
+00:05:08,880 --> 00:05:12,900
+going to produce pretty much the
+same output. You know, you see it
+
+98
+00:05:12,900 --> 00:05:14,880
+create a object and print it out,
+
+99
+00:05:14,880 --> 00:05:17,870
+create a list and print it out,
+then create a variable, do an if
+
+100
+00:05:17,870 --> 00:05:19,440
+statement with that variable.
+
+101
+00:05:19,440 --> 00:05:24,340
+I have a counted loop from zero
+through four. That's a five iteration
+
+102
+00:05:24,340 --> 00:05:26,640
+loop. It's not, and it goes zero
+
+103
+00:05:26,640 --> 00:05:30,500
+through four. The split is a little
+bit different between them and then
+
+104
+00:05:30,500 --> 00:05:32,080
+we can create a string that
+
+105
+00:05:32,080 --> 00:05:38,600
+is hello world. Congratulations on
+enduring the shortest JavaScript
+
+106
+00:05:38,600 --> 00:05:41,440
+lecture in the world for Python
+
+107
+00:05:41,440 --> 00:05:44,860
+developers. And the reason that I
+can get away with this is that I'm
+
+108
+00:05:44,860 --> 00:05:46,400
+not going to have you write any
+
+109
+00:05:46,400 --> 00:05:49,100
+JavaScript in this class. You're
+going to, I'm going to give it all to
+
+110
+00:05:49,100 --> 00:05:50,400
+you. I might have you change
+
+111
+00:05:50,400 --> 00:05:53,940
+a line or two, but you can do that.
+You can, you know, you can go into
+
+112
+00:05:53,940 --> 00:05:55,120
+AI and paste a little
+
+113
+00:05:55,120 --> 00:05:58,400
+JavaScript. What's this JavaScript
+do? And that could be helpful to you.
+
+114
+00:05:58,400 --> 00:05:59,360
+So I'm not going to try
+
+115
+00:05:59,360 --> 00:06:02,520
+to teach you all a JavaScript
+because I'm not expecting you to be a
+
+116
+00:06:02,520 --> 00:06:03,840
+JavaScript programmer.
+
+117
+00:06:03,840 --> 00:06:06,600
+I'm just expecting you to be able to
+look at it and debug it if you get
+
+118
+00:06:06,600 --> 00:06:08,080
+start getting syntax errors.
+
+119
+00:06:08,080 --> 00:06:19,440
+Okay. Cheers.

@@ -1,0 +1,687 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+So now we want to talk a little bit
+about data model design in Deno KV
+
+00:00:04.400 --> 00:00:08.230
+and the constraints that the lack
+of a primary key, the lack of a
+
+00:00:08.230 --> 00:00:09.000
+foreign key,
+
+00:00:09.000 --> 00:00:11.520
+although we're going to kind of
+simulate that in a little bit, and the
+
+00:00:11.520 --> 00:00:15.000
+lack of integer primary
+keys and all that stuff.
+
+00:00:15.000 --> 00:00:18.810
+Like, it's like, how do you model
+data when you don't have all those
+
+00:00:18.810 --> 00:00:21.000
+affordances that we have in SQL?
+
+00:00:21.000 --> 00:00:28.000
+So earlier we modeled this data in
+SQL or a version of this data in SQL.
+
+00:00:28.000 --> 00:00:35.770
+And so we want to model this, but
+within the limitations of the KV key
+
+00:00:35.770 --> 00:00:37.000
+patterns, right?
+
+00:00:37.000 --> 00:00:40.500
+The key patterns are there are
+no explicit tables. There's a
+
+00:00:40.500 --> 00:00:41.200
+hierarchical
+
+00:00:41.200 --> 00:00:42.000
+logical key.
+
+00:00:42.000 --> 00:00:46.000
+There's no integers. There's no
+primary keys. There's no foreign keys.
+
+00:00:46.000 --> 00:00:53.000
+There's no serial increments. Keys
+are hierarchical JavaScript arrays.
+
+00:00:53.000 --> 00:00:57.000
+We can set, as we've seen, or get
+it, or we can do it by prefix.
+
+00:00:57.000 --> 00:01:00.000
+And the only order is
+the logical key order.
+
+00:01:00.000 --> 00:01:05.160
+So we need to design all this stuff
+with these constraints in mind to
+
+00:01:05.160 --> 00:01:10.000
+accomplish what it is we want to
+accomplish with our application.
+
+00:01:10.000 --> 00:01:15.960
+Now, I want to emphasize that Deno
+keys are arrays, even though you see
+
+00:01:15.960 --> 00:01:19.000
+me commonly concatenating
+things with slashes.
+
+00:01:19.000 --> 00:01:26.210
+That's just for convenience and
+parsing. These arrays, just like if you
+
+00:01:26.210 --> 00:01:31.000
+use Python tuples as dictionary
+keys, are sorted independently.
+
+00:01:31.000 --> 00:01:34.670
+So the first one is sorted, and the
+only time the second one is looked
+
+00:01:34.670 --> 00:01:37.000
+at, like preferences
+is sorted first,
+
+00:01:37.000 --> 00:01:41.510
+the only time the second one, Ada in
+this example, is looked at is when
+
+00:01:41.510 --> 00:01:45.000
+there is multiple keys that
+have identical first values.
+
+00:01:45.000 --> 00:01:48.030
+And again, this can go up to, you
+know, four, five, six, seven, eight,
+
+00:01:48.030 --> 00:01:52.000
+nine, ten things, but you get
+to control the sort order.
+
+00:01:52.000 --> 00:01:56.000
+So Ada and preferences is very
+different than preferences and Ada.
+
+00:01:56.000 --> 00:02:02.830
+So again, just because I use a slash
+syntax to represent these, they're
+
+00:02:02.830 --> 00:02:07.000
+sorted based on
+independence of the slashes.
+
+00:02:07.000 --> 00:02:11.200
+OK, so remember, I had this thing
+where I said, look, if we could just
+
+00:02:11.200 --> 00:02:14.000
+use tuples, that'd be much closer.
+
+00:02:14.000 --> 00:02:17.540
+If we had a dictionary with tuples
+as keys and dictionaries as values,
+
+00:02:17.540 --> 00:02:19.000
+it kind of would be there.
+
+00:02:19.000 --> 00:02:23.640
+And if Python could keep these sorted
+in key value as we inserted, it'd
+
+00:02:23.640 --> 00:02:25.000
+be good, right?
+
+00:02:25.000 --> 00:02:28.440
+And so if we were to sort that, if
+we had this such a thing, I'm doing
+
+00:02:28.440 --> 00:02:31.000
+this with sorting on the for
+loop at the end of the thing.
+
+00:02:31.000 --> 00:02:36.000
+So you can see how the tuples get
+sorted. All the authors come first.
+
+00:02:36.000 --> 00:02:40.490
+But within author, Barb Oakley,
+Charles Severance is B and C. They're
+
+00:02:40.490 --> 00:02:42.000
+in alphabetical order.
+
+00:02:42.000 --> 00:02:47.220
+And again, you've got to realize
+that the top part that has the tuples
+
+00:02:47.220 --> 00:02:50.000
+is the right way to
+think about DNOKV.
+
+00:02:50.000 --> 00:02:56.710
+And the bottom part that has slashes
+is my convenience. OK, so there we
+
+00:02:56.710 --> 00:03:01.000
+go. But Python doesn't have
+key sorted dictionaries.
+
+00:03:01.000 --> 00:03:05.180
+So if we take a look at a classic
+SQL model, and like I said, we did
+
+00:03:05.180 --> 00:03:06.000
+this earlier in the course,
+
+00:03:06.000 --> 00:03:09.690
+where we take the vertical replication
+of things like the author has
+
+00:03:09.690 --> 00:03:11.000
+vertical replication
+
+00:03:11.000 --> 00:03:17.000
+and the language has
+vertical replication as well.
+
+00:03:17.000 --> 00:03:22.000
+We would pull the language and the
+author out into different tables.
+
+00:03:22.000 --> 00:03:26.720
+And so we would basically make the
+ISBN be the logical key and we would
+
+00:03:26.720 --> 00:03:29.000
+have some primary
+keys for each book.
+
+00:03:29.000 --> 00:03:32.410
+We would have a primary key for each
+language, a primary key for each
+
+00:03:32.410 --> 00:03:33.000
+author.
+
+00:03:33.000 --> 00:03:37.040
+And then we would have foreign keys
+in the book table that would point
+
+00:03:37.040 --> 00:03:39.000
+to the authors and languages.
+
+00:03:39.000 --> 00:03:42.590
+And so we would have no replication
+and we'd be using integers or maybe
+
+00:03:42.590 --> 00:03:46.000
+GUIDs. But GUIDs are just another
+sort of version of big integers.
+
+00:03:46.000 --> 00:03:48.000
+So that's a classic SQL model.
+
+00:03:48.000 --> 00:03:51.000
+And hopefully by this point in the
+course, that's like, yeah, of course,
+
+00:03:51.000 --> 00:03:53.000
+that's the way it's supposed to be.
+
+00:03:53.000 --> 00:03:56.000
+We don't get that.
+We got to translate this to DNOKV.
+
+00:03:56.000 --> 00:04:01.000
+So we're going to do logical
+keys and logical keys.
+
+00:04:01.000 --> 00:04:06.000
+We're going to declare that
+the real logical key is ISBN.
+
+00:04:06.000 --> 00:04:09.000
+We want to be able to go query
+all the books in the language.
+
+00:04:09.000 --> 00:04:12.000
+We want to clear all the books in
+the author, et cetera, et cetera.
+
+00:04:12.000 --> 00:04:15.000
+And we want to do this
+with secondary indexes.
+
+00:04:15.000 --> 00:04:20.510
+Remember, no foreign keys, no primary
+keys, no secondary indexes, just
+
+00:04:20.510 --> 00:04:23.000
+more logical keys.
+
+00:04:23.000 --> 00:04:28.546
+OK, so in DNOKV, for each query
+that we want to truly be efficient,
+
+00:04:28.546 --> 00:04:28.960
+we're
+
+00:04:28.960 --> 00:04:32.000
+going to use a different
+initial prefix.
+
+00:04:32.000 --> 00:04:36.230
+Think of this as almost like a table,
+but DNOKV can optimize this any
+
+00:04:36.230 --> 00:04:38.000
+way it wants using B-trees, right?
+
+00:04:38.000 --> 00:04:43.000
+Or B-trees or something even more
+sophisticated under the surface.
+
+00:04:43.000 --> 00:04:46.770
+We're going to assume that ISBN is
+the truly unique key that can look
+
+00:04:46.770 --> 00:04:49.000
+up and that secondary
+keys can have duplicates,
+
+00:04:49.000 --> 00:04:56.000
+which means that we can have lots
+of author Charles Severn's books.
+
+00:04:56.000 --> 00:05:03.280
+And so we're going to create the
+concept of a foreign logical key by
+
+00:05:03.280 --> 00:05:05.000
+adding, in this case, the ISBN,
+
+00:05:05.000 --> 00:05:09.505
+the unique logical key to all the
+secondary keys or secondary key
+
+00:05:09.505 --> 00:05:10.060
+indexes,
+
+00:05:10.060 --> 00:05:12.000
+however you want to do it.
+
+00:05:12.000 --> 00:05:15.000
+So if you look, we actually have
+the real content about the book.
+
+00:05:15.000 --> 00:05:20.000
+And we're putting that in /books/ISBN
+and then the number, right?
+
+00:05:20.000 --> 00:05:24.000
+And so that is kind
+of the real record.
+
+00:05:24.000 --> 00:05:30.700
+And we're going to create alternate
+indexes, books, title, introduction,
+
+00:05:30.700 --> 00:05:32.000
+networking.
+
+00:05:32.000 --> 00:05:35.000
+Now that is not
+guaranteed to be unique.
+
+00:05:35.000 --> 00:05:38.000
+Lots of people could write a book
+called Introduction to Networking.
+
+00:05:38.000 --> 00:05:41.090
+I could even write a second book
+called Introduction to Networking, but
+
+00:05:41.090 --> 00:05:42.000
+they would have different ISBNs.
+
+00:05:42.000 --> 00:05:46.810
+So what I'm going to do is I'm
+going to add to that logical key the
+
+00:05:46.810 --> 00:05:48.000
+actual ISBN.
+
+00:05:48.000 --> 00:05:52.640
+And because this is kind of like a
+foreign logical key, I don't really
+
+00:05:52.640 --> 00:05:55.000
+even need to put any data there.
+
+00:05:55.000 --> 00:05:58.000
+Some people would put the
+content all the places.
+
+00:05:58.000 --> 00:06:01.000
+But I'm going to say, how about we
+just keep the content one place?
+
+00:06:01.000 --> 00:06:05.240
+And then the open curly brace, closed
+curly brace is basically saying,
+
+00:06:05.240 --> 00:06:08.000
+look, this is really just an index.
+
+00:06:08.000 --> 00:06:13.000
+And I've got that value in there,
+the 978, yada, yada, it's in the key.
+
+00:06:13.000 --> 00:06:17.275
+And I can look at
+/books/title or I can look at
+
+00:06:17.275 --> 00:06:19.550
+/books/title/Introduction
+
+00:06:19.550 --> 00:06:21.000
+to Networking
+
+00:06:21.000 --> 00:06:26.980
+and get back usually one, but perhaps
+several, ISBNs with a single list
+
+00:06:26.980 --> 00:06:28.000
+operation.
+
+00:06:28.000 --> 00:06:33.300
+Same for author. So the books,
+author, Charles Severance is not
+
+00:06:33.300 --> 00:06:35.000
+guaranteed to be unique.
+
+00:06:35.000 --> 00:06:38.000
+And if you just do it,
+a set will override it.
+
+00:06:38.000 --> 00:06:41.660
+But if I say books, author, Charles
+Severance, and the ISBN, that's
+
+00:06:41.660 --> 00:06:43.000
+guaranteed to be unique.
+
+00:06:43.000 --> 00:06:46.000
+And that really is just
+kind of almost a redirect.
+
+00:06:46.000 --> 00:06:49.610
+I mean, someday, who knows, Dino
+may come up with this notion of a
+
+00:06:49.610 --> 00:06:51.000
+foreign logical key.
+
+00:06:51.000 --> 00:06:55.000
+I'm making it up right
+now as we go, OK?
+
+00:06:55.000 --> 00:06:57.000
+Same with books, language, English.
+
+00:06:57.000 --> 00:06:59.510
+I'm not sure how useful this is,
+but we could say, give me all the
+
+00:06:59.510 --> 00:07:02.000
+English books and we get all
+the ISBNs for the English books.
+
+00:07:02.000 --> 00:07:05.850
+So that's got an order by all built
+into it. It's got a where clause
+
+00:07:05.850 --> 00:07:09.000
+built into it, et cetera,
+et cetera, et cetera.
+
+00:07:09.000 --> 00:07:13.000
+So now you can do a KV list and
+recall this matches multiple records
+
+00:07:13.000 --> 00:07:15.000
+that have a key prefix.
+
+00:07:15.000 --> 00:07:19.000
+It doesn't do an exact match, meaning
+that we're looking for the prefix
+
+00:07:19.000 --> 00:07:22.000
+of books/authors/Charles Severance
+
+00:07:22.000 --> 00:07:24.000
+in this particular case.
+
+00:07:24.000 --> 00:07:27.000
+But if there is just a record called
+books/authors/Charles Severance,
+
+00:07:27.000 --> 00:07:28.000
+we're not going to see it.
+
+00:07:28.000 --> 00:07:32.170
+We're only going to see records that
+kind of live further down in the
+
+00:07:32.170 --> 00:07:35.000
+tree of keys than Charles Severance,
+
+00:07:35.000 --> 00:07:39.000
+which means we're going to get a
+list of things that are all the ISBNs
+
+00:07:39.000 --> 00:07:42.000
+of books written by
+Charles Severance.
+
+00:07:42.000 --> 00:07:46.340
+So we got them sorted, we got quick
+lookup, and away we go in this
+
+00:07:46.340 --> 00:07:53.000
+little trick of empty thing
+as kind of foreign key.
+
+00:07:53.000 --> 00:07:57.290
+Who knows if someone who knows more
+about DinoKV will tell me that's a
+
+00:07:57.290 --> 00:07:58.000
+dumb idea.
+
+00:07:58.000 --> 00:08:02.120
+It's just the idea I came up with.
+This whole thing is a bit of an
+
+00:08:02.120 --> 00:08:02.620
+emergent
+
+00:08:02.620 --> 00:08:03.000
+idea
+
+00:08:03.000 --> 00:08:06.710
+and I'd be curious what you think
+about whether or not that's a great
+
+00:08:06.710 --> 00:08:08.000
+idea or a dumb idea.
+
+00:08:08.000 --> 00:08:13.000
+Well, a great idea or an
+idea that could be improved.
+
+00:08:13.000 --> 00:08:18.960
+So if we look and we do this in KV
+admin, we're going to store a book
+
+00:08:18.960 --> 00:08:20.000
+under the ISBN
+
+00:08:20.000 --> 00:08:24.000
+and put the content under the ISBN,
+and then we're going to do a set.
+
+00:08:24.000 --> 00:08:27.450
+And if you look at my KV admin, it's
+got this third parameter that you
+
+00:08:27.450 --> 00:08:32.000
+can have. It's got no spaces,
+a little bit of JSON there.
+
+00:08:32.000 --> 00:08:35.190
+So I'm going to set books, title,
+introduction, and networking, and I
+
+00:08:35.190 --> 00:08:36.000
+need to get rid of the spaces.
+
+00:08:36.000 --> 00:08:39.780
+And so that's where the underscores
+come in. And the ISBN, and that's
+
+00:08:39.780 --> 00:08:44.000
+kind of my logical foreign key,
+foreign logical key maybe.
+
+00:08:44.000 --> 00:08:48.440
+And then books author Charles Severance
+in the ISBN and books language
+
+00:08:48.440 --> 00:08:51.000
+English in the ISBN
+and all curly braces.
+
+00:08:51.000 --> 00:08:57.000
+And now I can ask, show me all the
+books written by Charles Severance.
+
+00:08:57.000 --> 00:09:01.010
+Now, this retrieves not the books,
+but you'll notice because you get
+
+00:09:01.010 --> 00:09:03.000
+the key and the value from list.
+
+00:09:03.000 --> 00:09:08.220
+The actual data I'm interested in
+is sitting there as the fourth entry
+
+00:09:08.220 --> 00:09:09.000
+of the key,
+
+00:09:09.000 --> 00:09:15.830
+which means I can then go do a get
+slash books slash ISBN slash 97815,
+
+00:09:15.830 --> 00:09:17.000
+et cetera.
+
+00:09:17.000 --> 00:09:20.000
+So we're going to play with this a
+little bit more and explore all this,
+
+00:09:20.000 --> 00:09:23.530
+the CRUD client and server and
+look at code that's inside the CRUD
+
+00:09:23.530 --> 00:09:27.000
+client and the CRUD server
+in the code walkthrough.
+
+00:09:27.000 --> 00:09:33.200
+So I hope that this has been a
+useful exploration of one way of
+
+00:09:33.200 --> 00:09:37.000
+creating sort of foreign
+keys in a key value store
+
+00:09:37.000 --> 00:09:41.000
+that is backable by Beatrice. I'd
+be curious what you think about it.
+
+00:09:41.000 --> 00:09:44.860
+And I'll also be curious if Dino comes
+up with best practices or if Dino
+
+00:09:44.860 --> 00:09:50.000
+codifies this. And it could, right?
+
+00:09:50.000 --> 00:09:53.160
+Because right now, if you use my
+foreign key, you've got to do a get of
+
+00:09:53.160 --> 00:09:55.000
+the foreign key,
+foreign logical key.
+
+00:09:55.000 --> 00:09:57.430
+Then you've got to look at the
+foreign logical key and then grab the
+
+00:09:57.430 --> 00:09:58.000
+other one.
+
+00:09:58.000 --> 00:10:01.070
+You could actually just do this
+in the server. And I could make my
+
+00:10:01.070 --> 00:10:05.000
+little server do foreign key,
+walk the foreign keys.
+
+00:10:05.000 --> 00:10:08.880
+I'm not going to do that for now.
+I'm really curious if this is even a
+
+00:10:08.880 --> 00:10:10.000
+good idea at all.
+
+00:10:10.000 --> 00:10:13.070
+But it's really a good idea from
+the point of view of holy mackerel,
+
+00:10:13.070 --> 00:10:14.000
+all we have is logical keys.
+
+00:10:14.000 --> 00:10:18.200
+What are we going to do about it?
+OK, hope this helps. Hope this made
+
+00:10:18.200 --> 00:10:19.000
+you think.
+
+00:10:19.000 --> 00:10:24.980
+And hope that you enjoy the
+assignments that we've created for this
+
+00:10:24.980 --> 00:10:27.000
+particular module. Cheers.
+
+00:10:35.000 --> 00:10:37.420
+(jazz music)

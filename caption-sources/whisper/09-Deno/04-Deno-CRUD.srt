@@ -1,0 +1,1011 @@
+1
+00:00:00,000 --> 00:00:04,480
+So now I want to talk a little
+bit about the Python code and its
+
+2
+00:00:04,480 --> 00:00:05,840
+corresponding server code
+
+3
+00:00:05,840 --> 00:00:11,380
+that I called kvadmin.py that we're
+going to use to kind of code the
+
+4
+00:00:11,380 --> 00:00:12,640
+closest bit of code that we're
+
+5
+00:00:12,640 --> 00:00:16,170
+going to do to be reading and
+writing this database. Now here's the
+
+6
+00:00:16,170 --> 00:00:17,280
+thing that leads me
+
+7
+00:00:17,280 --> 00:00:25,080
+to this kvadmin. There is no pgAdmin,
+no dbeaver, no phpMyAdmin. There
+
+8
+00:00:25,080 --> 00:00:27,280
+is not a built-in. Again,
+
+9
+00:00:27,280 --> 00:00:30,570
+I don't understand why. This probably
+will change in a week. They'll
+
+10
+00:00:30,570 --> 00:00:32,320
+release one. But for now,
+
+11
+00:00:32,320 --> 00:00:36,980
+as of this recording, there is no
+administration tool except a way to
+
+12
+00:00:36,980 --> 00:00:38,240
+read that data. That's it.
+
+13
+00:00:38,240 --> 00:00:45,050
+There's no command line tool like pg
+or MySQL. And all you can do is go
+
+14
+00:00:45,050 --> 00:00:47,120
+into your kv dashboard
+
+15
+00:00:47,120 --> 00:00:50,900
+and look at the data. You can't
+insert data. You can't delete data. It
+
+16
+00:00:50,900 --> 00:00:52,080
+would be so easy for them
+
+17
+00:00:52,080 --> 00:00:56,150
+to write this. And it turns out that
+over, you know, there's a Deno 1
+
+18
+00:00:56,150 --> 00:00:59,360
+and a Deno 2, people started
+
+19
+00:00:59,360 --> 00:01:02,700
+writing admin tools because it's
+just a reasonable thing to do. But
+
+20
+00:01:02,700 --> 00:01:04,080
+then, you know, it changed so
+
+21
+00:01:04,080 --> 00:01:08,430
+much between 1 and 2 that all those
+admin tools were stranded. And
+
+22
+00:01:08,430 --> 00:01:10,240
+people just are waiting for
+
+23
+00:01:10,240 --> 00:01:13,300
+Deno to do it. And by the time you're
+doing this, you maybe will just
+
+24
+00:01:13,300 --> 00:01:14,240
+use a Deno admin tool,
+
+25
+00:01:14,240 --> 00:01:18,990
+which is great. I just hope Deno
+puts it into Deno rather than us
+
+26
+00:01:18,990 --> 00:01:20,880
+having to go download another
+
+27
+00:01:20,880 --> 00:01:25,510
+dependency. That's not the Deno way.
+The Deno way is the basic stuff
+
+28
+00:01:25,510 --> 00:01:27,440
+should be in Deno. So let's
+
+29
+00:01:27,440 --> 00:01:32,660
+hope that Deno builds a simple
+admin tool and renders this sort of
+
+30
+00:01:32,660 --> 00:01:34,800
+obsolete except as a programming
+
+31
+00:01:34,800 --> 00:01:41,410
+exercise. And I love to build these
+little admin tools in a way to show
+
+32
+00:01:41,410 --> 00:01:43,280
+how, you know, so I can,
+
+33
+00:01:43,280 --> 00:01:46,670
+you know, write an end-to-end piece
+of code. So what we're going to do
+
+34
+00:01:46,670 --> 00:01:47,920
+is we're going to,
+
+35
+00:01:47,920 --> 00:01:50,570
+there are a piece of Python code
+that's going to run on your computer
+
+36
+00:01:50,570 --> 00:01:51,840
+that's going to log in to
+
+37
+00:01:51,840 --> 00:01:56,540
+the Deno KV and send web services
+back and forth. So the actual admin
+
+38
+00:01:56,540 --> 00:01:59,680
+tool is a Python bit of code
+
+39
+00:01:59,680 --> 00:02:03,390
+and the Deno KV is some JavaScript
+code that receives web services with
+
+40
+00:02:03,390 --> 00:02:05,040
+a token that receives
+
+41
+00:02:05,040 --> 00:02:11,981
+web services and reads and writes
+the Deno KV. There are some Python
+
+42
+00:02:11,981 --> 00:02:12,390
+Deno
+
+43
+00:02:12,390 --> 00:02:14,080
+KV client libraries,
+
+44
+00:02:14,080 --> 00:02:17,876
+but they seem really hard to get
+started and so just what the heck.
+
+45
+00:02:17,876 --> 00:02:18,160
+Let's
+
+46
+00:02:18,160 --> 00:02:19,040
+write our own little
+
+47
+00:02:19,040 --> 00:02:22,340
+JavaScript. We can look at the
+JavaScript. Let's write our own little
+
+48
+00:02:22,340 --> 00:02:23,680
+Python. Let's write our own
+
+49
+00:02:23,680 --> 00:02:27,350
+little web service protocol and then
+let's just write it all and then
+
+50
+00:02:27,350 --> 00:02:28,720
+examine it all. So that's
+
+51
+00:02:28,720 --> 00:02:35,990
+what we're doing here. So we're going
+to write a Deno web server and I'm
+
+52
+00:02:35,990 --> 00:02:38,320
+going to use a framework
+
+53
+00:02:38,320 --> 00:02:42,000
+called Hono. There's a bunch of them.
+Deno has its own one called fresh.
+
+54
+00:02:42,000 --> 00:02:44,000
+I just looked at a bunch of
+
+55
+00:02:44,000 --> 00:02:48,980
+sample code and I thought this spoke
+to me better and so what Hono is
+
+56
+00:02:48,980 --> 00:02:51,440
+is Hono turns a generic Python
+
+57
+00:02:51,440 --> 00:02:57,380
+runtime into something that listens
+on a port and then routes requests
+
+58
+00:02:57,380 --> 00:03:00,640
+to controllers and so
+
+59
+00:03:00,640 --> 00:03:05,270
+we import from an online place
+Deno.Land. That's the official
+
+60
+00:03:05,270 --> 00:03:08,480
+dependency place.
+So we say const app
+
+61
+00:03:08,480 --> 00:03:13,180
+equals new Hono and that's creating
+a giant piece of software and
+
+62
+00:03:13,180 --> 00:03:15,280
+object that is the Hono server
+
+63
+00:03:15,280 --> 00:03:20,250
+and then we add routes to that.
+We're saying if we receive a get
+
+64
+00:03:20,250 --> 00:03:22,480
+request that has a prefix of slash
+
+65
+00:03:22,480 --> 00:03:27,200
+hello we're going to call a function
+that async open paren c close paren
+
+66
+00:03:27,200 --> 00:03:28,640
+that's short and the
+
+67
+00:03:28,640 --> 00:03:31,960
+little arrow in the curly brace
+that's short for like an anonymous
+
+68
+00:03:31,960 --> 00:03:33,840
+function passing in the parameter
+
+69
+00:03:33,840 --> 00:03:37,900
+c and so the code for that anonymous
+function passing in the parameter
+
+70
+00:03:37,900 --> 00:03:39,600
+c is inside the curly braces
+
+71
+00:03:39,600 --> 00:03:42,490
+and so we're just not even going
+to look at the incoming data we're
+
+72
+00:03:42,490 --> 00:03:43,760
+going to create a
+
+73
+00:03:43,760 --> 00:03:48,110
+JavaScript object answer colon
+world that's a key value inside of
+
+74
+00:03:48,110 --> 00:03:49,600
+JavaScript and then we're going to
+
+75
+00:03:49,600 --> 00:03:54,910
+send back a JSON response to the
+browser. Now we've registered that and
+
+76
+00:03:54,910 --> 00:03:56,080
+then to listen for
+
+77
+00:03:56,080 --> 00:04:02,450
+incoming requests we have to say
+deno.serve app.fetch and so away we go.
+
+78
+00:04:02,450 --> 00:04:04,560
+So once that's running
+
+79
+00:04:04,560 --> 00:04:10,672
+and I've got it running on
+hono.pgfree.com you can say https
+
+80
+00:04:10,672 --> 00:04:12,200
+hono.pgfree.com
+
+81
+00:04:12,200 --> 00:04:14,240
+slash hello and it will
+
+82
+00:04:14,240 --> 00:04:18,150
+run that code probably take a while
+for it to start because you know
+
+83
+00:04:18,150 --> 00:04:18,380
+it's
+
+84
+00:04:18,380 --> 00:04:19,440
+I'm using the free
+
+85
+00:04:19,440 --> 00:04:24,900
+one there for hono.pgfree.com that's
+a deno application you say hello
+
+86
+00:04:24,900 --> 00:04:26,240
+and it says world
+
+87
+00:04:26,240 --> 00:04:31,890
+in JSON now just here you see it the
+technical difference between JSON
+
+88
+00:04:31,890 --> 00:04:33,920
+and JavaScript objects
+
+89
+00:04:33,920 --> 00:04:38,560
+in const result equals answer world
+you'll notice that answer does not
+
+90
+00:04:38,560 --> 00:04:39,840
+have double quotes in it but
+
+91
+00:04:39,840 --> 00:04:45,160
+if you look at the response from
+the hono.pgfree.com the quote answer
+
+92
+00:04:45,160 --> 00:04:48,400
+quote is the key and so JSON is a
+
+93
+00:04:48,400 --> 00:04:53,120
+kind of subset of JavaScript objects
+where the keys are supposed to be
+
+94
+00:04:53,120 --> 00:04:55,440
+explicit strings not
+
+95
+00:04:55,440 --> 00:04:59,680
+just kind of unstringified text
+so that's the difference between
+
+96
+00:04:59,680 --> 00:05:02,160
+JavaScript objects and JSON.
+
+97
+00:05:02,160 --> 00:05:07,880
+Now let's jump into our client code
+this kvadmin.py you run kvadmin.py
+
+98
+00:05:07,880 --> 00:05:09,600
+on your computer whether it's a
+
+99
+00:05:09,600 --> 00:05:13,580
+Windows or Mac or and you've got
+instructions install instructions and
+
+100
+00:05:13,580 --> 00:05:14,880
+a walkthrough for this
+
+101
+00:05:16,160 --> 00:05:21,530
+you run it and then it's just a
+series of commands like pg so samples
+
+102
+00:05:21,530 --> 00:05:23,120
+is a way to dump out some sample
+
+103
+00:05:23,120 --> 00:05:28,540
+JSON so you don't have to do it all
+the time it has a set command and
+
+104
+00:05:28,540 --> 00:05:30,640
+and you give the set command
+
+105
+00:05:30,640 --> 00:05:35,610
+the key in my little slash syntax
+it's really a JavaScript array that's
+
+106
+00:05:35,610 --> 00:05:37,040
+first one is book second
+
+107
+00:05:37,040 --> 00:05:40,820
+one's hamlet it's easiest for parsing
+and you got to put it on a web
+
+108
+00:05:40,820 --> 00:05:42,480
+service request and so we might
+
+109
+00:05:42,480 --> 00:05:45,780
+as well just start with this kind
+of serialized version of this array
+
+110
+00:05:45,780 --> 00:05:46,880
+and then it asks well this
+
+111
+00:05:46,880 --> 00:05:51,120
+is going to be a POST request to a
+URL that includes some JSON which is
+
+112
+00:05:51,120 --> 00:05:52,400
+the key value pairs
+
+113
+00:05:52,400 --> 00:05:57,273
+that are inside of this JSON object
+the language is Old Anglican and
+
+114
+00:05:57,273 --> 00:05:57,560
+it's
+
+115
+00:05:57,560 --> 00:05:59,360
+William Shakespeare it's
+
+116
+00:05:59,360 --> 00:06:04,730
+Hamlet and we'll give it the ISBN
+of 42 and so that POST to that URL
+
+117
+00:06:04,730 --> 00:06:06,480
+that's shown with a token
+
+118
+00:06:07,040 --> 00:06:11,740
+and that token ensures that you have
+to know the security password in
+
+119
+00:06:11,740 --> 00:06:13,440
+order to store data and you
+
+120
+00:06:13,440 --> 00:06:17,080
+get back from that okay true and
+version timestamp and the version
+
+121
+00:06:17,080 --> 00:06:18,400
+timestamp again I'm not going to
+
+122
+00:06:18,400 --> 00:06:22,440
+go into that in too much detail but
+the version timestamp is part of
+
+123
+00:06:22,440 --> 00:06:24,160
+its eventual consistency
+
+124
+00:06:24,160 --> 00:06:28,800
+if two sets start racing then it
+uses the version timestamp to resolve
+
+125
+00:06:28,800 --> 00:06:30,960
+the sets which happen it has
+
+126
+00:06:30,960 --> 00:06:36,490
+to order those and one of them has
+to win so it's okay for two sets to
+
+127
+00:06:36,490 --> 00:06:38,800
+simultaneously race to an
+
+128
+00:06:38,800 --> 00:06:43,260
+eventual consistent database but one
+of them has to win you can't have
+
+129
+00:06:43,260 --> 00:06:44,480
+a situation where
+
+130
+00:06:44,480 --> 00:06:48,960
+after it's all settled down you are
+doing get from one server and it's
+
+131
+00:06:48,960 --> 00:06:49,920
+a different value than
+
+132
+00:06:49,920 --> 00:06:55,820
+the get from another server and so
+the version timestamp is telling you
+
+133
+00:06:55,820 --> 00:06:57,360
+which set won okay
+
+134
+00:06:59,200 --> 00:07:03,540
+you can do a get again with the
+book slash hamlet and that creates
+
+135
+00:07:03,540 --> 00:07:05,840
+another url slash kv slash get
+
+136
+00:07:05,840 --> 00:07:10,640
+slash book slash hamlet with a
+token and then it goes and retrieves
+
+137
+00:07:10,640 --> 00:07:12,320
+that json blob for you
+
+138
+00:07:12,320 --> 00:07:14,650
+and it gives you both the key and
+the value which you're going to see
+
+139
+00:07:14,650 --> 00:07:15,360
+we're going to make
+
+140
+00:07:15,360 --> 00:07:18,520
+good use of that and it also tells
+you the version timestamp and so
+
+141
+00:07:18,520 --> 00:07:20,000
+that would be a way for you to
+
+142
+00:07:20,000 --> 00:07:25,280
+check to see if the data you set into
+the database is the data that was
+
+143
+00:07:25,280 --> 00:07:26,480
+eventually there because you
+
+144
+00:07:26,480 --> 00:07:30,310
+could look at that version timestamp
+and say yep after it all settled
+
+145
+00:07:30,310 --> 00:07:32,560
+down i do a get and that's
+
+146
+00:07:32,560 --> 00:07:36,150
+the version the version timestamp
+is the one that i got when i did a
+
+147
+00:07:36,150 --> 00:07:37,600
+set so now let's talk about
+
+148
+00:07:37,600 --> 00:07:41,020
+what's going on in the server if
+you recall we already looked at a
+
+149
+00:07:41,020 --> 00:07:42,560
+really simple kv server so
+
+150
+00:07:42,560 --> 00:07:46,800
+we sort of know what hono is and we
+know about application route so we
+
+151
+00:07:46,800 --> 00:07:48,400
+know about dino dot serve
+
+152
+00:07:48,400 --> 00:07:52,660
+the next line const kv equals await
+dino dot open kv that's the magic
+
+153
+00:07:52,660 --> 00:07:54,240
+right that's the cool thing
+
+154
+00:07:54,240 --> 00:07:57,770
+that we're in an application whatever
+the name of our application is
+
+155
+00:07:57,770 --> 00:07:59,840
+like mine is called kv admin api
+
+156
+00:07:59,840 --> 00:08:03,600
+dot pg free.com but there's a database
+for it and i don't have to make
+
+157
+00:08:03,600 --> 00:08:05,040
+the database it's just always
+
+158
+00:08:05,040 --> 00:08:08,170
+there and i don't have to have security
+to connect to it because if i'm
+
+159
+00:08:08,170 --> 00:08:09,680
+in this application that's my
+
+160
+00:08:09,680 --> 00:08:15,100
+database wonderful so we just take
+a look at the routing it's app dot
+
+161
+00:08:15,100 --> 00:08:17,120
+get slash kv slash get and
+
+162
+00:08:17,120 --> 00:08:20,420
+then the rest of it is the key and
+the key is just a string and it's
+
+163
+00:08:20,420 --> 00:08:22,400
+going to call an async function
+
+164
+00:08:22,400 --> 00:08:26,830
+pass the request data in as c and
+we're going to check the token and
+
+165
+00:08:26,830 --> 00:08:28,640
+that's just looking for the
+
+166
+00:08:28,640 --> 00:08:32,970
+key whether it's 42 and whether it
+matches the code in check token and
+
+167
+00:08:32,970 --> 00:08:34,240
+the install instructions
+
+168
+00:08:34,240 --> 00:08:36,870
+tell you to mess with check token
+so that you can set your key to not
+
+169
+00:08:36,870 --> 00:08:38,560
+to be something other than 42
+
+170
+00:08:38,560 --> 00:08:44,160
+and the check token is going to
+throw an error an exception that will
+
+171
+00:08:44,160 --> 00:08:48,620
+give it 401 if the token is wrong to
+say you're not authorized so check
+
+172
+00:08:48,620 --> 00:08:49,760
+token either works and
+
+173
+00:08:49,760 --> 00:08:55,800
+comes back or it sends a 401 back to
+the browser or whatever is calling
+
+174
+00:08:55,800 --> 00:08:57,760
+it then it pulls the rest of
+
+175
+00:08:57,760 --> 00:09:02,450
+the path const c dot rec dot param
+key that is the rest of the path
+
+176
+00:09:02,450 --> 00:09:04,400
+which is slash books well it's
+
+177
+00:09:04,400 --> 00:09:10,050
+books slash hamlet and then i split
+that and then that becomes an array
+
+178
+00:09:10,050 --> 00:09:13,040
+which is a two and two entry
+
+179
+00:09:13,040 --> 00:09:16,570
+array with books and hamlet is the
+first two entries and then we're
+
+180
+00:09:16,570 --> 00:09:17,680
+going to do an await
+
+181
+00:09:19,040 --> 00:09:21,210
+because that's a time thing you're
+going to have to talk to the
+
+182
+00:09:21,210 --> 00:09:22,400
+database that's going to take a
+
+183
+00:09:22,400 --> 00:09:26,260
+jillionth of a second or something
+do a kvget of the split key which
+
+184
+00:09:26,260 --> 00:09:27,760
+turns it into that array
+
+185
+00:09:27,760 --> 00:09:33,120
+and then take the result and send it
+back to the browser in json so now
+
+186
+00:09:33,120 --> 00:09:35,200
+let's take a look at
+
+187
+00:09:35,200 --> 00:09:39,270
+what's equivalent to kind of the
+sql select which is list list slash
+
+188
+00:09:39,270 --> 00:09:41,440
+books now this is a prefix
+
+189
+00:09:41,440 --> 00:09:46,070
+so it's any key that starts with
+books now it doesn't give you the
+
+190
+00:09:46,070 --> 00:09:47,440
+exact key books but it's
+
+191
+00:09:47,440 --> 00:09:51,220
+slash book slash something and that
+turns into a simple web service
+
+192
+00:09:51,220 --> 00:09:53,840
+request kv slash list slash
+
+193
+00:09:53,840 --> 00:09:58,250
+books token equals 42 which we then
+send to the server and it retrieves
+
+194
+00:09:58,250 --> 00:09:59,600
+the book that we're looking
+
+195
+00:09:59,600 --> 00:10:03,450
+for which is the hamlet book now
+you'll notice the records now is an
+
+196
+00:10:03,450 --> 00:10:05,360
+array we only have one of them
+
+197
+00:10:05,360 --> 00:10:10,030
+but you could if you had a bunch of
+them you could have many many key
+
+198
+00:10:10,030 --> 00:10:12,080
+value pairs in this array
+
+199
+00:10:12,080 --> 00:10:15,440
+and then but it gives you back the
+key and the value because you don't
+
+200
+00:10:15,440 --> 00:10:17,040
+know what the key is
+
+201
+00:10:17,040 --> 00:10:20,100
+because you just said give me all
+the keys that start with books away
+
+202
+00:10:20,100 --> 00:10:21,040
+you go and you get the
+
+203
+00:10:21,040 --> 00:10:25,670
+time stamp but you also get this
+thing if you're doing paging like
+
+204
+00:10:25,670 --> 00:10:27,680
+limit a limit clause in sql
+
+205
+00:10:27,680 --> 00:10:30,980
+the cursor is sort of the limit
+clause and there is a limit clause for
+
+206
+00:10:30,980 --> 00:10:32,240
+this as well and if you want
+
+207
+00:10:32,240 --> 00:10:37,010
+to do repeated lists where you
+want to take 50 and next 50 next 50
+
+208
+00:10:37,010 --> 00:10:38,640
+there's a mechanism for that
+
+209
+00:10:38,640 --> 00:10:41,940
+and the cursor that you see there
+at the bottom that's what makes that
+
+210
+00:10:41,940 --> 00:10:45,200
+part work so just to finish
+
+211
+00:10:45,200 --> 00:10:49,250
+our crud up we can say delete slash
+book slash hamlet and we're going
+
+212
+00:10:49,250 --> 00:10:52,160
+to send a http delete request
+
+213
+00:10:52,160 --> 00:10:57,670
+which is like a get and a post and
+a put htp delete request to slash kv
+
+214
+00:10:57,670 --> 00:11:00,080
+slash delete books hamlet token
+
+215
+00:11:00,080 --> 00:11:04,850
+equals 42 and that will delete it
+we just get a status of 200 for that
+
+216
+00:11:04,850 --> 00:11:06,240
+that says i did it and then
+
+217
+00:11:06,240 --> 00:11:10,260
+if you do list slash books you
+will see that there are no records
+
+218
+00:11:10,260 --> 00:11:12,480
+anymore there's the records is an
+
+219
+00:11:12,480 --> 00:11:17,350
+empty array because we just got done
+deleting slash books slash hamlets
+
+220
+00:11:17,350 --> 00:11:18,720
+and so this is a real
+
+221
+00:11:18,720 --> 00:11:22,140
+quick overview i've got a code
+walkthrough that walks through both the
+
+222
+00:11:22,140 --> 00:11:24,160
+client and the server code
+
+223
+00:11:24,160 --> 00:11:28,220
+and we'll go through this in a lot
+more detail rather than just putting
+
+224
+00:11:28,220 --> 00:11:28,960
+it on slides
+
+225
+00:11:30,000 --> 00:11:43,760
+so i hope that you
+found this useful cheers

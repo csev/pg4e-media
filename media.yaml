@@ -5,6 +5,7 @@ course_hint: PostgreSQL for Everybody, PG4E, PostgreSQL, SQL, Deno, Deno KV, Dr.
 whisper_vocabulary: pg4e-whisper-vocabulary.txt
 captions_replacements: pg4e-captions-replacements.txt
 caption_cleanup: pg4e-caption-prompt.txt
+caption_precedence: rev, kaltura, ollama, whisper
 collection: PG4E
 course_root: /Users/csev/htdocs/pg4e
 media_root: /Users/csev/Desktop/teach/pg4e-media
@@ -30,6 +31,7 @@ entries:
     caption_media_size: 1410032526
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: 6c726cee0f3d13f2a59d3e079543edfebc8363881c77516633af5cbcf53e70d6
     ai_caption_sha256: db06c0d47ced7406a0e82b08246c4363fea268746ada8e47fa133fc1e245a912
     description_ai: |
       This lecture explores the fundamental differences between ACID and BASE database models, focusing on consistency, scalability, and the trade-offs involved in choosing between relational and non-relational databases. It discusses the importance of understanding database normalization, the evolution of database architecture, and the implications of eventual consistency in distributed systems.
@@ -49,6 +51,7 @@ entries:
     caption_media_size: 846210949
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: 8fcde3962a01f117e787d32b290858cb645eae9669afd14611b92a687d1c5545
     ai_caption_sha256: ab7a7321b52645a860b010cfafded95478754cf0ae15b01de7146e4ead4dbaed
     description_ai: |
       This video explores the trade-offs between ACID and BASE principles in database design, focusing on how vertical scaling, read replicas, multi-store architectures, and multi-tenancy impact database performance and scalability. It highlights the limitations of ACID databases in the face of growing data demands and the need for hybrid approaches to ensure both consistency and scalability.
@@ -68,6 +71,7 @@ entries:
     caption_media_size: 794930963
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: 5df27fd514f653bc112c12c9e7be26cd15f431bae1f288e32899a49217130eef
     ai_caption_sha256: 927306586cccba22e316cbff19725797a6c36fb71e2456520c2e2aa873f4198b
     description_ai: |
       This video explores the shift from traditional relational databases to NoSQL and cloud-based systems, focusing on how Google's early innovations influenced modern database architecture. It discusses the challenges of scaling, eventual consistency, and the open-sourcing of technologies like Google's search and container systems.
@@ -87,6 +91,7 @@ entries:
     caption_media_size: 1006080347
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: 474949463d3a39c4463b716cf5844a4a444e206941ff1a0e3d7697b5c1839046
     ai_caption_sha256: d09fca73fb20260d281d2dfd4fcc3336f81b28a8f4c8e06d229efc2f79bf279b
     description_ai: |
       This video explores how Google and Amazon designed their systems to handle massive scale, focusing on distributed computing, eventual consistency, and the use of commodity hardware. It discusses Google's search infrastructure, Gmail replication, and Amazon's AWS and DynamoDB, highlighting the shift from relational databases to scalable, distributed solutions.
@@ -106,6 +111,7 @@ entries:
     caption_media_size: 494423849
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: 61b1dc8e0de7d7799199a1c6670a2137229abe8b66ab4f0ce3bd0846254d6439
     ai_caption_sha256: 76fd366085cafca6d096461f140b102df097ec02123e43626d93bcf78749593e
     description_ai: |
       This video explores how second-generation cloud applications, like Facebook, handle complex data distribution and privacy issues. It discusses sharding, replication, and eventual consistency in databases, using Facebook as an example of a system that balances performance and data consistency across distributed servers.
@@ -125,6 +131,7 @@ entries:
     caption_media_size: 957265822
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: 9c3fcbc68d852327bffd57f80260a35fa2fd2d0c9c70de3c03119e59646ee6a3
     ai_caption_sha256: 8b33aae5ff573a6f0503591fe1e7be68c04bea02280d1f6a3a30cc499bd6f7bc
     description_ai: |
       This video explores the emergence of NoSQL databases, their characteristics, and how they contrast with traditional SQL databases. It discusses the shift towards document-based storage, the role of JSON, and the impact of NoSQL on cloud computing and application development. The video also covers the challenges and eventual maturation of NoSQL technologies.
@@ -144,6 +151,7 @@ entries:
     caption_media_size: 1348986476
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: ef215cd774de4b5e38975b99b4a46865cbc611eaafb6f60ee1c5fb8d119ac312
     ai_caption_sha256: 61f90ad9540f9ee8ae1c29b6b966b0277d7e6aa613bd67f5fc72ba9611a10ec8
     description_ai: |
       This video explores the evolution of database systems, from NoSQL to ACID-based solutions, highlighting how PostgreSQL has adapted to modern demands. It discusses the rise of BASE semantics, the role of JSON in databases, and the integration of ACID and BASE features in PostgreSQL. The video also covers real-world applications like Amazon Redshift and the benefits of using PostgreSQL for both ACID and BASE-style operations.
@@ -163,6 +171,7 @@ entries:
     caption_media_size: 1035030524
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: f58ccca85cdb1951f0b5c8529e84742c1f4cdcc3f12a56606a5b112c597505d3
     ai_caption_sha256: da3acdd5288a2ade80dc23ac7846f22bc34fc30a4ab70523e306215017c88d82
     description_ai: |
       This lecture explores the origins of Deno, its relationship to Node.js, and its role in modern web development. It highlights the features of Deno KV, a built-in key-value store, and how it fits into a distributed architecture, alongside the benefits of using Deno for building scalable applications.
@@ -182,6 +191,7 @@ entries:
     caption_media_size: 561920465
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: b8bf60462e31a4b6bd68977d64443f07cc031a0b6c043ab0a435e9e76be20e4f
     ai_caption_sha256: 8b939a68cc638bfd11e9c803bd608464c6cc17bc69ad2317320bced0de3692d8
     description_ai: |
       This video explores the Deno KV database architecture, focusing on its relationship with B-tree structures and eventual consistency. It compares NoSQL features with SQL concepts, explaining how Deno KV organizes data with logical keys, hierarchical structures, and how B-trees are used for indexing in PostgreSQL. The discussion also touches on distributed systems, redundancy, and the use of ULID for sorted identifiers.
@@ -201,6 +211,7 @@ entries:
     caption_media_size: 222606363
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: 42600b3653048c7803b1b042bab61fd071ac63718eea5e1e78640684feb1993e
     ai_caption_sha256: d25ea0ba9824645c0a9105968ae8f03bcda792f376666ddeda8b1b2b4636c3b2
     description_ai: |
       This video compares Python and JavaScript, focusing on their syntax, data structures, and differences in control flow. It highlights how Python and JavaScript handle objects, arrays, and loops, while also discussing the influence of C and the role of indentation in each language.
@@ -220,6 +231,7 @@ entries:
     caption_media_size: 459919606
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: b5dd55ea65bad0b7e8ce8d6d094611dc6dcbd2347b5bc7eaa9211f9d0831fbeb
     ai_caption_sha256: 1b8c0426b9481be5957d81d15b1879a9ca991230dc2b31c659c584432aededaf
     description_ai: |
       This video demonstrates how to create a custom admin tool for Deno KV using Python and JavaScript. The tool allows reading and writing data to Deno KV, which is essential since there is no built-in administration tool for Deno KV. The video covers both client and server code, including setting up a Deno web server with Hono and handling HTTP requests to interact with Deno KV.
@@ -239,6 +251,7 @@ entries:
     caption_media_size: 533764156
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: f74637a007e4026478c22531821d93bbb09c4041a01b3a03b8510a0036e14618
     ai_caption_sha256: aed9f7109f5ba5ad6136da6d876be1c877049f7cb2809614c0f736d1bef348de
     description_ai: |
       This video explores how to design data models in Deno KV without traditional SQL features like primary keys and foreign keys. It explains the use of hierarchical logical keys and secondary indexes to simulate relational database concepts in a key-value store environment.
@@ -258,6 +271,7 @@ entries:
     caption_media_size: 156471823
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: b7ba7c472f66e2148df54e4ef46dd777befbaf9ecc256d50536cacc4bf9e0b7c
     ai_caption_sha256: 0b70a1b20b0844b16e0079f501a947847d89a9e76edee0e0afd83759de1cf360
     description_ai: |
       This video walks through the installation process of Deno KV Admin, a Python application that interacts with a JavaScript app on Deno Deploy. It covers setting up a Deno Deploy account, creating a playground, deploying code, and using the KV Admin to manage data storage.
@@ -277,6 +291,7 @@ entries:
     caption_media_size: 351108425
     caption_at: 2026-12-25
     caption_by: whisper
+    whisper_caption_sha256: a88e35d63de3a79d2af95bc1e6a96407cb6e334a2fe3bc82ee4099fc0e0f8df1
     ai_caption_sha256: 03cbd0b87df1c76221bd4e18b909769056a744f9f17c3d6140ed3ca2388f30c7
     description_ai: |
       This video walks through the creation of a KV Admin tool that allows users to interact with Deno KV using a command-line interface. The tool is built using Python and JavaScript, and it demonstrates how to perform key-value operations such as set, get, delete, and list on a Deno KV instance.

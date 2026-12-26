@@ -1,0 +1,1114 @@
+1
+00:00:00,000 --> 00:00:03,180
+So now we're gonna talk about how
+sort of some of these early cloud
+
+2
+00:00:03,180 --> 00:00:06,940
+experiments turned into
+sort of the NoSQL movement.
+
+3
+00:00:06,940 --> 00:00:11,800
+So the base style databases
+is you got a fast network,
+
+4
+00:00:11,800 --> 00:00:15,640
+you distribute it as wide as possible,
+you don't have any central locks,
+
+5
+00:00:15,640 --> 00:00:20,680
+you have lots of fast, low-memory
+CPUs, lots of disk drives.
+
+6
+00:00:20,680 --> 00:00:24,200
+Not necessarily per CPU, but lots
+of disk drives because you have lots
+
+7
+00:00:24,200 --> 00:00:25,040
+of CPUs.
+
+8
+00:00:26,160 --> 00:00:30,960
+You basically use data sharding and
+the indexes are more about figuring
+
+9
+00:00:30,960 --> 00:00:32,880
+things where things are at.
+
+10
+00:00:32,880 --> 00:00:35,560
+You end up with documents,
+not rows and columns.
+
+11
+00:00:35,560 --> 00:00:40,520
+Things like the friend list is just
+a document that the friends, right?
+
+12
+00:00:40,520 --> 00:00:45,320
+And another thing you do is instead
+of like coming up with a schema of
+
+13
+00:00:45,320 --> 00:00:48,480
+exactly what your application wants
+to do that has rows and columns in
+
+14
+00:00:48,480 --> 00:00:49,800
+one database,
+
+15
+00:00:49,800 --> 00:00:52,230
+you're just like it's kind of a
+document and there's some key value
+
+16
+00:00:52,230 --> 00:00:55,640
+pairs. And if like on a Tuesday I
+wanna add another key value pair,
+
+17
+00:00:55,640 --> 00:00:58,240
+you got a kind of nice migration,
+you just add another column.
+
+18
+00:00:58,240 --> 00:00:59,560
+It's as if you had a schema, but
+
+19
+00:00:59,560 --> 00:01:02,950
+you could change it any time by just
+inserting into a column that didn't
+
+20
+00:01:02,950 --> 00:01:05,720
+exist. And then they're
+all text, right?
+
+21
+00:01:05,720 --> 00:01:08,200
+And a way to think about
+this is it's schema on read.
+
+22
+00:01:08,200 --> 00:01:13,090
+You just write the document and then
+you can sort of read the document
+
+23
+00:01:13,090 --> 00:01:13,160
+and
+
+24
+00:01:13,160 --> 00:01:16,110
+look for values that you expect to
+be, key value pairs that you expect
+
+25
+00:01:16,110 --> 00:01:16,720
+to be there.
+
+26
+00:01:16,720 --> 00:01:21,960
+So that's kind of like this next
+generation, no SQL, no schema.
+
+27
+00:01:21,960 --> 00:01:26,090
+But there is a schema, as we'll see
+when we play with these kinds of
+
+28
+00:01:26,090 --> 00:01:26,760
+things.
+
+29
+00:01:26,760 --> 00:01:30,040
+We'll see that there are schemas,
+but they're kind of late schemas.
+
+30
+00:01:30,040 --> 00:01:31,200
+They're not early schemas.
+
+31
+00:01:31,200 --> 00:01:35,680
+When we're doing an acid, we must
+have the schema from the beginning and
+
+32
+00:01:35,680 --> 00:01:37,320
+you gotta be real
+careful as you evolve it.
+
+33
+00:01:37,320 --> 00:01:42,240
+Another trend that was happening
+during this time is JSON.
+
+34
+00:01:42,240 --> 00:01:45,200
+And we talked about JSON,
+JSON's really awesome.
+
+35
+00:01:45,200 --> 00:01:48,080
+It's a great way to just
+represent key value pairs.
+
+36
+00:01:48,080 --> 00:01:49,920
+It just is wonderful.
+
+37
+00:01:49,920 --> 00:01:52,200
+There's fast parsers
+in every language.
+
+38
+00:01:52,200 --> 00:01:54,440
+And again, I've never built one, but
+
+39
+00:01:54,440 --> 00:01:59,080
+just imagine how awesome you could
+compress JSON if you really wanted
+
+40
+00:01:59,080 --> 00:01:59,560
+to.
+
+41
+00:01:59,560 --> 00:02:03,840
+And one thing about databases that
+it loves to do is squeeze stuff into
+
+42
+00:02:03,840 --> 00:02:07,040
+less memory so you can
+cache more and everything.
+
+43
+00:02:07,040 --> 00:02:11,520
+And so just imagine like the keys
+of JSON becoming just numbers.
+
+44
+00:02:11,520 --> 00:02:13,320
+It's really cool.
+
+45
+00:02:13,320 --> 00:02:17,240
+Compress it, save storage, save data
+transfer, everything, just awesome.
+
+46
+00:02:17,240 --> 00:02:21,560
+A JSON is a cool format, it seems
+simple in the beginning, but
+
+47
+00:02:21,560 --> 00:02:24,340
+then you realize a JSON has touched
+everything and it's really a
+
+48
+00:02:24,340 --> 00:02:29,320
+beautiful thing. So in this
+timeframe, a series of open source
+
+49
+00:02:29,320 --> 00:02:34,350
+NoSQL databases started to come out,
+a thing called CouchDB, which was
+
+50
+00:02:34,350 --> 00:02:37,280
+funny. A cluster of
+unreliable commodity hardware,
+
+51
+00:02:37,280 --> 00:02:38,960
+which is exactly what I
+was talking about, right?
+
+52
+00:02:38,960 --> 00:02:46,800
+MongoDB often came out along with a
+node system which had JSON storage
+
+53
+00:02:46,800 --> 00:02:51,320
+and it was, as we moved more of
+the application into JavaScript and
+
+54
+00:02:51,320 --> 00:02:55,280
+started using Ajax and JSON
+and even then microservices,
+
+55
+00:02:55,280 --> 00:02:59,880
+the MongoDB was really sort of
+very much part of that movement.
+
+56
+00:02:59,880 --> 00:03:04,600
+Cassandra is the Facebook engineers
+who figured out how they built
+
+57
+00:03:04,600 --> 00:03:05,240
+Facebook and
+
+58
+00:03:05,240 --> 00:03:09,320
+they kind of built some open source
+like Facebook like capabilities.
+
+59
+00:03:09,320 --> 00:03:10,680
+And there's like Apache Hadoop,
+
+60
+00:03:10,680 --> 00:03:13,960
+these are open source
+solutions in this NoSQL space.
+
+61
+00:03:13,960 --> 00:03:18,320
+And then Elasticsearch,
+Elasticsearch came from
+
+62
+00:03:18,320 --> 00:03:21,000
+really trying to
+replicate Google search.
+
+63
+00:03:21,000 --> 00:03:25,680
+It's less trying to be a database,
+although in later years folks are
+
+64
+00:03:25,680 --> 00:03:26,680
+like,
+
+65
+00:03:26,680 --> 00:03:31,520
+I can use this as a NoSQL database
+and its indexing ability is superior.
+
+66
+00:03:31,520 --> 00:03:35,560
+So it was using indexing
+technology because in a way,
+
+67
+00:03:35,560 --> 00:03:41,400
+a lot of NoSQL databases are a
+relatively simplistic document store
+
+68
+00:03:41,400 --> 00:03:45,400
+layered with a really powerful
+searching capability and inverse index.
+
+69
+00:03:45,400 --> 00:03:48,960
+And all the stuff we've talked about
+except just specialize on that,
+
+70
+00:03:48,960 --> 00:03:52,120
+like there is no regular index,
+there's only inverted indexes and
+
+71
+00:03:52,120 --> 00:03:53,800
+we're gonna do that really well.
+
+72
+00:03:53,800 --> 00:03:55,840
+And now you're kind
+of like Google, right?
+
+73
+00:03:55,840 --> 00:03:59,280
+Google search is just a
+really awesome inverted index.
+
+74
+00:03:59,280 --> 00:04:02,440
+But all the engineering in Google
+is not how to store the documents,
+
+75
+00:04:02,440 --> 00:04:05,000
+it's how to build,
+maintain, understand and
+
+76
+00:04:05,000 --> 00:04:08,600
+make good use in a scalable
+way of the inverted index.
+
+77
+00:04:08,600 --> 00:04:12,080
+So there's a whole bunch of
+these NoSQLs that come out.
+
+78
+00:04:12,080 --> 00:04:14,200
+There's also a bunch of
+software as a service.
+
+79
+00:04:14,200 --> 00:04:18,640
+And this is a really interesting
+trend that, in a sense,
+
+80
+00:04:18,640 --> 00:04:21,560
+you use DynamoDB that
+comes from Amazon.
+
+81
+00:04:21,560 --> 00:04:23,400
+We don't even know how it works.
+
+82
+00:04:23,400 --> 00:04:26,240
+It is the stuff that
+Amazon uses for itself, so
+
+83
+00:04:26,240 --> 00:04:28,480
+they're eating their
+own dog food as it were.
+
+84
+00:04:28,480 --> 00:04:32,360
+But what's cool is instead of
+you having to install MongoDB and
+
+85
+00:04:32,360 --> 00:04:36,720
+hire a person making $150,000
+to run your NongoDB cluster,
+
+86
+00:04:36,720 --> 00:04:41,080
+you just use DynamoDB and
+pay $10,000 a month for
+
+87
+00:04:41,080 --> 00:04:45,200
+the amount of bandwidth you're
+pulling in and out of your DynamoDB.
+
+88
+00:04:45,200 --> 00:04:48,120
+It seems expensive to pay $10,000
+a month for a database, but
+
+89
+00:04:48,120 --> 00:04:52,280
+if the option is to pay $150,000 for
+a software developer, and frankly,
+
+90
+00:04:52,280 --> 00:04:54,760
+you need two or three of them if
+you're really gonna be serious about
+
+91
+00:04:54,760 --> 00:04:57,600
+it, and that's gonna be half a million
+dollars to have enough software
+
+92
+00:04:57,600 --> 00:04:58,480
+developers
+
+93
+00:04:58,480 --> 00:05:02,640
+to really run Mongo well, Amazon
+starts to look like a super bargain.
+
+94
+00:05:02,640 --> 00:05:06,680
+Google had Bigtable, I used
+Bigtable when I used App Engine.
+
+95
+00:05:06,680 --> 00:05:09,640
+I've actually used DynamoDB,
+found it a little bit slow, so
+
+96
+00:05:09,640 --> 00:05:13,160
+I just used ElastiCache instead,
+I used it and I stopped using it.
+
+97
+00:05:13,160 --> 00:05:19,520
+Google Bigtable, I used that, and
+I went through a heavy App Engine
+
+98
+00:05:19,520 --> 00:05:20,920
+phase in 2008,
+
+99
+00:05:20,920 --> 00:05:24,640
+2009, I wrote a book on Google
+App Engine, I used Bigtable.
+
+100
+00:05:24,640 --> 00:05:28,770
+You could see how Bigtable could
+be used to build a Gmail-like
+
+101
+00:05:28,770 --> 00:05:29,880
+application or
+
+102
+00:05:29,880 --> 00:05:34,080
+to build a web crawler, but not
+necessarily any other applications.
+
+103
+00:05:34,080 --> 00:05:38,840
+And I kinda had my time with Bigtable
+and kinda walked away from it.
+
+104
+00:05:38,840 --> 00:05:43,480
+I was frustrated with Google's
+and Amazon, frankly, DynamoDB.
+
+105
+00:05:43,480 --> 00:05:48,080
+I could not do performance
+analysis cuz it was too magical.
+
+106
+00:05:48,080 --> 00:05:49,480
+Now, that doesn't mean
+you shouldn't do it.
+
+107
+00:05:49,480 --> 00:05:53,760
+And I know plenty of people that
+have good experience with DynamoDB,
+
+108
+00:05:53,760 --> 00:05:56,120
+don't know so many people
+that use Bigtable heavily.
+
+109
+00:05:56,120 --> 00:06:00,360
+And as your Microsoft is always
+catching up, always catching up.
+
+110
+00:06:00,360 --> 00:06:03,160
+But that doesn't mean
+that Microsoft is bad,
+
+111
+00:06:03,160 --> 00:06:04,640
+it just means they're catching up.
+
+112
+00:06:04,640 --> 00:06:06,910
+One advantage of coming late to
+the party is that you know what
+
+113
+00:06:06,910 --> 00:06:07,760
+everybody else did,
+
+114
+00:06:07,760 --> 00:06:10,430
+you can look at the open source stuff,
+and you can save yourself a lot
+
+115
+00:06:10,430 --> 00:06:16,960
+of time. So, of course, Facebook
+is jillions of dollars, right?
+
+116
+00:06:16,960 --> 00:06:21,400
+And so, every startup decided that
+the way to make money was to build
+
+117
+00:06:21,400 --> 00:06:25,640
+a single cloud scale, truly second
+generation cloud scale application,
+
+118
+00:06:25,640 --> 00:06:27,360
+and just make money.
+
+119
+00:06:27,360 --> 00:06:31,680
+Cuz that was what Facebook did,
+and YouTube did, and Google did, and
+
+120
+00:06:31,680 --> 00:06:33,600
+I wanna be like them.
+
+121
+00:06:33,600 --> 00:06:37,960
+And so, there's a number of trends
+that were happening during this time,
+
+122
+00:06:37,960 --> 00:06:42,780
+the emergence of client-side
+applications, which are JavaScript,
+
+123
+00:06:42,780 --> 00:06:47,160
+Backbone, Angular, React, and View,
+just each one is sexy for two to
+
+124
+00:06:47,160 --> 00:06:47,720
+three years.
+
+125
+00:06:47,720 --> 00:06:50,760
+And then there's a new one that
+comes out, breaks all that stuff.
+
+126
+00:06:50,760 --> 00:06:54,480
+And they go like, that thing that
+was cool last year is not cool,
+
+127
+00:06:54,480 --> 00:06:56,080
+this is my cool thing now.
+
+128
+00:06:56,080 --> 00:06:57,640
+Which is cool, it's evolving.
+
+129
+00:06:57,640 --> 00:07:00,360
+And frankly, I think there's a
+technology that's gonna wipe them all
+
+130
+00:07:00,360 --> 00:07:01,560
+out called Web Components.
+
+131
+00:07:01,560 --> 00:07:04,760
+I hope to see one of these days that
+we don't talk about those anymore,
+
+132
+00:07:04,760 --> 00:07:07,160
+and we just use the
+browser-based Web Components.
+
+133
+00:07:07,160 --> 00:07:11,010
+But that's a slow process, to take
+all the cool stuff of Backbone,
+
+134
+00:07:11,010 --> 00:07:13,520
+Angular, React, and View, and
+sneak it into the browser itself.
+
+135
+00:07:13,520 --> 00:07:17,400
+Also, the emergence of Node.js,
+which is JavaScript in the server,
+
+136
+00:07:17,400 --> 00:07:20,320
+which allowed people to learn
+the JavaScript of the client and
+
+137
+00:07:20,320 --> 00:07:21,480
+JavaScript in the server.
+
+138
+00:07:21,480 --> 00:07:24,480
+And certainly, the JSON exchange
+and Ajax was all happening.
+
+139
+00:07:24,480 --> 00:07:29,520
+And then you just pick an OSQL
+database, like MongoDB and Node,
+
+140
+00:07:29,520 --> 00:07:30,880
+and away you go.
+
+141
+00:07:30,880 --> 00:07:33,240
+And these startups,
+they don't know any better.
+
+142
+00:07:33,240 --> 00:07:36,880
+They are starting, they have no
+customers, and they write code really
+
+143
+00:07:36,880 --> 00:07:40,880
+fast. And 1,000 people use it,
+and it runs fast.
+
+144
+00:07:40,880 --> 00:07:45,360
+And then they find that when they
+get to 100,000, it all falls over.
+
+145
+00:07:45,360 --> 00:07:46,720
+And so that's the problem.
+
+146
+00:07:46,720 --> 00:07:52,080
+And so in 2012, if we look
+at the Gartner hype cycle,
+
+147
+00:07:52,080 --> 00:07:55,720
+we saw that no SQL databases
+were in the technology trigger,
+
+148
+00:07:55,720 --> 00:07:58,600
+which means they're all talked
+about, talked about, talked about,
+
+149
+00:07:58,600 --> 00:08:01,000
+moving up to the peak of
+inflated expectations.
+
+150
+00:08:01,000 --> 00:08:03,400
+And things go kind of,
+ooh, that's cool.
+
+151
+00:08:03,400 --> 00:08:06,280
+To, we believe it solves all
+the problems in the world.
+
+152
+00:08:06,280 --> 00:08:09,560
+To, like, it doesn't solve any
+problem, and then things get better.
+
+153
+00:08:09,560 --> 00:08:12,920
+So this is 2012, the time
+frame that I'm talking about.
+
+154
+00:08:12,920 --> 00:08:16,960
+And so what happened actually
+sometime, like I think 2016,
+
+155
+00:08:16,960 --> 00:08:20,080
+is they stopped mentioning no
+SQL databases, cuz it really
+
+156
+00:08:20,080 --> 00:08:22,040
+doesn't mean anything.
+
+157
+00:08:22,040 --> 00:08:24,720
+So no SQL databases, which is
+how I kind of started all this,
+
+158
+00:08:24,720 --> 00:08:26,200
+it doesn't mean anything.
+
+159
+00:08:26,200 --> 00:08:29,190
+Base style databases does mean
+something, meaning the eventual
+
+160
+00:08:29,190 --> 00:08:31,200
+consistency databases.
+
+161
+00:08:31,200 --> 00:08:34,640
+So if you look at the data management
+hype cycle, you see a whole thing,
+
+162
+00:08:34,640 --> 00:08:39,360
+set of things that are kind
+of like the progeny of no SQL,
+
+163
+00:08:39,360 --> 00:08:44,200
+like SQL interfaces to Hadoop,
+document store databases,
+
+164
+00:08:44,200 --> 00:08:45,920
+SQL interfaces to object stores.
+
+165
+00:08:45,920 --> 00:08:50,300
+So that the whole notion that
+there was going to be this no SQL
+
+166
+00:08:50,300 --> 00:08:51,040
+revolution and
+
+167
+00:08:51,040 --> 00:08:55,560
+SQL was going to go away, that's
+kind of been replaced by these
+
+168
+00:08:55,560 --> 00:09:00,640
+cool non-acid databases are cool
+for certain kinds of applications.
+
+169
+00:09:00,640 --> 00:09:04,490
+And so that would talk a little bit
+about the, we talk about the start
+
+170
+00:09:04,490 --> 00:09:07,920
+of the no SQL movement
+and the end or
+
+171
+00:09:07,920 --> 00:09:11,880
+the maturation of the sort of true
+adoption of the no SQL techniques.
+
+172
+00:09:11,880 --> 00:09:17,280
+So I had a friend who founded
+a company and built it up and
+
+173
+00:09:17,280 --> 00:09:20,000
+then eventually sold the
+company called VeriSight.
+
+174
+00:09:20,000 --> 00:09:22,400
+And they had a problem.
+
+175
+00:09:22,400 --> 00:09:27,440
+They were going to expect about 100
+terabytes of information because it
+
+176
+00:09:27,440 --> 00:09:27,600
+was
+
+177
+00:09:27,600 --> 00:09:32,240
+a cheat checker that would read
+papers and see if they were borrowing
+
+178
+00:09:32,240 --> 00:09:33,800
+from Wikipedia or whatever.
+
+179
+00:09:33,800 --> 00:09:35,880
+It was going to be cloud,
+it was going to be multi-tenant,
+
+180
+00:09:35,880 --> 00:09:39,040
+it was going to be single instance,
+really a second generation cloud.
+
+181
+00:09:39,040 --> 00:09:43,550
+They started out with MySQL like
+everybody does as a proof of concept,
+
+182
+00:09:43,550 --> 00:09:48,120
+but they did not want to then build
+so much skill in how to shard.
+
+183
+00:09:48,120 --> 00:09:52,240
+And so they grabbed an open source
+no SQL database, Cassandra, and
+
+184
+00:09:52,240 --> 00:09:53,920
+they leased a bunch of hardware.
+
+185
+00:09:53,920 --> 00:09:56,560
+They went because they knew they
+had to play with the disk drives and
+
+186
+00:09:56,560 --> 00:10:03,160
+play with the memory and it
+worked great until it didn't.
+
+187
+00:10:03,160 --> 00:10:07,320
+And then they had to bring in somebody
+who was a Cassandra expert and
+
+188
+00:10:07,320 --> 00:10:11,740
+that was super expensive and
+it really didn't fix anything.
+
+189
+00:10:11,740 --> 00:10:15,870
+And so the problem with all these
+choices of no SQL scales forever, it
+
+190
+00:10:15,870 --> 00:10:20,880
+doesn't. All it is is you don't
+know when it fails, right?
+
+191
+00:10:20,880 --> 00:10:22,720
+It, nothing scales forever.
+
+192
+00:10:22,720 --> 00:10:26,850
+And the problem is that we have
+things like Postgres which are decades
+
+193
+00:10:26,850 --> 00:10:29,760
+old. And then we have something that's
+just like a year and a half old.
+
+194
+00:10:29,760 --> 00:10:31,240
+You're going to run
+into the problem.
+
+195
+00:10:31,240 --> 00:10:36,200
+It's that, that's the problem with
+these, especially in 2013, 2014.
+
+196
+00:10:36,200 --> 00:10:39,080
+And that's why it was going up
+into this over expectations.
+
+197
+00:10:39,080 --> 00:10:41,800
+And the consultant failed.
+
+198
+00:10:41,800 --> 00:10:42,960
+They had all this hardware.
+
+199
+00:10:42,960 --> 00:10:46,660
+They had to just discard, they had
+to throw all their Cassandra code
+
+200
+00:10:46,660 --> 00:10:49,000
+away. They had to throw
+all their hardware away.
+
+201
+00:10:49,000 --> 00:10:53,680
+They moved it all into Amazon and
+then they switched to Amazon DynamoDB.
+
+202
+00:10:53,680 --> 00:10:57,240
+And all of a sudden it
+started working just fine.
+
+203
+00:10:57,240 --> 00:11:00,190
+And then they just started writing
+checks to Amazon because they were
+
+204
+00:11:00,190 --> 00:11:00,480
+going to write
+
+205
+00:11:00,480 --> 00:11:04,120
+checks to consultants and get
+bad results with Cassandra or
+
+206
+00:11:04,120 --> 00:11:06,440
+write checks to Amazon
+and have it work.
+
+207
+00:11:06,440 --> 00:11:09,400
+Now the key to Amazon
+DynamoDB is it's not magic.
+
+208
+00:11:09,400 --> 00:11:11,000
+You have to learn how it works.
+
+209
+00:11:11,000 --> 00:11:14,220
+But once you learn how it works, you
+will let Amazon upgrade it and do
+
+210
+00:11:14,220 --> 00:11:16,600
+it and performance
+tune it and whatever.
+
+211
+00:11:16,600 --> 00:11:21,200
+And if you are a big enough company,
+you hire like an Amazon helper
+
+212
+00:11:21,200 --> 00:11:21,920
+from Amazon.
+
+213
+00:11:21,920 --> 00:11:24,940
+And they can look at your stuff
+and say, you can fix it this, this,
+
+214
+00:11:24,940 --> 00:11:25,160
+this, this.
+
+215
+00:11:25,160 --> 00:11:30,240
+But the use of the NoSQL database
+allowed this startup to compete
+
+216
+00:11:30,240 --> 00:11:34,520
+against a much larger firm that
+was using their own hardware.
+
+217
+00:11:34,520 --> 00:11:38,740
+And just, it was really a much larger
+firm that was building their own
+
+218
+00:11:38,740 --> 00:11:41,840
+data centers and all this
+stuff and sharding themselves.
+
+219
+00:11:41,840 --> 00:11:44,080
+And they, doing their own sharding.
+
+220
+00:11:45,240 --> 00:11:51,300
+They were too they were, they were
+not agile because of those choices
+
+221
+00:11:51,300 --> 00:11:53,920
+that they made.
+And so they were able to compete.
+
+222
+00:11:53,920 --> 00:11:55,800
+And even though their
+Amazon bills were expensive,
+
+223
+00:11:55,800 --> 00:11:57,960
+it was way cheaper
+than their competition.
+
+224
+00:11:57,960 --> 00:12:01,870
+And so it's a really good story of
+NoSQL, but it's also a bad story of
+
+225
+00:12:01,870 --> 00:12:02,320
+NoSQL.
+
+226
+00:12:02,320 --> 00:12:06,510
+And that is be careful of what you
+just read on a website to adopt a
+
+227
+00:12:06,510 --> 00:12:08,920
+technology. And that,
+that's just a case study.
+
+228
+00:12:08,920 --> 00:12:14,480
+So that's sort of the rise of
+NoSQL and the modernization of,
+
+229
+00:12:14,480 --> 00:12:17,200
+the modern interpretation of
+NoSQL is really just like,
+
+230
+00:12:17,200 --> 00:12:21,080
+these are really cool document style
+databases that have their purposes.
+
+231
+00:12:21,080 --> 00:12:25,360
+But the asset vendors
+have not stayed steady and
+
+232
+00:12:25,360 --> 00:12:29,280
+we will talk a bit about the
+reaction to the rise of NoSQL next.
+
+233
+00:12:29,280 --> 00:12:39,280
+[MUSIC]
