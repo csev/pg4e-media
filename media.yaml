@@ -32,6 +32,9 @@ entries:
     caption_at: 2026-12-25
     caption_by: whisper
     whisper_caption_sha256: 6c726cee0f3d13f2a59d3e079543edfebc8363881c77516633af5cbcf53e70d6
+    ollama_status: failed
+    ollama_failed_reason: Ollama truncated the caption cleanup
+    ollama_failed_whisper_sha256: 6c726cee0f3d13f2a59d3e079543edfebc8363881c77516633af5cbcf53e70d6
     ai_caption_sha256: db06c0d47ced7406a0e82b08246c4363fea268746ada8e47fa133fc1e245a912
     description_ai: |
       This lecture explores the fundamental differences between ACID and BASE database models, focusing on consistency, scalability, and the trade-offs involved in choosing between relational and non-relational databases. It discusses the importance of understanding database normalization, the evolution of database architecture, and the implications of eventual consistency in distributed systems.
@@ -184,6 +187,9 @@ entries:
     caption_at: 2026-12-25
     caption_by: whisper
     whisper_caption_sha256: f58ccca85cdb1951f0b5c8529e84742c1f4cdcc3f12a56606a5b112c597505d3
+    ollama_status: failed
+    ollama_failed_reason: Ollama caption cleanup failed
+    ollama_failed_whisper_sha256: f58ccca85cdb1951f0b5c8529e84742c1f4cdcc3f12a56606a5b112c597505d3
     ai_caption_sha256: da3acdd5288a2ade80dc23ac7846f22bc34fc30a4ab70523e306215017c88d82
     description_ai: |
       This lecture explores the origins of Deno, its relationship to Node.js, and its role in modern web development. It highlights the features of Deno KV, a built-in key-value store, and how it fits into a distributed architecture, alongside the benefits of using Deno for building scalable applications.
@@ -270,6 +276,9 @@ entries:
     caption_at: 2026-12-25
     caption_by: whisper
     whisper_caption_sha256: f74637a007e4026478c22531821d93bbb09c4041a01b3a03b8510a0036e14618
+    ollama_status: failed
+    ollama_failed_reason: Ollama caption cleanup failed
+    ollama_failed_whisper_sha256: f74637a007e4026478c22531821d93bbb09c4041a01b3a03b8510a0036e14618
     ai_caption_sha256: aed9f7109f5ba5ad6136da6d876be1c877049f7cb2809614c0f736d1bef348de
     description_ai: |
       This video explores how to design data models in Deno KV without traditional SQL features like primary keys and foreign keys. It explains the use of hierarchical logical keys and secondary indexes to simulate relational database concepts in a key-value store environment.
@@ -312,6 +321,9 @@ entries:
     caption_at: 2026-12-25
     caption_by: whisper
     whisper_caption_sha256: a88e35d63de3a79d2af95bc1e6a96407cb6e334a2fe3bc82ee4099fc0e0f8df1
+    ollama_status: failed
+    ollama_failed_reason: Ollama truncated the caption cleanup
+    ollama_failed_whisper_sha256: a88e35d63de3a79d2af95bc1e6a96407cb6e334a2fe3bc82ee4099fc0e0f8df1
     ai_caption_sha256: 03cbd0b87df1c76221bd4e18b909769056a744f9f17c3d6140ed3ca2388f30c7
     description_ai: |
       This video walks through the creation of a KV Admin tool that allows users to interact with Deno KV using a command-line interface. The tool is built using Python and JavaScript, and it demonstrates how to perform key-value operations such as set, get, delete, and list on a Deno KV instance.
