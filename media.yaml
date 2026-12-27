@@ -52,6 +52,8 @@ entries:
     caption_at: 2026-12-25
     caption_by: whisper
     whisper_caption_sha256: 8fcde3962a01f117e787d32b290858cb645eae9669afd14611b92a687d1c5545
+    ollama_caption_sha256: 8fcde3962a01f117e787d32b290858cb645eae9669afd14611b92a687d1c5545
+    ollama_whisper_sha256: 8fcde3962a01f117e787d32b290858cb645eae9669afd14611b92a687d1c5545
     ai_caption_sha256: ab7a7321b52645a860b010cfafded95478754cf0ae15b01de7146e4ead4dbaed
     description_ai: |
       This video explores the trade-offs between ACID and BASE principles in database design, focusing on how vertical scaling, read replicas, multi-store architectures, and multi-tenancy impact database performance and scalability. It highlights the limitations of ACID databases in the face of growing data demands and the need for hybrid approaches to ensure both consistency and scalability.
@@ -224,6 +226,8 @@ entries:
     caption_at: 2026-12-25
     caption_by: whisper
     whisper_caption_sha256: 42600b3653048c7803b1b042bab61fd071ac63718eea5e1e78640684feb1993e
+    ollama_caption_sha256: 42600b3653048c7803b1b042bab61fd071ac63718eea5e1e78640684feb1993e
+    ollama_whisper_sha256: 42600b3653048c7803b1b042bab61fd071ac63718eea5e1e78640684feb1993e
     ai_caption_sha256: d25ea0ba9824645c0a9105968ae8f03bcda792f376666ddeda8b1b2b4636c3b2
     description_ai: |
       This video compares Python and JavaScript, focusing on their syntax, data structures, and differences in control flow. It highlights how Python and JavaScript handle objects, arrays, and loops, while also discussing the influence of C and the role of indentation in each language.
